@@ -189,7 +189,11 @@ html.bt-wide #bg-wrap{opacity:0!important;transition:opacity .4s}
   .bt-2{grid-template-columns:1fr}
   .bt-lv{grid-template-columns:1fr 1fr}
   .bt-lv>:first-child{grid-column:1 / -1}
-  .bt-ctrl .bt-speed button{padding:5px 8px}
+  .bt-ctrl{gap:5px;padding:8px}
+  .bt-ctrl .btn.icon{width:36px}
+  .bt-ctrl .bt-speed button{padding:5px 5px}
+  .bt-ctrl .spacer{display:none}
+  .bt-ctrl [data-ws="jump"]{margin-left:auto;padding:0 8px}
   .bt-dlg{padding:18px}
 }
 
@@ -460,4 +464,10 @@ html.bt-wide #bg-wrap{opacity:0!important;transition:opacity .4s}
   .pa-q b big{font-size:19px}
   .pa-vol .inp{width:56px}
   .pa-acts .pa-del{margin-left:0}
+}
+/* the jump dialog asking what happens to later trades: only the question stays */
+.bt-dlg:has(.bt-j-choice:not([hidden])) .bt-j-more{display:none}
+@media (max-width:520px){
+  .bt-j-choice .row-btns{display:flex;flex-direction:column-reverse;align-items:stretch;gap:8px}
+  .bt-j-choice .row-btns .btn{justify-content:center}
 }

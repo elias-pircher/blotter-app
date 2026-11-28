@@ -453,6 +453,16 @@ async function firstMinuteFrom(market, ms) {
   }
   return null;
 }
+// the last imported minute of a market
+async function lastMinuteOf(market) {
+  const info = dataIndex()[market]; if (!info) return null;
+  const keys = Object.keys(info.months).sort();
+  for (let k = keys.length - 1; k >= 0; k--) {
+    const b = await Blocks.get(Blocks.key(market, 'm1', keys[k]));
+    if (b && b.n) return b.t[b.n - 1];
+  }
+  return null;
+}
 
 /* ---------------------------------------------------------------- timeframes
    bars up to 1h start on the UTC clock; 4h, daily, weekly and monthly bars follow the FX/CFD trading day,
@@ -644,6 +654,27 @@ function rollDay(acc, day) {
   st.lastDay = day;
   if (st.pause && st.pause !== day) st.pause = null;
   return true;
+}
+// after trades were rewound out of the ledger: what the rules say about the account at that trading day
+function restoreSt(acc, day) {
+  const st = acc.st, r = acc.rules || {}, L = ledgerNow(acc);
+  const has = t => L.some(l => l.xt === t);
+  // a breach or a passed target stays only while the close that caused it is still there
+  if (st.status === 'failed' && !has(st.at)) { st.status = st.passedAt ? 'passed' : 'active'; delete st.why; delete st.at; }
+  if (st.passedAt && !(r.target > 0 && balance(acc) >= acc.size + r.target - 0.005)) { delete st.passedAt; if (st.status === 'passed') st.status = 'active'; }
+  if (st.pause && !(r.daily > 0 && dayNet(acc, st.pause) <= -r.daily + 0.005)) st.pause = null;
+  // the trail from the closes that are left: end-of-day balances before this day, or every closed balance
+  if (r.dd !== 'static') {
+    let bal = acc.size, hwm = acc.size; const eod = new Map();
+    for (const l of L.slice().sort((a, b) => a.xt - b.xt)) {
+      bal += l.net;
+      if (r.dd === 'intraday') hwm = Math.max(hwm, bal);
+      else if (l.day < day) eod.set(l.day, bal);
+    }
+    for (const v of eod.values()) hwm = Math.max(hwm, v);
+    st.hwm = r2(hwm);
+  }
+  st.lastDay = day;
 }
 function resetAccount(acc) {
   acc.att = (acc.att || 1) + 1;
@@ -1040,6 +1071,7 @@ class Workspace {
             <div class="bt-chart" id="bt-chart"><div class="bt-loading" id="bt-loading">Loading price data…</div></div>
           </div>
           <div class="bt-ctrl" role="group" aria-label="Playback">
+            <button type="button" class="btn icon" data-ws="stepback" aria-label="Previous candle" title="Previous candle (←)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M18 5.5v13l-9-6.5z" fill="currentColor"/><path d="M5 5h2.5v14H5z" fill="currentColor"/></svg></button>
             <button type="button" class="btn icon" data-ws="play" id="bt-play" aria-label="Play" title="Play (space)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
             <button type="button" class="btn icon" data-ws="step" aria-label="Next candle" title="Next candle (→)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 5.5v13l9-6.5z" fill="currentColor"/><path d="M16.5 5H19v14h-2.5z" fill="currentColor"/></svg></button>
             <div class="seg bt-speed" role="radiogroup" aria-label="Speed">${[1, 2, 5, 10].map(v => `<button type="button" role="radio" aria-checked="${v === this.speed}" data-speed="${v}">${v}×</button>`).join('')}</div>
@@ -1544,7 +1576,7 @@ class Workspace {
       return;
     }
     el.innerHTML = `<div class="bt-new"><button type="button" class="btn bt-long" data-ws="long">Long</button><button type="button" class="btn bt-short" data-ws="short">Short</button></div>
-      <p class="bt-hint">Space plays or pauses, → shows the next candle, L and S open an order.</p>`;
+      <p class="bt-hint">Space plays or pauses, → shows the next candle, ← goes one back, L and S open an order.</p>`;
   }
   renderStats() {
     if (this.acc) return this.renderStatsAcc();
@@ -1602,6 +1634,7 @@ class Workspace {
     if (a === 'back') closeSession();
     else if (a === 'play') this.playing ? this.pause() : this.play();
     else if (a === 'step') { this.pause(); this.stepBar(); }
+    else if (a === 'stepback') this.stepBack();
     else if (a === 'long' || a === 'short') this.newDraft(a);
     else if (a === 'place') this.place();
     else if (a === 'discard') { this.draft = null; this.renderSide(); this.refreshLines(); }
@@ -1659,44 +1692,174 @@ class Workspace {
     const k = e.key;
     if (k === ' ') { e.preventDefault(); this.playing ? this.pause() : this.play(); }
     else if (k === 'ArrowRight') { e.preventDefault(); this.pause(); this.stepBar(); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); this.stepBack(); }
     else if (k === 'l' || k === 'L') { e.preventDefault(); this.newDraft('long'); }
     else if (k === 's' || k === 'S') { e.preventDefault(); this.newDraft('short'); }
     else if (k === 'Enter' && this.draft) { e.preventDefault(); this.place(); }
     else if (k === 'Escape' && this.draft) { e.preventDefault(); e.stopPropagation(); this.draft = null; this.renderSide(); this.refreshLines(); }
     else if (/^[1-7]$/.test(k) && e.shiftKey === false && document.activeElement && document.activeElement.closest && document.activeElement.closest('.bt-ws')) { /* page keys stay with the journal */ }
   }
-  openJump() {
+  /* ---------- moving in time, forward and back */
+  // what this session did after a time: trades closed later, a newer order or position, partial closes
+  laterThan(to) {
+    const o = this.s.order, trades = (this.s.trades || []).filter(t => t.exitTime > to);
+    const pend = o && !o.open && o.placedAt > to ? o : null;
+    const openAfter = o && o.open && o.entryTime > to ? o : null;
+    const parts = o && o.open && !openAfter ? (o.parts || []).filter(p => p.t > to) : [];
+    return {trades, pend, openAfter, parts, any: !!(trades.length || pend || openAfter || parts.length)};
+  }
+  // back to the end of the bar before the one in progress
+  stepBack() {
+    if (this.busy) return;
+    this.pause();
+    this.goTo(this.barOf(this.now) - 1, null, true);
+  }
+  // to any time. keep: what happened after an earlier time stays (true) or is rewound (false); null asks
+  async goTo(to, keep, quiet) {
+    if (!Number.isFinite(to) || this.busy) return;
+    if (this.dataStart == null) this.dataStart = await firstMinuteFrom(this.s.market, 0);
+    if (this.dataEnd == null) this.dataEnd = await lastMinuteOf(this.s.market);
+    if (this.dataEnd != null && to > this.dataEnd) to = this.dataEnd;
+    let first = false;
+    if (this.dataStart != null && to < this.dataStart) {
+      if (this.now <= this.dataStart) { CTX.toast('There is no price data further back.'); return; }
+      to = this.dataStart; first = true;
+    }
+    if (to === this.now) return;
+    if (to > this.now) await this.jump(to);
+    else {
+      const later = this.laterThan(to);
+      if (later.any && keep == null) { this.openJump(to, true); return; }
+      await this.rewind(to, later, !!keep);
+    }
+    // the start of the data, a weekend, a holiday or a gap: say where the replay stands now
+    if (first && !quiet) CTX.toast('Your price data starts on ' + fDT.format(new Date(this.now)) + '. You can\'t go back further.');
+    else if (!quiet && Math.abs(to - this.now) > 30 * MIN && this.now !== this.dataEnd) CTX.toast('There are no prices at that time. The chart stands at the last price before it: ' + fDT.format(new Date(this.now)) + '.');
+  }
+  async rewind(to, later, keep) {
+    if (this.busy) return; this.busy = true;
+    try {
+      this.pause(); this.draft = null;
+      const acc = this.acc, o = this.s.order; let accCh = false, ledCh = false, gone = 0;
+      const drop = test => { if (!acc) return; const n = acc.ledger.length; acc.ledger = acc.ledger.filter(l => !test(l)); if (acc.ledger.length !== n) accCh = ledCh = true; };
+      const free = () => { this.s.order = null; if (acc && acc.open && acc.open.sid === this.s.id) { acc.open = null; accCh = true; } };
+      if (later.pend) { if (keep) later.pend.placedAt = Math.min(later.pend.placedAt, to); else free(); }
+      if (later.openAfter) {
+        if (keep) this.closeNow();      // it becomes a trade at the current price
+        else { drop(l => l.pid === o.id); free(); }
+      }
+      if (later.parts.length && !keep) {
+        const ins = this.ins(o.sym);
+        for (const p of later.parts) o.qty = roundQty(ins, o.qty + p.qty);
+        o.parts = o.parts.filter(p => p.t <= to); if (!o.parts.length) delete o.parts;
+        drop(l => l.pid === o.id && l.xt > to);
+      }
+      if (!keep) for (const t of later.trades) {
+        this.s.trades = this.s.trades.filter(x => x !== t);
+        // the trade that was still running at that time is open again
+        const reopen = t.entryTime <= to && !this.s.order && (!acc || ((t.att || 1) === (acc.att || 1) && !(acc.open && acc.open.sid !== this.s.id)));
+        if (!reopen) { drop(l => l.pid === t.id); gone++; continue; }
+        const ord = {id: t.id, side: t.side, kind: t.kind, entry: t.entry, sl: t.sl, tp: t.tp, placedAt: t.entryTime, open: true, entryTime: t.entryTime, sl0: t.sl0};
+        if (acc) {
+          const ins = this.ins(t.sym), parts = (t.parts || []).filter(p => p.t <= to);
+          Object.assign(ord, {sym: t.sym, qty0: t.qty, qty: roundQty(ins, t.qty - parts.reduce((s, p) => s + p.qty, 0)), commIn: r2(commSide(ins, t.qty, t.entry))});
+          if (parts.length) ord.parts = parts;
+          acc.open = {sid: this.s.id, name: this.s.name}; accCh = true;
+          drop(l => l.pid === t.id && l.xt > to);
+        }
+        this.s.order = ord;
+      }
+      if (acc && ledCh) restoreSt(acc, dayKey(acc.type, to));
+      await this.moveTo(to);
+      if (acc) { acc.st.lastDay = dayKey(acc.type, this.now); accCh = true; }
+      this.applyMarkers(); this.renderSide();
+      if (acc) { this.renderAccBar(); if (accCh) this.saveAcc(true); }
+      this.after(); this.markDirty(true);
+      if (gone) CTX.toast(gone === 1 ? 'Rewound: 1 trade deleted.' : 'Rewound: ' + gone + ' trades deleted.');
+    } finally { this.busy = false; }
+  }
+  // the replay at the last minute at or before a time, with the chart redrawn
+  async moveTo(to) {
+    const tfm = TF[this.tf].min, cs = this.barOf(to), back = LOOKBACK_BARS * tfm * MIN / 2;
+    const fast = this.min.n && this.min.t[0] <= to && this.min.t[0] <= (tfm < 60 ? cs - back : cs) && (tfm < 60 || (this.hist && this.hist.n && this.hist.t[0] <= cs - back));
+    if (fast) this.i = Math.max(0, lowerBound(this.min.t, this.min.n, to + 1) - 1);
+    else await this.loadAround(to);
+    this.prevT = this.now; this.prevC = this.last;
+    this.redraw(true);
+  }
+  async openJump(preset, ask) {
     this.pause();
     const toLocalInput = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-    const d = dialog(`<div class="bt-dlg-head"><h2>Fast forward</h2><button type="button" class="btn icon ghost" data-bt="close" aria-label="Close">✕</button></div>
-      <p class="bt-note">Fast-forwards to a later time. Open orders and positions keep running.</p>
-      <label class="bt-fl">Until (your time)<input class="inp" type="datetime-local" id="bt-j-to" value="${toLocalInput(this.now + DAY)}"></label>
-      <div class="bt-rrq">${[['Next hour', HOUR], ['Next day', DAY], ['Next week', 7 * DAY]].map(([l, v]) => `<button type="button" class="chip" data-jv="${v}">${l}</button>`).join('')}</div>
+    if (this.dataStart == null) this.dataStart = await firstMinuteFrom(this.s.market, 0);
+    if (this.dataEnd == null) this.dataEnd = await lastMinuteOf(this.s.market);
+    const a = this.dataStart, z = this.dataEnd;
+    const d = dialog(`<div class="bt-dlg-head"><h2>Jump</h2><button type="button" class="btn icon ghost" data-bt="close" aria-label="Close">✕</button></div>
+      <p class="bt-note">Now on the chart: <b>${esc(fDT.format(new Date(this.now)))}</b>. Jump to any time before or after it.</p>
+      <label class="bt-fl">Date and time (your time)<input class="inp" type="datetime-local" id="bt-j-to" value="${toLocalInput(preset != null ? preset : this.now)}"${a != null ? ` min="${toLocalInput(a)}"` : ''}${z != null ? ` max="${toLocalInput(z)}"` : ''}></label>
+      <div class="bt-rrq bt-j-more">${[['−1 week', -7 * DAY], ['−1 day', -DAY], ['−1 hr', -HOUR], ['+1 hr', HOUR], ['+1 day', DAY], ['+1 week', 7 * DAY]].map(([l, v]) => `<button type="button" class="chip" data-jv="${v}">${l}</button>`).join('')}<button type="button" class="chip" data-jstart="1">Session start</button></div>
+      <p class="bt-note bt-j-more">${a != null && z != null ? 'Your price data runs from ' + esc(fDate.format(new Date(a))) + ' to ' + esc(fDate.format(new Date(z))) + '. ' : ''}Going forward, open orders and positions keep running.</p>
+      <div class="bt-j-choice" id="bt-j-choice" hidden></div>
       <p class="bt-im-msg" id="bt-j-msg" role="status"></p>
-      <div class="row-btns end"><button type="button" class="btn ghost" data-bt="close">Cancel</button><button type="button" class="btn primary" id="bt-j-go">Fast forward</button></div>`);
-    d.addEventListener('click', e => { const c = e.target.closest('[data-jv]'); if (c) $('#bt-j-to', d).value = toLocalInput(this.now + +c.dataset.jv); });
-    $('#bt-j-go', d).addEventListener('click', async () => {
-      const to = new Date($('#bt-j-to', d).value).getTime();
-      if (!(to > this.now)) { $('#bt-j-msg', d).textContent = 'Choose a time after the current one.'; return; }
-      $('#bt-j-go', d).disabled = true; $('#bt-j-msg', d).textContent = 'Fast-forwarding…';
-      await this.jump(to);
-      closeDialog();
+      <div class="row-btns end" id="bt-j-btns"><button type="button" class="btn ghost" data-bt="close">Cancel</button><button type="button" class="btn primary" id="bt-j-go">Jump</button></div>`);
+    const inp = $('#bt-j-to', d), msg = $('#bt-j-msg', d), ch = $('#bt-j-choice', d), btns = $('#bt-j-btns', d);
+    const val = () => (inp.value ? new Date(inp.value).getTime() : NaN);
+    const reset = () => { ch.hidden = true; ch.innerHTML = ''; btns.hidden = false; msg.textContent = ''; };
+    const askKeep = (to, later) => {
+      const n = later.trades.length, bits = [];
+      if (n) bits.push(n === 1 ? '1 trade' : n + ' trades');
+      if (later.openAfter) bits.push('your open position');
+      else if (later.parts.length) bits.push('partial closes of your open position');
+      if (later.pend) bits.push('your pending order');
+      const list = bits.length > 1 ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1] : bits[0];
+      const keepTxt = 'Everything stays in the list and in the stats' + (later.openAfter ? ', the open position is closed at the current price' : '') + (later.pend ? ', the order keeps waiting' : '') + '.';
+      const backTxt = 'Everything after it is deleted as if it never happened' + (later.trades.some(t => t.entryTime <= to) ? '. The trade that was still running then is open again' : '') + (this.acc ? '. The balance goes back with it.' : '.');
+      ch.innerHTML = `<p class="bt-note">After ${esc(fDT.format(new Date(to)))} you already traded: ${list}.</p>
+        <p class="bt-note"><b>Keep:</b> ${keepTxt}</p>
+        <p class="bt-note"><b>Rewind:</b> ${backTxt}</p>
+        <div class="row-btns end"><button type="button" class="btn ghost" data-bt="close">Cancel</button><button type="button" class="btn danger" data-jk="0">Rewind</button><button type="button" class="btn primary" data-jk="1">Keep</button></div>`;
+      ch.hidden = false; btns.hidden = true;
+    };
+    const go = async keep => {
+      const to = val();
+      if (!Number.isFinite(to)) { msg.textContent = 'Choose a date and time.'; return; }
+      if (to === this.now) { closeDialog(); return; }
+      if (to < this.now && keep == null) {
+        const later = this.laterThan(a != null ? Math.max(to, a) : to);
+        if (later.any) { askKeep(to, later); return; }
+      }
+      d.dataset.busy = '1'; $$('button', d).forEach(b => { b.disabled = true; });
+      msg.textContent = to > this.now ? 'Fast-forwarding…' : 'Jumping back…';
+      await this.goTo(to, !!keep);
+      delete d.dataset.busy; closeDialog();
+    };
+    d.addEventListener('click', e => {
+      const c = e.target.closest('[data-jv]'), s = e.target.closest('[data-jstart]'), k = e.target.closest('[data-jk]');
+      if (c) { const v = val(); inp.value = toLocalInput((Number.isFinite(v) ? v : this.now) + +c.dataset.jv); reset(); }
+      else if (s) { inp.value = toLocalInput(this.s.start || this.now); reset(); }
+      else if (k) go(k.dataset.jk === '1');
     });
+    inp.addEventListener('input', reset);
+    $('#bt-j-go', d).addEventListener('click', () => go(null));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(null); } });
+    if (ask && preset != null) askKeep(preset, this.laterThan(preset));
   }
   async jump(to) {
-    // fast-forward without drawing; orders still fill
-    let n = 0;
-    for (;;) {
-      if (this.i + 1 >= this.min.n && !(await this.more())) { this.endOfData(); break; }
-      if (this.min.t[this.i + 1] > to) break;
-      this.i++; this.fill();
-      if (this.stopFlag) { this.stopFlag = false; break; }
-      if (++n % 20000 === 0) await yieldUI();
-    }
-    // keep the loaded window small
-    await this.loadAround(this.now);
-    this.redraw(true);
-    this.after();
+    if (this.busy) return; this.busy = true;
+    try {
+      // fast-forward without drawing; orders still fill
+      let n = 0;
+      for (;;) {
+        if (this.i + 1 >= this.min.n && !(await this.more())) { this.endOfData(); break; }
+        if (this.min.t[this.i + 1] > to) break;
+        this.i++; this.fill();
+        if (this.stopFlag) { this.stopFlag = false; break; }
+        if (++n % 20000 === 0) await yieldUI();
+      }
+      // keep the loaded window small
+      await this.loadAround(this.now);
+      this.redraw(true);
+      this.after();
+    } finally { this.busy = false; }
   }
   /* ---------- saving */
   markDirty(now) {

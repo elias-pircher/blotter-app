@@ -299,8 +299,6 @@
 > Discard
 = Linien im Chart ziehen oder Werte eintragen. Enter platziert, Esc verwirft.
 > Drag the lines on the chart or enter values. Enter places, Esc discards.
-= Leertaste spielt ab oder hält an, → zeigt die nächste Kerze, L und S öffnen eine Order.
-> Space plays or pauses, → shows the next candle, L and S open an order.
 = Gesamt
 > Total
 = Profitfaktor
@@ -311,20 +309,6 @@
 > Max drawdown
 = Trade löschen
 > Delete trade
-= Vorspulen
-> Fast forward
-= Spult bis zu einem späteren Zeitpunkt vor. Offene Orders und Positionen laufen dabei mit.
-> Fast-forwards to a later time. Open orders and positions keep running.
-= Bis (deine Zeit)
-> Until (your time)
-= Nächste Stunde
-> Next hour
-= Nächster Tag
-> Next day
-= Nächste Woche
-> Next week
-= Wähle einen Zeitpunkt nach dem aktuellen.
-> Choose a time after the current one.
 = Wird vorgespult…
 > Fast-forwarding…
 = Hohle Kerzen
@@ -1044,3 +1028,90 @@
 > Margin level
 != const usd0 = v => (v >= 0.5 ? '+' : v <= -0.5 ? '−' : '') + fUsd0.format(Math.abs(Math.round(v))) + '\u00a0$';
 !> const usd0 = v => (v >= 0.5 ? '+' : v <= -0.5 ? '−' : '') + '$' + fUsd0.format(Math.abs(Math.round(v)));
+
+
+# ---- moving in time: previous candle and jumping back and forth
+= Vorherige Kerze
+> Previous candle
+= Vorherige Kerze (←)
+> Previous candle (←)
+= Leertaste spielt ab oder hält an, → zeigt die nächste Kerze, ← geht eine zurück, L und S öffnen eine Order.
+> Space plays or pauses, → shows the next candle, ← goes one back, L and S open an order.
+= Deine Kursdaten beginnen am
+> Your price data starts on
+= . Weiter zurück geht es nicht.
+> . You can't go back further.
+= Weiter zurück gibt es keine Kursdaten.
+> There is no price data further back.
+= Um diese Zeit gibt es keine Kurse. Der Chart steht beim letzten Kurs davor:
+> There are no prices at that time. The chart stands at the last price before it:
+= Zurückgespult: 1 Trade gelöscht.
+> Rewound: 1 trade deleted.
+= Zurückgespult:
+> Rewound:
+= Trades gelöscht.
+> trades deleted.
+= Gerade im Chart:
+> Now on the chart:
+= . Spring zu jedem Zeitpunkt davor oder danach.
+> . Jump to any time before or after it.
+= Datum und Uhrzeit (deine Zeit)
+> Date and time (your time)
+= Vorwärts laufen offene Orders und Positionen mit.
+> Going forward, open orders and positions keep running.
+= −1 Woche
+> −1 week
+= +1 Woche
+> +1 week
+= −1 Tag
+> −1 day
+= +1 Tag
+> +1 day
+= −1 Std.
+> −1 hr
+= +1 Std.
+> +1 hr
+= Session-Start
+> Session start
+= Deine Kursdaten reichen vom
+> Your price data runs from
+= 1 Trade
+> 1 trade
+= deine offene Position
+> your open position
+= Teilschließungen deiner offenen Position
+> partial closes of your open position
+= deine wartende Order
+> your pending order
+= Alles bleibt in der Liste und in der Statistik
+> Everything stays in the list and in the stats
+= , die offene Position wird zum aktuellen Kurs geschlossen
+> , the open position is closed at the current price
+= , die Order wartet weiter
+> , the order keeps waiting
+= Alles danach wird gelöscht, als wäre es nie passiert
+> Everything after it is deleted as if it never happened
+= . Der Trade, der da noch lief, ist wieder offen
+> . The trade that was still running then is open again
+= . Der Kontostand geht mit zurück.
+> . The balance goes back with it.
+= Nach ${esc(fDT.format(new Date(to)))} hast du schon gehandelt: ${list}.
+> After ${esc(fDT.format(new Date(to)))} you already traded: ${list}.
+= Zurückspulen:
+> Rewind:
+= Zurückspulen
+> Rewind
+= Behalten:
+> Keep:
+= Behalten
+> Keep
+= Wähle Datum und Uhrzeit.
+> Choose a date and time.
+= Springt zurück…
+> Jumping back…
+!= + ' bis ' + esc(fDate.format(new Date(z)))
+!> + ' to ' + esc(fDate.format(new Date(z)))
+!= + ' und ' + bits[bits.length - 1]
+!> + ' and ' + bits[bits.length - 1]
+!= n + ' Trades');
+!> n + ' trades');
