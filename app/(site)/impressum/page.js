@@ -18,6 +18,8 @@ export default function Impressum() {
       <p>Consumers can submit complaints to the EU online dispute resolution platform or to the body responsible for the provider. <Ph>check the current wording</Ph></p>
       <h2>No investment advice</h2>
       <p>Blotter is a tool for recording your own trades. It does not provide investment, tax or legal advice.</p>
+      <h2>Software used</h2>
+      <p>The charts in backtesting are drawn with TradingView Lightweight Charts™, Copyright © TradingView, Inc., licensed under the Apache License 2.0. <a href="https://www.tradingview.com/" rel="noopener">tradingview.com</a></p>
     </Legal>
   );
   return (
@@ -36,6 +38,8 @@ export default function Impressum() {
       <p>Verbraucher haben die Möglichkeit, Beschwerden an die Online-Streitbeilegungsplattform der EU oder an die für den Anbieter zuständige Stelle zu richten. <Ph>Aktuellen Hinweis prüfen</Ph></p>
       <h2>Kein Anlageberatungsangebot</h2>
       <p>Blotter ist ein Werkzeug zur Dokumentation eigener Trades. Es gibt keine Anlage-, Steuer- oder Rechtsberatung.</p>
+      <h2>Verwendete Software</h2>
+      <p>Die Charts im Backtesting werden mit TradingView Lightweight Charts™ gezeichnet, Copyright © TradingView, Inc., lizenziert unter der Apache-Lizenz 2.0. <a href="https://www.tradingview.com/" rel="noopener">tradingview.com</a></p>
     </Legal>
   );
 }

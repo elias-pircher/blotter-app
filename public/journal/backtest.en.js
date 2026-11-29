@@ -1154,7 +1154,7 @@ class Workspace {
     this.font = font;
     this.chart = L.createChart(this.box, {
       autoSize: true,
-      layout: {background: {type: 'solid', color: 'transparent'}, textColor: this.col.mute, fontFamily: font, fontSize: 11, attributionLogo: true},
+      layout: {background: {type: 'solid', color: 'transparent'}, textColor: this.col.mute, fontFamily: font, fontSize: 11, attributionLogo: false},   // the licence notice and link sit on the legal notice page instead
       grid: {vertLines: {color: this.col.grid}, horzLines: {color: this.col.grid}},
       rightPriceScale: {borderColor: this.col.grid, scaleMargins: {top: 0.12, bottom: 0.1}},
       timeScale: {borderColor: this.col.grid, timeVisible: TF[this.tf].min < 1440, secondsVisible: false, rightOffset: 12, barSpacing: 8, shiftVisibleRangeOnNewBar: true},
