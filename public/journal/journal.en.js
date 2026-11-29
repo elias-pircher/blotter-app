@@ -67,7 +67,7 @@ const S = {
   acct: lsGet('blotter.acct') || 'all',
   lastAccount: lsGet('blotter.lastAccount') || 'main',
   trades: [], learnings: [], outlooks: [], backtests: [], accounts: [],
-  settings: {theme: 'navy', name: '', modules: {learnings: true, outlooks: true, backtest: true, prop: true}, accounts: [{id: 'main', name: 'Main account', color: 'gold'}, {id: 'neben', name: 'Second account', color: 'silver'}], setupDone: false},
+  settings: {theme: 'deepsea', name: '', modules: {learnings: true, outlooks: true, backtest: true, prop: true}, accounts: [{id: 'main', name: 'Main account', color: 'gold'}, {id: 'neben', name: 'Second account', color: 'silver'}], setupDone: false},
   settingsLoaded: false, mountSig: '',
   mode: 'connecting', loaded: {trades: false, learnings: false, outlooks: false, backtests: false, accounts: false},
   lq: '', lcat: '', oq: '', obias: 'all'
@@ -1940,6 +1940,7 @@ const LB = {
 
 /* ---------- personalisation ---------- */
 const SKINS = [
+  {id: 'deepsea', name: 'Deep sea', sub: 'Night blue and steel blue'},
   {id: 'navy', name: 'Navy & Gold', sub: 'The original'},
   {id: 'onyx', name: 'Graphite', sub: 'Black and white, simple'},
   {id: 'slate', name: 'Slate', sub: 'Blue-grey and calm'},
@@ -1950,7 +1951,6 @@ const SKINS = [
   {id: 'bordeaux', name: 'Bordeaux', sub: 'Wine red and rose gold'},
   {id: 'rubin', name: 'Ruby', sub: 'Deep red, dusty rose and night blue'},
   {id: 'caramel', name: 'Caramel', sub: 'Chocolate brown and caramel'},
-  {id: 'deepsea', name: 'Deep sea', sub: 'Night blue and steel blue'},
   {id: 'paper', name: 'Light', sub: 'White and anthracite'},
   {id: 'sand', name: 'Sand', sub: 'Light and warm'},
   {id: 'mist', name: 'Mist', sub: 'Light grey and steel blue'},
@@ -1962,7 +1962,7 @@ const SKIN_OLD = {ocean: 'slate', royal: 'navy', copper: 'mocha', arctic: 'paper
 const skinId = id => SKIN_OLD[id] || id;
 function normSettings(d){
   d = d || {};
-  const o = {theme: 'navy', name: '', modules: {learnings: true, outlooks: true, backtest: true, prop: true}, accounts: [], setupDone: !!d.setupDone, tourDone: !!d.tourDone};
+  const o = {theme: 'deepsea', name: '', modules: {learnings: true, outlooks: true, backtest: true, prop: true}, accounts: [], setupDone: !!d.setupDone, tourDone: !!d.tourDone};
   if (SKIN_IDS.includes(skinId(d.theme))) o.theme = skinId(d.theme);
   if (typeof d.name === 'string') o.name = d.name.trim().slice(0, 30);
   if (d.modules && typeof d.modules === 'object') { o.modules.learnings = d.modules.learnings !== false; o.modules.outlooks = d.modules.outlooks !== false; o.modules.backtest = d.modules.backtest !== false; o.modules.prop = d.modules.prop !== false; }
@@ -2010,7 +2010,7 @@ function pagesOn(){ return ['kalender', 'learnings', 'outlooks', 'backtest', 'pr
 function an(id){ return (acctById(id) || accts()[0]).name; }
 function applySkin(id, persist){
   id = skinId(id);
-  if (!SKIN_IDS.includes(id)) id = 'navy';
+  if (!SKIN_IDS.includes(id)) id = 'deepsea';
   const r = document.documentElement;
   if (r.getAttribute('data-skin') !== id) { r.setAttribute('data-skin', id); BG.repal(); }
   if (persist) lsSet('blotter.skin', id);
