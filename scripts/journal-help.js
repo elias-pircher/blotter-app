@@ -18,7 +18,7 @@ const HELP_FAQ = [
   ['start', 'Kann ich die Einführung noch einmal sehen?', 'Ja. In den Einstellungen startest du unter „Hilfe“ die Tour neu. Sie zeigt dir in einer Minute alle Bereiche.'],
   ['set', 'Wie lege ich weitere Konten an?', 'In den Einstellungen unter „Konten“ mit „Konto hinzufügen“, bis zu 10 Stück, jedes mit eigenem Namen und eigener Farbe. Im Kalender filterst du dann nach einem Konto.'],
   ['set', 'Kann ich Seiten ausblenden?', 'Ja. Unter Einstellungen → „Seiten“ schaltest du Learnings, Outlooks, Backtesting und Prop-Konten ein oder aus. Was du dort schon eingetragen hast, bleibt gespeichert.'],
-  ['set', 'Wie ändere ich Farben und meinen Namen?', 'In den Einstellungen wählst du eines von 12 Farbschemen, dunkel oder hell, und änderst den Namen, mit dem Blotter dich begrüßt.'],
+  ['set', 'Wie ändere ich Farben und meinen Namen?', 'In den Einstellungen wählst du eines von 15 Farbschemen, dunkel oder hell, und änderst den Namen, mit dem Blotter dich begrüßt.'],
   ['pages', 'Wofür sind Outlooks?', 'Du planst vor der Session: HTF und LTF jeweils bullish oder bearish, dazu dein Szenario. Danach markierst du, ob es eingetreten ist, und siehst deine Trefferquote.'],
   ['pages', 'Wie finde ich alte Learnings wieder?', 'Über die Suche oben auf der Seite Learnings oder über die Kategorien darunter. Die Kategorie vergibst du beim Eintragen.'],
   ['bt', 'Warum ist das Backtesting bei mir gesperrt?', 'Das Backtesting gehört zu den Abos „Journal + Backtesting“ für 14,99 € und „Pro“ für 22,99 € im Monat. In den Einstellungen wechselst du mit „Backtesting dazunehmen“, danach ist es sofort frei. Im kostenlosen Test kostet der Wechsel nichts.'],

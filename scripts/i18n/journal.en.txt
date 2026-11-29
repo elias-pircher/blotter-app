@@ -397,6 +397,18 @@
 > Petrol and copper
 = Weinrot und Roségold
 > Wine red and rose gold
+= Rubin
+> Ruby
+= Tiefrot, Altrosa und Nachtblau
+> Deep red, dusty rose and night blue
+= Karamell
+> Caramel
+= Schokobraun und Karamell
+> Chocolate brown and caramel
+= Tiefsee
+> Deep sea
+= Nachtblau und Stahlblau
+> Night blue and steel blue
 = Hell
 > Light
 = Weiß und Anthrazit
@@ -529,8 +541,8 @@
 > Yes. Under Settings → “Pages” you turn learnings, outlooks, backtesting and prop accounts on or off. Whatever you already entered there stays saved.
 = Wie ändere ich Farben und meinen Namen?
 > How do I change colours and my name?
-= In den Einstellungen wählst du eines von 12 Farbschemen, dunkel oder hell, und änderst den Namen, mit dem Blotter dich begrüßt.
-> In the settings you pick one of 12 colour themes, dark or light, and change the name Blotter greets you with.
+= In den Einstellungen wählst du eines von 15 Farbschemen, dunkel oder hell, und änderst den Namen, mit dem Blotter dich begrüßt.
+> In the settings you pick one of 15 colour themes, dark or light, and change the name Blotter greets you with.
 = Wofür sind Outlooks?
 > What are outlooks for?
 = Du planst vor der Session: HTF und LTF jeweils bullish oder bearish, dazu dein Szenario. Danach markierst du, ob es eingetreten ist, und siehst deine Trefferquote.

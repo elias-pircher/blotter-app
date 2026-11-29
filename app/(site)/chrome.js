@@ -6,15 +6,15 @@ export function Logo({ size = 26, id = 'bm' }) {
     <svg viewBox="0 0 26 26" width={size} height={size} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#2DD4BF" />
-          <stop offset=".55" stopColor="#6366F1" />
-          <stop offset="1" stopColor="#A855F7" />
+          <stop offset="0" stopColor="#B9D5E7" />
+          <stop offset=".55" stopColor="#447794" />
+          <stop offset="1" stopColor="#2D5B75" />
         </linearGradient>
       </defs>
       <rect width="26" height="26" rx="8" fill={`url(#${id})`} />
-      <rect x="6" y="12" width="3.5" height="7" rx="1" fill="#05070F" />
-      <rect x="11.25" y="8" width="3.5" height="9" rx="1" fill="#05070F" />
-      <rect x="16.5" y="5" width="3.5" height="8" rx="1" fill="#05070F" />
+      <rect x="6" y="12" width="3.5" height="7" rx="1" fill="#061222" />
+      <rect x="11.25" y="8" width="3.5" height="9" rx="1" fill="#061222" />
+      <rect x="16.5" y="5" width="3.5" height="8" rx="1" fill="#061222" />
     </svg>
   );
 }
@@ -40,7 +40,7 @@ export function Nav({ loggedIn }) {
           aria-label={other === 'en' ? 'English version' : 'Deutsche Version'} title={other === 'en' ? 'English' : 'Deutsch'}>{other.toUpperCase()}</a>
         {loggedIn
           ? <a className="btn sm primary" href="/app">{t('Zum Journal', 'Open journal')}</a>
-          : <><a className="link hide-xs" href={L('/login')}>{t('Anmelden', 'Log in')}</a><a className="btn sm primary" href={L('/login') + '?next=' + L('/abo')}>{t('Kostenlos testen', 'Try it free')}</a></>}
+          : <><a className="link hide-xs" href={L('/login')}>{t('Anmelden', 'Log in')}</a><a className="btn sm primary" href={L('/login') + '?next=' + L('/abo')}>{t(<><span className="cta-l">Kostenlos testen</span><span className="cta-s">Gratis testen</span></>, 'Try it free')}</a></>}
       </div>
     </header>
   );

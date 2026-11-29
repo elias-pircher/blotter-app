@@ -19,14 +19,14 @@ const OUTCOME_ART = [
 ];
 const FEATURE_ICONS = [
   ICON(<><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="10" r="1.6" /><path d="M21 15l-5-5-9 9" /></>, '#F5F7FF'),
-  ICON(<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />, '#5EEAD4'),
-  ICON(<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>, '#C4B5FD'),
-  ICON(<><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M7 15h4" /></>, '#A5B4FC'),
+  ICON(<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />, '#8FB9D3'),
+  ICON(<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>, '#D7E7F2'),
+  ICON(<><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M7 15h4" /></>, '#B9D5E7'),
 ];
 const PROP_ICONS = [
-  ICON(<><path d="M4 19V5M4 19h16" /><path d="M7 15l4-5 3 3 5-7" /></>, '#5EEAD4'),
-  ICON(<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 15V9M12 17V7M17 13v-3" /></>, '#A5B4FC'),
-  ICON(<><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>, '#C4B5FD'),
+  ICON(<><path d="M4 19V5M4 19h16" /><path d="M7 15l4-5 3 3 5-7" /></>, '#8FB9D3'),
+  ICON(<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 15V9M12 17V7M17 13v-3" /></>, '#B9D5E7'),
+  ICON(<><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>, '#D7E7F2'),
   ICON(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M21 12h-3" /></>, '#F5F7FF'),
 ];
 const METER_ART = [[41, 'var(--up)'], [12.5, 'var(--down)'], [0, 'var(--down)']];
@@ -55,7 +55,7 @@ const COPY = {
     meters: [['Gewinnziel', '+1.240 $ von 3.000 $'], ['Tagesverlust', '−150 $ von 1.200 $'], ['Max. Verlust', 'Grenze 49.240 $']],
     tiers: [
       { id: 'journal', name: 'Journal', amt: '7,99 €', lead: 'Alles, um deine Live-Trades festzuhalten und auszuwerten.',
-        list: ['Unbegrenzt Trades, Learnings und Outlooks', 'Kalender mit Win-Rate und Wochenbilanz', 'Screenshots zu jedem Eintrag', 'Bis zu 10 Konten, alle Geräte synchron', '12 Farbschemen, dunkel oder hell'] },
+        list: ['Unbegrenzt Trades, Learnings und Outlooks', 'Kalender mit Win-Rate und Wochenbilanz', 'Screenshots zu jedem Eintrag', 'Bis zu 10 Konten, alle Geräte synchron', '15 Farbschemen, dunkel oder hell'] },
       { id: 'backtest', name: 'Journal + Backtesting', amt: '14,99 €', lead: 'Alles aus dem Journal, dazu der Markt zum Nachspielen.',
         list: ['Das komplette Journal', 'Backtesting Kerze für Kerze, von 1 Minute bis Monthly', 'Sechs Märkte mit deinen eigenen Kursdaten', 'Zeichenwerkzeuge, jeder Trade in R', 'Statistik und Equity-Kurve pro Session'] },
       { id: 'pro', name: 'Pro', amt: '22,99 €', lead: 'Journal und Backtesting, dazu Prop-Konten für Futures und CFDs.',
@@ -77,7 +77,7 @@ const COPY = {
     lead: 'Blotter ist das Trading Journal, das festhält, wie jeder Trade endet: Take Profit, Break Even oder Stop Loss. Mit Kalender, Screenshots, Learnings, Outlooks, Backtesting und Prop-Konten.',
     look: 'Ansehen',
     fineTrial: 'Danach ab 7,99 € im Monat. Monatlich kündbar, keine Mindestlaufzeit.', fineNew: (d) => `Neu bei Blotter: ${d} Tage kostenlos, danach ab 7,99 € im Monat. Monatlich kündbar.`,
-    wgWin: 'Win-Rate, November', wgWinV: '67 %', wgLong: 'NQ, Long', wgR: '+2,4 R', wgSetup: 'London Open Break, 9:42 Uhr', wgWeek: 'KW 47', wgSaved: 'Learning gespeichert', wgLearn: 'Nicht vor 9:30 in den NQ', wgCat: 'Disziplin',
+    wgWin: 'Win-Rate, November', wgWinV: '67 %', wgLong: 'NQ, Long', wgR: '+2,4 R', wgSetup: 'Breakout, 15:42 Uhr', wgWeek: 'KW 47', wgSaved: 'Learning gespeichert', wgLearn: 'Nicht vor 9:30 in den NQ', wgCat: 'Disziplin',
     stripOn: 'Backtesting auf',
     threeH: 'Jeder Trade endet auf eine von drei Arten.', threeSub: 'Blotter misst nicht, wie viel du verdient hast, sondern ob du deinem System gefolgt bist.',
     monthH: 'Der Monat auf einen Blick.', monthSub: 'Jeder Tag zeigt, wie deine Trades endeten. Darüber deine Win-Rate, darunter die Bilanz jeder Woche. Ein Konto-Filter zeigt nur, was zu einem Konto gehört.',
@@ -119,7 +119,7 @@ const COPY = {
     meters: [['Profit target', '+$1,240 of $3,000'], ['Daily loss', '−$150 of $1,200'], ['Max loss', 'Limit $49,240']],
     tiers: [
       { id: 'journal', name: 'Journal', amt: '€7.99', lead: 'Everything you need to record and review your live trades.',
-        list: ['Unlimited trades, learnings and outlooks', 'Calendar with win rate and weekly summary', 'Screenshots on every entry', 'Up to 10 accounts, all devices in sync', '12 colour themes, dark or light'] },
+        list: ['Unlimited trades, learnings and outlooks', 'Calendar with win rate and weekly summary', 'Screenshots on every entry', 'Up to 10 accounts, all devices in sync', '15 colour themes, dark or light'] },
       { id: 'backtest', name: 'Journal + Backtesting', amt: '€14.99', lead: 'Everything in the journal, plus the market to replay.',
         list: ['The complete journal', 'Candle-by-candle backtesting, from 1 minute to monthly', 'Six markets with your own price data', 'Drawing tools, every trade in R', 'Stats and equity curve per session'] },
       { id: 'pro', name: 'Pro', amt: '€22.99', lead: 'Journal and backtesting, plus prop accounts for futures and CFDs.',
@@ -141,7 +141,7 @@ const COPY = {
     lead: 'Blotter is the trading journal that records how every trade ends: take profit, break even or stop loss. With a calendar, screenshots, learnings, outlooks, backtesting and prop accounts.',
     look: 'Take a look',
     fineTrial: 'Then from €7.99 a month. Cancel monthly, no minimum term.', fineNew: (d) => `New to Blotter: ${d} days free, then from €7.99 a month. Cancel monthly.`,
-    wgWin: 'Win rate, November', wgWinV: '67%', wgLong: 'NQ, long', wgR: '+2.4 R', wgSetup: 'London open break, 9:42', wgWeek: 'Week 47', wgSaved: 'Learning saved', wgLearn: 'No NQ before 9:30', wgCat: 'Discipline',
+    wgWin: 'Win rate, November', wgWinV: '67%', wgLong: 'NQ, long', wgR: '+2.4 R', wgSetup: 'Breakout, 15:42', wgWeek: 'Week 47', wgSaved: 'Learning saved', wgLearn: 'No NQ before 9:30', wgCat: 'Discipline',
     stripOn: 'Backtesting on',
     threeH: 'Every trade ends in one of three ways.', threeSub: 'Blotter doesn’t measure how much you made, but whether you followed your system.',
     monthH: 'The month at a glance.', monthSub: 'Every day shows how your trades ended. Above it your win rate, below it the summary of each week. An account filter shows only what belongs to one account.',
@@ -193,8 +193,8 @@ export default async function Home() {
     <>
       <Nav loggedIn={loggedIn} />
       <main className="lp">
-        <div className="blob" aria-hidden="true" style={{ width: 760, height: 540, left: '46%', top: -180, background: 'radial-gradient(closest-side, #6366F1, transparent)', opacity: 0.55 }} />
-        <div className="blob" aria-hidden="true" style={{ width: 560, height: 460, left: '68%', top: 120, background: 'radial-gradient(closest-side, #2DD4BF, transparent)', opacity: 0.35 }} />
+        <div className="blob" aria-hidden="true" style={{ width: 760, height: 540, left: '46%', top: -180, background: 'radial-gradient(closest-side, #2D5B75, transparent)', opacity: 0.6 }} />
+        <div className="blob" aria-hidden="true" style={{ width: 560, height: 460, left: '68%', top: 120, background: 'radial-gradient(closest-side, #447794, transparent)', opacity: 0.4 }} />
 
         {/* 1 · the claim, a phone with its numbers floating around it */}
         <section className="wrap hero" data-scene="hero">
@@ -209,9 +209,9 @@ export default async function Home() {
             <div className="aur" />
             <div className="hphone in" style={{ '--t': '.5s' }}><img src={IMG + 'phone-start.webp'} width="780" height="1328" alt="" fetchPriority="high" /></div>
             <div className="wg wg1 glass in" style={{ '--t': '.75s' }}><div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>{RING}<span><small>{c.wgWin}</small><b className="big">{c.wgWinV}</b><small><span style={{ color: '#34D399' }}>18 TP</span>  4 BE  <span style={{ color: '#FB7185' }}>5 SL</span></small></span></div></div>
-            <div className="wg wg2 glass in" style={{ '--t': '.9s' }}><div style={{ '--fd': '-2s' }}><span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><small>{c.wgLong}</small><span className="pill" style={{ color: '#05070F', background: '#34D399' }}>TP</span></span><b className="big" style={{ color: '#34D399', marginTop: 6 }}>{c.wgR}</b><small>{c.wgSetup}</small></div></div>
+            <div className="wg wg2 glass in" style={{ '--t': '.9s' }}><div style={{ '--fd': '-2s' }}><span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><small>{c.wgLong}</small><span className="pill" style={{ color: '#061222', background: '#34D399' }}>TP</span></span><b className="big" style={{ color: '#34D399', marginTop: 6 }}>{c.wgR}</b><small>{c.wgSetup}</small></div></div>
             <div className="wg wg3 glass in" style={{ '--t': '1.05s' }}><div style={{ '--fd': '-4s' }}><small>{c.wgWeek}</small><span className="days"><i className="tp" /><i className="sl" /><i className="tp" /><i className="be" /><i className="no" /></span></div></div>
-            <div className="wg wg4 glass in" style={{ '--t': '1.2s' }}><div style={{ '--fd': '-1s' }}><small>{c.wgSaved}</small><b style={{ display: 'block', fontSize: 15, fontWeight: 600, marginTop: 6, lineHeight: 1.4 }}>{c.wgLearn}</b><span className="pill" style={{ marginTop: 8, color: '#C4B5FD', background: 'rgba(168,85,247,.16)' }}>{c.wgCat}</span></div></div>
+            <div className="wg wg4 glass in" style={{ '--t': '1.2s' }}><div style={{ '--fd': '-1s' }}><small>{c.wgSaved}</small><b style={{ display: 'block', fontSize: 15, fontWeight: 600, marginTop: 6, lineHeight: 1.4 }}>{c.wgLearn}</b><span className="pill" style={{ marginTop: 8, color: '#D7E7F2', background: 'rgba(68,119,148,.24)' }}>{c.wgCat}</span></div></div>
           </div>
         </section>
 
@@ -260,7 +260,7 @@ export default async function Home() {
 
         {/* 5 · backtesting: the replay runs with the scroll */}
         <section className="sec" id="backtesting">
-          <div className="blob" aria-hidden="true" style={{ width: 900, height: 520, left: '20%', top: 160, background: 'radial-gradient(closest-side, #2DD4BF, transparent)', opacity: 0.18 }} />
+          <div className="blob" aria-hidden="true" style={{ width: 900, height: 520, left: '20%', top: 160, background: 'radial-gradient(closest-side, #447794, transparent)', opacity: 0.22 }} />
           <div className="wrap mid">
             <h2 data-reveal>{c.btH}</h2>
             <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.btSub}</p>
@@ -312,7 +312,7 @@ export default async function Home() {
 
         {/* 7 · price */}
         <section className="wrap sec mid" id="preis">
-          <div className="blob" aria-hidden="true" style={{ width: 700, height: 420, left: '30%', top: 260, background: 'radial-gradient(closest-side, #6366F1, transparent)', opacity: 0.3 }} />
+          <div className="blob" aria-hidden="true" style={{ width: 700, height: 420, left: '30%', top: 260, background: 'radial-gradient(closest-side, #2D5B75, transparent)', opacity: 0.4 }} />
           <h2 data-reveal>{c.priceH}</h2>
           <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.priceSub(TRIAL_DAYS)}</p>
           <div className="tiers">
@@ -336,7 +336,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 9 · the closing line, the aurora comes up behind it */}
+        {/* 9 · the closing line, the glow comes up behind it */}
         <section className="end" data-scene="end">
           <div className="glow" aria-hidden="true" />
           <div className="wrap">

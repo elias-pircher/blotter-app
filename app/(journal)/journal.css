@@ -2,7 +2,7 @@
 html,body{margin:0}body{font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 
 /* Layout: one world per skin. A live candlestick chart runs behind everything; content floats on glass panels.
-   Hero with rotating mantra + balance card, then the month grid with KW column. Six skins, picked by the customer on first run. */
+   Hero with rotating mantra + balance card, then the month grid with KW column. Fifteen skins, picked by the customer on first run. */
 :root, [data-skin="navy"]{
   --bg:#060F27; --bg-rgb:6,15,39; --bg-2:#0A1838;
   --panel-rgb:9,22,54; --panel-hi-rgb:13,30,70; --modal:#0B1B42; --modal-2:#0E2252;
@@ -111,6 +111,39 @@ html,body{margin:0}body{font:14px system-ui,-apple-system,sans-serif}img{max-wid
   --glow2-rgb:112,34,56; --silver:#F0E6E9; --silver-rgb:240,230,233;
   --up:#43D896; --up-rgb:67,216,150; --down:#FF6F7D; --down-rgb:255,111,125; --be:#BBAEB3; --be-rgb:187,174,179;
   --sh:1; --is-light:0; --scrim:rgba(9,4,6,.72);
+  color-scheme:dark;
+}
+[data-skin="rubin"]{
+  --bg:#040B15; --bg-rgb:4,11,21; --bg-2:#0B0A15;
+  --panel-rgb:38,8,12; --panel-hi-rgb:52,11,16; --modal:#24080C; --modal-2:#300A0F;
+  --fg-rgb:255,255,255; --ink:#FFFFFF; --ink-2:#F3E6E7; --muted:#BFA3A6; --faint:#866A70;
+  --gold:#C99392; --gold-hi:#EBCACA; --gold-lo:#8A5352; --acc-a:#E2B5B4; --acc-c:#A06968;
+  --acc-rgb:201,147,146; --acc-hi-rgb:235,202,202; --acc-text:#EBCACA; --on-gold:#2A0306;
+  --glow2-rgb:100,0,0; --silver:#F2E8E9; --silver-rgb:242,232,233;
+  --up:#43D896; --up-rgb:67,216,150; --down:#FF6F7D; --down-rgb:255,111,125; --be:#BBAEB3; --be-rgb:187,174,179;
+  --sh:1; --is-light:0; --scrim:rgba(3,4,9,.74);
+  color-scheme:dark;
+}
+[data-skin="caramel"]{
+  --bg:#1A0F0C; --bg-rgb:26,15,12; --bg-2:#22130F;
+  --panel-rgb:42,23,19; --panel-hi-rgb:56,32,26; --modal:#2E1A15; --modal-2:#3A221B;
+  --fg-rgb:255,255,255; --ink:#FFFFFF; --ink-2:#F3E6DC; --muted:#C4A898; --faint:#8C6D5F;
+  --gold:#E9B48A; --gold-hi:#F6D5B8; --gold-lo:#B07B54; --acc-a:#F5CDA9; --acc-c:#B9835C;
+  --acc-rgb:233,180,138; --acc-hi-rgb:246,213,184; --acc-text:#F6D5B8; --on-gold:#2A1713;
+  --glow2-rgb:92,53,44; --silver:#EFE4DC; --silver-rgb:239,228,220;
+  --up:#43D896; --up-rgb:67,216,150; --down:#FF7A7A; --down-rgb:255,122,122; --be:#BCAEA6; --be-rgb:188,174,166;
+  --sh:1; --is-light:0; --scrim:rgba(10,5,4,.72);
+  color-scheme:dark;
+}
+[data-skin="deepsea"]{
+  --bg:#061222; --bg-rgb:6,18,34; --bg-2:#0A1A2E;
+  --panel-rgb:11,31,52; --panel-hi-rgb:18,50,73; --modal:#0E243B; --modal-2:#123249;
+  --fg-rgb:255,255,255; --ink:#FFFFFF; --ink-2:#E1EBF3; --muted:#98AFC2; --faint:#5F7A92;
+  --gold:#6FA0BF; --gold-hi:#B9D5E7; --gold-lo:#2D5B75; --acc-a:#A6CBE1; --acc-c:#447794;
+  --acc-rgb:111,160,191; --acc-hi-rgb:185,213,231; --acc-text:#B9D5E7; --on-gold:#061222;
+  --glow2-rgb:45,91,117; --silver:#E4ECF2; --silver-rgb:228,236,242;
+  --up:#43D896; --up-rgb:67,216,150; --down:#FF7377; --down-rgb:255,115,119; --be:#A9B8C6; --be-rgb:169,184,198;
+  --sh:1; --is-light:0; --scrim:rgba(2,7,14,.72);
   color-scheme:dark;
 }
 [data-skin="mist"]{

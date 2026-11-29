@@ -34,7 +34,7 @@ export function Scenes() {
       tilt(s, vh, r) { set(s, '--e', reduce ? 1 : ease(clamp((vh - r.top) / (vh * 0.75), 0, 1))); },
       // two phones drift against each other while the section passes
       duo(s, vh, r) { set(s, '--p', reduce ? 0.5 : clamp((vh - r.top) / (vh + r.height), 0, 1)); },
-      // the closing aurora comes up as the line reaches the middle of the screen
+      // the closing glow comes up as the line reaches the middle of the screen
       end(s, vh, r) { set(s, '--p', reduce ? 1 : ease(clamp((vh - r.top) / (vh * 0.85), 0, 1))); },
     };
 
