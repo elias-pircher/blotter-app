@@ -1,0 +1,85 @@
+/* Blotter · Instagram · "Night desk" (Nachtschreibtisch)
+   Night blue ground, steel blue as light, colour only for outcomes (TP green, SL red, BE grey).
+   Fonts are the journal's own self-hosted files. */
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(../../../public/fonts/archivo-wdth.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url(../../../public/fonts/archivo-wdth-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(../../../public/fonts/plex-sans-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;src:url(../../../public/fonts/plex-sans-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;src:url(../../../public/fonts/plex-sans-600.woff2) format("woff2")}
+
+:root{
+  --night:#061222; --surface:#123249; --steel:#2D5B75; --steel-hi:#447794;
+  --ink:#EEF3F7; --ink-2:#B4C7D5; --ink-3:#8FAEC3;
+  --c1:#447794; --c2:#7FA9C4; --c3:#CFE1EE;
+  --tp:#43D896; --sl:#FF7377; --be:#A9B8C6;
+  --paper:#EEF3F7; --paper-ink:#061222; --paper-2:#2D5B75; --paper-rule:#CFE1EE;
+  --m:88px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1440px;background:var(--night)}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.s{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--night);color:var(--ink);isolation:isolate}
+.s.surface{background:var(--surface)}
+.abs{position:absolute}
+
+/* type */
+.d{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.02em;line-height:1}
+.h1{font-size:120px;line-height:.98}
+.h2{font-size:84px;line-height:1.02}
+.h3{font-size:56px;line-height:1.08}
+.h4{font-size:40px;line-height:1.15;letter-spacing:-0.01em}
+.lead{font-size:38px;line-height:1.42;color:var(--ink-2)}
+.body{font-size:32px;line-height:1.45;color:var(--ink-2)}
+.small{font-size:28px;line-height:1.4;color:var(--ink-2)}
+.note{font-size:24px;line-height:1.35;color:var(--ink-3)}
+.lbl{font-size:26px;font-weight:500;color:var(--c2)}
+.num{font-variant-numeric:tabular-nums}
+.c2{color:var(--c2)} .c3{color:var(--c3)} .ink{color:var(--ink)} .tp{color:var(--tp)} .sl{color:var(--sl)} .be{color:var(--be)}
+
+/* top bar */
+.top{position:absolute;left:var(--m);right:var(--m);top:76px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:32px;letter-spacing:-0.01em;color:var(--ink)}
+.brand svg{width:38px;height:38px}
+.meta{font-size:26px;font-weight:500;color:var(--c2);display:flex;gap:18px;align-items:center}
+.meta .count{color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ledger ruling, the blotter pad */
+.rules{position:absolute;inset:0;z-index:-1}
+.rules i{position:absolute;left:0;right:0;height:2px;background:var(--surface)}
+
+/* screenshots: flat frame, offset plate instead of a blurred shadow */
+.shot{position:absolute;isolation:isolate}
+.shot img{display:block;width:100%;height:auto;border-radius:24px;border:2px solid var(--steel)}
+.shot::before{content:"";position:absolute;inset:0;transform:translate(22px,22px);background:var(--surface);border-radius:24px;z-index:-1}
+.shot.flat::before{display:none}
+.shot.bleed-r img{border-right:none;border-top-right-radius:0;border-bottom-right-radius:0}
+.shot.bleed-b img{border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.phone{position:absolute;isolation:isolate;padding:12px;border-radius:64px;background:var(--surface);border:2px solid var(--steel)}
+.phone img{display:block;width:100%;border-radius:52px}
+.phone::before{content:"";position:absolute;inset:0;transform:translate(22px,22px);background:#0B2236;border-radius:64px;z-index:-1;display:none}
+
+/* outcome squares */
+.sq{display:inline-block;width:28px;height:28px;border-radius:6px;vertical-align:middle}
+.sq.tp{background:var(--tp)} .sq.sl{background:var(--sl)} .sq.be{background:var(--be)}
+.tag{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:12px;border:2px solid var(--steel);font-size:24px;font-weight:500;color:var(--c3)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:76px;height:52px;padding:0 14px;border-radius:12px;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:28px;color:var(--night)}
+.chip.tp{background:var(--tp)} .chip.sl{background:var(--sl)} .chip.be{background:var(--be)}
+.chip.ghost{background:transparent;border:2px dashed var(--steel-hi);color:var(--c2)}
+
+/* paper: a sheet lying on the night desk */
+.sheet-plate{position:absolute;left:74px;right:38px;top:186px;bottom:54px;background:var(--surface);border-radius:20px}
+.sheet{position:absolute;left:56px;right:56px;top:168px;bottom:72px;background:var(--paper);color:var(--paper-ink);border-radius:20px}
+.sheet .ruled{position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:0}
+.sheet .ruled i{position:absolute;left:0;right:0;height:2px;background:var(--paper-rule)}
+.sheet .margin{position:absolute;top:0;bottom:0;left:116px;width:2px;background:var(--c2)}
+.sheet .in{position:absolute;inset:0;z-index:1}
+.sheet .lead,.sheet .body,.sheet .small{color:var(--paper-2)}
+.sheet .note{color:var(--paper-2)}
+.sheet .lbl{color:var(--paper-2)}
+
+/* bottom line */
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5}
+.swipe{display:inline-flex;align-items:center;gap:12px;font-size:26px;font-weight:500;color:var(--c2)}
+.cta{display:inline-flex;align-items:center;gap:16px;padding:22px 32px;border-radius:14px;background:var(--steel-hi);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:36px}
+.cta.line{background:transparent;border:2px solid var(--steel-hi)}
+hr.r{border:none;height:2px;background:var(--surface)}
