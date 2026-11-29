@@ -1,20 +1,16 @@
 import { getLang, getPath } from '@/lib/i18n-server';
 import { lp, tr } from '@/lib/i18n';
 
-export function Logo({ size = 26, id = 'bm' }) {
+// the mark: three candles stepping up, the same drawing as the journal and the app icon
+export function Logo({ size = 26 }) {
   return (
-    <svg viewBox="0 0 26 26" width={size} height={size} aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#B9D5E7" />
-          <stop offset=".55" stopColor="#447794" />
-          <stop offset="1" stopColor="#2D5B75" />
-        </linearGradient>
-      </defs>
-      <rect width="26" height="26" rx="8" fill={`url(#${id})`} />
-      <rect x="6" y="12" width="3.5" height="7" rx="1" fill="#061222" />
-      <rect x="11.25" y="8" width="3.5" height="9" rx="1" fill="#061222" />
-      <rect x="16.5" y="5" width="3.5" height="8" rx="1" fill="#061222" />
+    <svg viewBox="0 0 28 28" width={size} height={size} aria-hidden="true">
+      <path d="M6 15v9" stroke="#447794" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M14 9v14" stroke="#7FA9C4" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M22 2v15" stroke="#CFE1EE" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="3.5" y="17" width="5" height="5" rx="1" fill="#447794" />
+      <rect x="11.5" y="11" width="5" height="8" rx="1" fill="#7FA9C4" />
+      <rect x="19.5" y="4" width="5" height="10" rx="1" fill="#CFE1EE" />
     </svg>
   );
 }
@@ -27,12 +23,12 @@ export function Nav({ loggedIn }) {
   return (
     <header className="nav">
       <div className="wrap">
-        <a className="logo" href={L('/')}><Logo />Blotter</a>
-        <nav className="links glass" aria-label={t('Seiten', 'Pages')}>
-          <a href={L('/#funktionen')}>{t('Funktionen', 'Features')}</a>
+        <a className="logo" href={L('/')} aria-label="Blotter"><Logo />Blotter</a>
+        <nav className="links" aria-label={t('Seiten', 'Pages')}>
+          <a href={L('/#journal')}>Journal</a>
           <a href={L('/#backtesting')}>Backtesting</a>
           <a href={L('/#prop')}>{t('Prop-Konten', 'Prop accounts')}</a>
-          <a href={L('/#preis')}>{t('Preis', 'Pricing')}</a>
+          <a href={L('/#preis')}>{t('Preise', 'Pricing')}</a>
           <a href={L('/#fragen')}>{t('Fragen', 'FAQ')}</a>
         </nav>
         <span className="sp" />
@@ -51,17 +47,23 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <a className="logo" href={L('/')} style={{ fontSize: 15, color: 'var(--muted)' }}><Logo size={22} id="bm-foot" />Blotter</a>
+        <div className="f-brand">
+          <a className="logo" href={L('/')} aria-label="Blotter"><Logo size={24} />Blotter</a>
+          <p>{t('Das Trading Journal, das misst, ob du deinem System folgst.', 'The trading journal that measures whether you follow your system.')}</p>
+        </div>
         <nav aria-label={t('Rechtliches', 'Legal')}>
           <a href={L('/impressum')}>{t('Impressum', 'Legal notice')}</a>
           <a href={L('/datenschutz')}>{t('Datenschutz', 'Privacy')}</a>
           <a href={L('/agb')}>{t('AGB', 'Terms')}</a>
+          <a href={L('/login')}>{t('Anmelden', 'Log in')}</a>
         </nav>
-        <span className="foot-lang" aria-label={t('Sprache', 'Language')}>
-          {lang === 'de' ? <b>Deutsch</b> : <a href={switchHref('de', path)} hrefLang="de" lang="de">Deutsch</a>}
-          {lang === 'en' ? <b>English</b> : <a href={switchHref('en', path)} hrefLang="en" lang="en">English</a>}
-        </span>
-        <span>© {new Date().getFullYear()} Blotter</span>
+        <div className="f-base">
+          <span>© {new Date().getFullYear()} Blotter</span>
+          <span className="foot-lang" aria-label={t('Sprache', 'Language')}>
+            {lang === 'de' ? <b>Deutsch</b> : <a href={switchHref('de', path)} hrefLang="de" lang="de">Deutsch</a>}
+            {lang === 'en' ? <b>English</b> : <a href={switchHref('en', path)} hrefLang="en" lang="en">English</a>}
+          </span>
+        </div>
       </div>
     </footer>
   );

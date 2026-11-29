@@ -5,62 +5,80 @@ import { Nav, Footer } from './chrome';
 import { getLang } from '@/lib/i18n-server';
 import { lp } from '@/lib/i18n';
 import { Scenes, Replay } from './motion';
+import { Instrument } from './instrument';
+import './landing.css';
 
 export const dynamic = 'force-dynamic';
-
-const CHECK = <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const ICON = (d, color) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
-
-// the visual of each outcome; the words are in COPY
-const OUTCOME_ART = [
-  { k: 'TP', name: 'Take Profit', color: '#34D399', glow: '#34D399', path: 'M2 34 C20 32 30 26 44 22 S70 8 88 4', end: [88, 4] },
-  { k: 'BE', name: 'Break Even', color: '#CBD5E1', glow: '#94A3B8', path: 'M2 26 C18 12 30 10 44 20 S70 22 88 20', end: [88, 20] },
-  { k: 'SL', name: 'Stop Loss', color: '#FB7185', glow: '#FB7185', path: 'M2 14 C20 10 30 12 44 18 S70 30 88 36', end: [88, 36] },
-];
-const FEATURE_ICONS = [
-  ICON(<><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="10" r="1.6" /><path d="M21 15l-5-5-9 9" /></>, '#F5F7FF'),
-  ICON(<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />, '#8FB9D3'),
-  ICON(<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>, '#D7E7F2'),
-  ICON(<><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M7 15h4" /></>, '#B9D5E7'),
-];
-const PROP_ICONS = [
-  ICON(<><path d="M4 19V5M4 19h16" /><path d="M7 15l4-5 3 3 5-7" /></>, '#8FB9D3'),
-  ICON(<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 15V9M12 17V7M17 13v-3" /></>, '#B9D5E7'),
-  ICON(<><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>, '#D7E7F2'),
-  ICON(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M12 3v3M21 12h-3" /></>, '#F5F7FF'),
-];
-const METER_ART = [[41, 'var(--up)'], [12.5, 'var(--down)'], [0, 'var(--down)']];
 
 // all words of the page, German and English
 const COPY = {
   de: {
-    outcomes: ['Wie geplant ins Ziel. Gezählt wird, dass der Plan aufging, nicht wie viel.', 'Stop auf Einstieg gezogen, kein Verlust. Disziplin, die man oft vergisst.', 'Der Stop griff, so wie geplant. Auch das ist ein sauberer Trade.'],
-    features: [
-      ['Screenshots', 'Mit ⌘V aus der Zwischenablage, direkt am Eintrag.'],
-      ['Learnings', 'Was du gelernt hast, als Timeline mit Kategorien und Suche.'],
-      ['Outlooks', 'HTF- und LTF-Bias vor der Session, danach der Abgleich.'],
-      ['Bis zu 10 Konten', 'Live, Funded, Demo. Gefiltert mit einem Klick, auf jedem Gerät synchron.'],
+    h1a: 'Miss deine Disziplin.', h1b: 'Nicht deinen Kontostand.',
+    lead: 'Blotter hält fest, wie jeder Trade endet: Take Profit, Break Even oder Stop Loss. Dazu Kalender, Learnings, Outlooks, Backtesting und Demo-Prop-Konten.',
+    how: 'So funktioniert Blotter',
+    fineTrial: 'Danach ab 7,99 € im Monat. Monatlich kündbar.', fineNew: (d) => `Neu bei Blotter: ${d} Tage kostenlos, danach ab 7,99 € im Monat.`,
+    toJournal: 'Zum Journal', tryDays: (d) => `${d} Tage kostenlos testen`, choosePlan: 'Abo wählen',
+
+    threeH: 'Jeder Trade endet auf eine von drei Arten.',
+    outcomes: [
+      ['TP', 'Take Profit', 'Wie geplant ins Ziel. Gezählt wird, dass der Plan aufging, nicht wie viel.'],
+      ['BE', 'Break Even', 'Stop auf Einstieg gezogen, kein Verlust. Disziplin, die man oft vergisst.'],
+      ['SL', 'Stop Loss', 'Der Stop griff, so wie geplant. Auch das ist ein sauberer Trade.'],
     ],
-    btPoints: [
-      ['Sechs Märkte', 'Nasdaq 100, S&P 500, DAX 40, Gold, EUR/USD und GBP/USD.'],
-      ['Von 1 Minute bis Monthly', 'Zehn Zeiteinheiten, gewechselt mit einem Klick.'],
-      ['Deine eigenen Kursdaten', 'Einmal kostenlos herunterladen und importieren. Die Anleitung ist dabei.'],
+    creedA: 'Blotter zählt nicht, wie viel du verdient hast.', creedB: 'Sondern ob du deinem System gefolgt bist.',
+
+    jH: 'Dein Trading, Tag für Tag.',
+    steps: [
+      ['Der Monat auf einen Blick', 'Jeder Tag zeigt, wie deine Trades endeten. Darüber deine Win-Rate, neben jeder Woche ihre Bilanz. Ein Filter zeigt nur, was zu einem Konto gehört.'],
+      ['Der Chart gehört zum Trade', 'Jeder Eintrag mit Screenshot, Setup, Notiz und Ergebnis. Screenshots fügst du mit ⌘V direkt aus der Zwischenablage ein.'],
+      ['Was du gelernt hast', 'Learnings als Timeline, mit Kategorien und Suche. So machst du denselben Fehler nicht zweimal.'],
+      ['Der Plan vor der Session', 'Outlooks mit HTF- und LTF-Bias, bevor du handelst. Danach der Abgleich: eingetreten oder nicht.'],
     ],
+    shotAlt: ['Kalender im Journal mit Win-Rate und Wochenbilanz', 'Ein Handelstag mit Trade, Screenshot und Notiz', 'Learnings als Timeline', 'Outlooks mit Bias und Abgleich'],
+
+    btH: 'Teste dein Setup, bevor es Geld kostet.',
+    btSub: 'Spiel den Markt Kerze für Kerze nach. Du setzt Entry, Stop und Ziel, Blotter rechnet jeden Trade in R und führt die Statistik der Session.',
+    spec: [['6', 'Märkte', 'Nasdaq 100, S&P 500, DAX 40, Gold, EUR/USD, GBP/USD'], ['10', 'Zeiteinheiten', 'Von 1 Minute bis Monthly, gewechselt mit einem Klick'], ['R', 'pro Trade', 'Entry, Stop und Ziel gesetzt, das Ergebnis in R. Dazu Win-Rate und Equity-Kurve der Session.']],
+    btPlan: (d) => <>Im Abo <b>Journal + Backtesting</b>, 14,99 € im Monat. Die ersten {d} Tage sind kostenlos.</>,
+    btTry: 'Backtesting kostenlos testen', btStart: 'Mit Backtesting starten',
+
+    proKicker: 'In Pro', proH: 'Backteste wie auf deinem Prop-Konto.',
+    proSub: 'Wähl ein Futures- oder CFD-Konto in deiner Größe. Blotter rechnet jeden Trade in Dollar, mit deinen Lots oder Kontrakten, und prüft die Regeln deiner Prop-Firma Minute für Minute.',
+    demo: 'Demo-Konten fürs Backtesting. Kein echtes Geld, keine echten Orders.',
     propPoints: [
-      ['Futures-Konten', '25K, 50K, 100K oder 150K. NQ, ES, Gold, Euro und Pfund in ganzen Kontrakten, als Mini oder Micro.'],
-      ['CFD-Konten', '10K, 25K, 50K oder 100K. Lots ab 0,01, Bid und Ask, Spread, Kommission und Margin.'],
-      ['Die Regeln deiner Prop-Firma', 'Gewinnziel, Tagesverlust und maximaler Verlust, statisch oder trailing. Typische Regeln sind voreingestellt und frei anpassbar.'],
-      ['Größe nach Risiko', 'Sag, wie viel du riskieren willst. Blotter rechnet Lots oder Kontrakte aus deinem Stop, Kommission eingerechnet.'],
+      ['Futures', '25K bis 150K. NQ, ES, Gold, Euro und Pfund in ganzen Kontrakten, als Mini oder Micro.'],
+      ['CFD', '10K bis 100K. Lots ab 0,01, Bid und Ask, Spread, Kommission und Margin.'],
+      ['Regeln', 'Gewinnziel, Tagesverlust und maximaler Verlust, statisch oder trailing. Am Limit schließt Blotter die Position.'],
+      ['Größe nach Risiko', 'Sag, wie viel du riskieren willst. Blotter rechnet Lots oder Kontrakte aus deinem Stop.'],
     ],
-    meters: [['Gewinnziel', '+1.240 $ von 3.000 $'], ['Tagesverlust', '−150 $ von 1.200 $'], ['Max. Verlust', 'Grenze 49.240 $']],
+    mt: { sellP: ['1,08', '42'], buyP: ['1,08', '43'], lots: '0,50', risk: 'Risiko', riskV: '−102,50 $', ofAcct: 'vom Konto', ofAcctV: '0,21 %', margin: 'Margin', marginV: '542,16 $' },
+    fuActive: 'Aktiv', fuBal: '51.240,00 $', meters: [['Gewinnziel', '+1.240 $ von 3.000 $', 41, 'tp'], ['Tagesverlust', '−150 $ von 1.200 $', 12.5, 'sl'], ['Max. Verlust', 'Grenze 49.240 $', 0, 'sl']],
+    proPlan: (d) => <>Im Abo <b>Pro</b>, 22,99 € im Monat. Die ersten {d} Tage sind kostenlos.</>,
+    proTry: 'Pro kostenlos testen', proStart: 'Mit Pro starten',
+
+    moreH: 'Und alles, was ein Journal braucht.',
+    more: [
+      ['Bis zu 10 Konten', 'Live, Funded, Demo. Ein Filter zeigt nur, was zu einem Konto gehört.'],
+      ['Auf jedem Gerät', 'Im Browser auf Mac, Windows, iPhone und Android. Deine Einträge sind überall gleich.'],
+      ['15 Farbschemen', 'Dunkel oder hell, von Tiefsee bis Sand. Das Journal sieht aus, wie du arbeitest.'],
+      ['Screenshots mit ⌘V', 'Direkt aus der Zwischenablage an den Eintrag, ohne Umweg über Dateien.'],
+      ['Wochenbilanz', 'Neben jeder Woche ihre Bilanz aus TP, BE und SL, darüber die Win-Rate des Monats.'],
+      ['Nur für dich', 'Jedes Konto hat einen eigenen, getrennten Datenbereich. Screenshots liegen privat.'],
+    ],
+
+    priceH: 'Drei Abos. Jederzeit wechselbar.',
+    priceSub: (d) => `Die ersten ${d} Tage sind kostenlos, danach gelten diese Endpreise. Monatlich kündbar.`,
+    perMonth: 'im Monat', incl: 'Enthalten', then: (d, a) => `${d} Tage kostenlos, danach ${a} im Monat.`, journalStart: 'Mit dem Journal starten', plansLabel: 'Abo auswählen',
     tiers: [
-      { id: 'journal', name: 'Journal', amt: '7,99 €', lead: 'Alles, um deine Live-Trades festzuhalten und auszuwerten.',
+      { id: 'journal', name: 'Journal', amt: '7,99 €', lead: 'Deine Live-Trades festhalten und auswerten.',
         list: ['Unbegrenzt Trades, Learnings und Outlooks', 'Kalender mit Win-Rate und Wochenbilanz', 'Screenshots zu jedem Eintrag', 'Bis zu 10 Konten, alle Geräte synchron', '15 Farbschemen, dunkel oder hell'] },
-      { id: 'backtest', name: 'Journal + Backtesting', amt: '14,99 €', lead: 'Alles aus dem Journal, dazu der Markt zum Nachspielen.',
+      { id: 'backtest', name: 'Journal + Backtesting', amt: '14,99 €', lead: 'Dazu der Markt zum Nachspielen.',
         list: ['Das komplette Journal', 'Backtesting Kerze für Kerze, von 1 Minute bis Monthly', 'Sechs Märkte mit deinen eigenen Kursdaten', 'Zeichenwerkzeuge, jeder Trade in R', 'Statistik und Equity-Kurve pro Session'] },
-      { id: 'pro', name: 'Pro', amt: '22,99 €', lead: 'Journal und Backtesting, dazu Prop-Konten für Futures und CFDs.',
+      { id: 'pro', name: 'Pro', amt: '22,99 €', lead: 'Dazu Demo-Prop-Konten für Futures und CFDs.',
         list: ['Alles aus Journal + Backtesting', 'Futures-Konten von 25K bis 150K, in Kontrakten', 'CFD-Konten von 10K bis 100K, in Lots ab 0,01', 'Gewinnziel, Tagesverlust und Max. Verlust', 'Kontostand und Statistik in Dollar'] },
     ],
+
+    faqH: 'Gut zu wissen', faqSub: 'Die Fragen, die vor dem Start am häufigsten kommen.',
     faq: (days) => [
       ['Wer sieht meine Trades?', 'Nur du. Jedes Konto hat einen eigenen, getrennten Datenbereich, und Screenshots liegen in einem privaten Speicher.'],
       ['Geht es um meinen Kontostand?', 'Im Journal nicht. Blotter hält fest, ob ein Trade im Take Profit, im Stop Loss oder auf Break Even endete. So misst du, wie gut du deinem System folgst, und nicht deine Tagesform. Nur auf den Prop-Konten im Backtesting rechnest du in Dollar, weil dort die Regeln der Prop-Firma zählen.'],
@@ -72,59 +90,77 @@ const COPY = {
       ['Brauche ich eine App?', 'Nein. Blotter läuft im Browser auf Mac, Windows, iPhone und Android. Deine Einträge sind auf allen Geräten gleich.'],
       ['Wie kündige ich?', 'Im Journal unter Einstellungen → „Abo verwalten oder kündigen“. Das Abo läuft dann bis zum Ende des bezahlten Monats. Kündigst du während des Tests, endet dein Zugang mit dem letzten Testtag und es wird nichts abgebucht.'],
     ],
-    toJournal: 'Zum Journal', tryDays: (d) => `${d} Tage kostenlos testen`, choosePlan: 'Abo wählen',
-    h1a: 'Miss deine Disziplin.', h1b: 'Nicht deinen Kontostand.',
-    lead: 'Blotter ist das Trading Journal, das festhält, wie jeder Trade endet: Take Profit, Break Even oder Stop Loss. Mit Kalender, Screenshots, Learnings, Outlooks, Backtesting und Prop-Konten.',
-    look: 'Ansehen',
-    fineTrial: 'Danach ab 7,99 € im Monat. Monatlich kündbar, keine Mindestlaufzeit.', fineNew: (d) => `Neu bei Blotter: ${d} Tage kostenlos, danach ab 7,99 € im Monat. Monatlich kündbar.`,
-    wgWin: 'Win-Rate, November', wgWinV: '67 %', wgLong: 'NQ, Long', wgR: '+2,4 R', wgSetup: 'Breakout, 15:42 Uhr', wgWeek: 'KW 47', wgSaved: 'Learning gespeichert', wgLearn: 'Nicht vor 9:30 in den NQ', wgCat: 'Disziplin',
-    stripOn: 'Backtesting auf',
-    threeH: 'Jeder Trade endet auf eine von drei Arten.', threeSub: 'Blotter misst nicht, wie viel du verdient hast, sondern ob du deinem System gefolgt bist.',
-    monthH: 'Der Monat auf einen Blick.', monthSub: 'Jeder Tag zeigt, wie deine Trades endeten. Darüber deine Win-Rate, darunter die Bilanz jeder Woche. Ein Konto-Filter zeigt nur, was zu einem Konto gehört.',
-    monthAlt: 'Das Journal: Kalender mit Bilanz, Win-Rate und den Trades des Monats',
-    chartH: 'Der Chart gehört zum Trade.',
-    btH: 'Teste dein Setup, bevor es Geld kostet.', btSub: 'Mit dem Backtesting spielst du den Markt Kerze für Kerze nach. Du setzt Entry, Stop und Ziel, und Blotter rechnet jeden Trade in R.',
-    btCta: (d) => <>Backtesting ist im Abo <b>Journal + Backtesting</b> enthalten, für 14,99 € im Monat. Die ersten {d} Tage sind kostenlos.</>,
-    btTry: 'Backtesting kostenlos testen', btStart: 'Mit Backtesting starten',
-    proTag: 'Neu in Pro', proH: 'Backteste wie auf deinem Prop-Konto.',
-    proSub: 'Wähl ein Futures- oder CFD-Konto mit deiner Kontogröße. Blotter rechnet jeden Trade in Dollar, mit deinen Lots oder Kontrakten, und prüft die Regeln deiner Prop-Firma, Minute für Minute.',
-    mt: { sellP: ['1,08', '42'], buyP: ['1,08', '43'], lots: '0,50', risk: 'Risiko', riskV: '−102,50 $', ofAcct: 'vom Konto', ofAcctV: '0,21 %', margin: 'Margin', marginV: '542,16 $' },
-    fuActive: 'Aktiv', fuBal: '51.240,00 $',
-    proCta: (d) => <>Prop-Konten sind im Abo <b>Pro</b> enthalten, für 22,99 € im Monat. Die ersten {d} Tage sind kostenlos.</>,
-    proTry: 'Pro kostenlos testen', proStart: 'Mit Pro starten',
-    priceH: 'Drei Abos, jederzeit wechselbar.', priceSub: (d) => `Die ersten ${d} Tage sind kostenlos, danach gelten diese Endpreise. Monatlich kündbar, und du kannst jederzeit wechseln.`,
-    free: (d) => `${d} Tage kostenlos`, perMonth: 'im Monat', journalStart: 'Mit dem Journal starten',
-    faqH: 'Gut zu wissen', endH: 'Halte dich an das System.',
+
+    endH: 'Halte dich an das System.',
     endFineTrial: 'Danach ab 7,99 € im Monat. Kündigst du im Test, zahlst du nichts.', endFineNew: (d) => `Neu bei Blotter: ${d} Tage kostenlos, danach ab 7,99 € im Monat.`,
   },
   en: {
-    outcomes: ['Into the target, as planned. What counts is that the plan worked, not how much it made.', 'Stop moved to entry, no loss. The discipline people tend to forget.', 'The stop did its job, as planned. That is a clean trade too.'],
-    features: [
-      ['Screenshots', 'Paste from the clipboard with ⌘V, right on the entry.'],
-      ['Learnings', 'What you learned, as a timeline with categories and search.'],
-      ['Outlooks', 'HTF and LTF bias before the session, the check afterwards.'],
-      ['Up to 10 accounts', 'Live, funded, demo. Filtered with one click, in sync on every device.'],
+    h1a: 'Measure your discipline.', h1b: 'Not your account balance.',
+    lead: 'Blotter records how every trade ends: take profit, break even or stop loss. With a calendar, learnings, outlooks, backtesting and demo prop accounts.',
+    how: 'How Blotter works',
+    fineTrial: 'Then from €7.99 a month. Cancel monthly.', fineNew: (d) => `New to Blotter: ${d} days free, then from €7.99 a month.`,
+    toJournal: 'Open journal', tryDays: (d) => `Try ${d} days free`, choosePlan: 'Choose a plan',
+
+    threeH: 'Every trade ends in one of three ways.',
+    outcomes: [
+      ['TP', 'Take profit', 'Into the target, as planned. What counts is that the plan worked, not how much it made.'],
+      ['BE', 'Break even', 'Stop moved to entry, no loss. The discipline people tend to forget.'],
+      ['SL', 'Stop loss', 'The stop did its job, as planned. That is a clean trade too.'],
     ],
-    btPoints: [
-      ['Six markets', 'Nasdaq 100, S&P 500, DAX 40, gold, EUR/USD and GBP/USD.'],
-      ['From 1 minute to monthly', 'Ten timeframes, switched with one click.'],
-      ['Your own price data', 'Download it once for free and import it. The guide is included.'],
+    creedA: 'Blotter doesn’t count how much you made.', creedB: 'It counts whether you followed your system.',
+
+    jH: 'Your trading, day by day.',
+    steps: [
+      ['The month at a glance', 'Every day shows how your trades ended. Above it your win rate, next to each week its summary. A filter shows only what belongs to one account.'],
+      ['The chart belongs to the trade', 'Every entry with screenshot, setup, note and outcome. Paste screenshots straight from the clipboard with ⌘V.'],
+      ['What you learned', 'Learnings as a timeline, with categories and search. So you don’t make the same mistake twice.'],
+      ['The plan before the session', 'Outlooks with HTF and LTF bias before you trade. Afterwards the check: did it play out or not.'],
     ],
+    shotAlt: ['The journal calendar with win rate and weekly summary', 'A trading day with trade, screenshot and note', 'Learnings as a timeline', 'Outlooks with bias and check'],
+
+    btH: 'Test your setup before it costs money.',
+    btSub: 'Replay the market candle by candle. You set entry, stop and target, Blotter counts every trade in R and keeps the session’s stats.',
+    spec: [['6', 'markets', 'Nasdaq 100, S&P 500, DAX 40, gold, EUR/USD, GBP/USD'], ['10', 'timeframes', 'From 1 minute to monthly, switched with one click'], ['R', 'per trade', 'Entry, stop and target set, the result in R. Plus the session’s win rate and equity curve.']],
+    btPlan: (d) => <>In the <b>Journal + Backtesting</b> plan, €14.99 a month. The first {d} days are free.</>,
+    btTry: 'Try backtesting free', btStart: 'Start with backtesting',
+
+    proKicker: 'In Pro', proH: 'Backtest as if on your prop account.',
+    proSub: 'Pick a futures or CFD account in your size. Blotter counts every trade in dollars, with your lots or contracts, and checks your prop firm’s rules minute by minute.',
+    demo: 'Demo accounts for backtesting. No real money, no real orders.',
     propPoints: [
-      ['Futures accounts', '25K, 50K, 100K or 150K. NQ, ES, gold, euro and pound in whole contracts, as mini or micro.'],
-      ['CFD accounts', '10K, 25K, 50K or 100K. Lots from 0.01, bid and ask, spread, commission and margin.'],
-      ['Your prop firm’s rules', 'Profit target, daily loss and max loss, static or trailing. Typical rules come preset, fully adjustable.'],
-      ['Size by risk', 'Say how much you want to risk. Blotter works out the lots or contracts from your stop, commission included.'],
+      ['Futures', '25K to 150K. NQ, ES, gold, euro and pound in whole contracts, as mini or micro.'],
+      ['CFD', '10K to 100K. Lots from 0.01, bid and ask, spread, commission and margin.'],
+      ['Rules', 'Profit target, daily loss and max loss, static or trailing. At the limit Blotter closes the position.'],
+      ['Size by risk', 'Say how much you want to risk. Blotter works out lots or contracts from your stop.'],
     ],
-    meters: [['Profit target', '+$1,240 of $3,000'], ['Daily loss', '−$150 of $1,200'], ['Max loss', 'Limit $49,240']],
+    mt: { sellP: ['1.08', '42'], buyP: ['1.08', '43'], lots: '0.50', risk: 'Risk', riskV: '−$102.50', ofAcct: 'of account', ofAcctV: '0.21%', margin: 'Margin', marginV: '$542.16' },
+    fuActive: 'Active', fuBal: '$51,240.00', meters: [['Profit target', '+$1,240 of $3,000', 41, 'tp'], ['Daily loss', '−$150 of $1,200', 12.5, 'sl'], ['Max loss', 'Limit $49,240', 0, 'sl']],
+    proPlan: (d) => <>In the <b>Pro</b> plan, €22.99 a month. The first {d} days are free.</>,
+    proTry: 'Try Pro free', proStart: 'Start with Pro',
+
+    moreH: 'And everything a journal needs.',
+    more: [
+      ['Up to 10 accounts', 'Live, funded, demo. A filter shows only what belongs to one account.'],
+      ['On every device', 'In the browser on Mac, Windows, iPhone and Android. Your entries are the same everywhere.'],
+      ['15 colour themes', 'Dark or light, from Deep sea to Sand. The journal looks the way you work.'],
+      ['Screenshots with ⌘V', 'Straight from the clipboard onto the entry, no detour through files.'],
+      ['Weekly summary', 'Next to each week its summary of TP, BE and SL, above it the month’s win rate.'],
+      ['Only for you', 'Every account has its own separate data area. Screenshots are stored privately.'],
+    ],
+
+    priceH: 'Three plans. Switch any time.',
+    priceSub: (d) => `The first ${d} days are free, after that these final prices apply. Cancel monthly.`,
+    perMonth: 'a month', incl: 'Included', then: (d, a) => `${d} days free, then ${a} a month.`, journalStart: 'Start with the journal', plansLabel: 'Choose a plan',
     tiers: [
-      { id: 'journal', name: 'Journal', amt: '€7.99', lead: 'Everything you need to record and review your live trades.',
+      { id: 'journal', name: 'Journal', amt: '€7.99', lead: 'Record and review your live trades.',
         list: ['Unlimited trades, learnings and outlooks', 'Calendar with win rate and weekly summary', 'Screenshots on every entry', 'Up to 10 accounts, all devices in sync', '15 colour themes, dark or light'] },
-      { id: 'backtest', name: 'Journal + Backtesting', amt: '€14.99', lead: 'Everything in the journal, plus the market to replay.',
+      { id: 'backtest', name: 'Journal + Backtesting', amt: '€14.99', lead: 'Plus the market to replay.',
         list: ['The complete journal', 'Candle-by-candle backtesting, from 1 minute to monthly', 'Six markets with your own price data', 'Drawing tools, every trade in R', 'Stats and equity curve per session'] },
-      { id: 'pro', name: 'Pro', amt: '€22.99', lead: 'Journal and backtesting, plus prop accounts for futures and CFDs.',
+      { id: 'pro', name: 'Pro', amt: '€22.99', lead: 'Plus demo prop accounts for futures and CFDs.',
         list: ['Everything in Journal + Backtesting', 'Futures accounts from 25K to 150K, in contracts', 'CFD accounts from 10K to 100K, in lots from 0.01', 'Profit target, daily loss and max loss', 'Balance and stats in dollars'] },
     ],
+
+    faqH: 'Good to know', faqSub: 'The questions people ask most before they start.',
     faq: (days) => [
       ['Who can see my trades?', 'Only you. Every account has its own separate data area, and screenshots are kept in private storage.'],
       ['Is it about my account balance?', 'Not in the journal. Blotter records whether a trade ended at take profit, stop loss or break even. That way you measure how well you follow your system, not how your day went. Only on the prop accounts in backtesting do you count in dollars, because that is where the prop firm’s rules apply.'],
@@ -136,41 +172,14 @@ const COPY = {
       ['Do I need an app?', 'No. Blotter runs in the browser on Mac, Windows, iPhone and Android. Your entries are the same on every device.'],
       ['How do I cancel?', 'In the journal under Settings → “Manage or cancel plan”. Your plan then runs until the end of the paid month. If you cancel during the trial, your access ends with the last trial day and nothing is charged.'],
     ],
-    toJournal: 'Open journal', tryDays: (d) => `Try ${d} days free`, choosePlan: 'Choose a plan',
-    h1a: 'Measure your discipline.', h1b: 'Not your account balance.',
-    lead: 'Blotter is the trading journal that records how every trade ends: take profit, break even or stop loss. With a calendar, screenshots, learnings, outlooks, backtesting and prop accounts.',
-    look: 'Take a look',
-    fineTrial: 'Then from €7.99 a month. Cancel monthly, no minimum term.', fineNew: (d) => `New to Blotter: ${d} days free, then from €7.99 a month. Cancel monthly.`,
-    wgWin: 'Win rate, November', wgWinV: '67%', wgLong: 'NQ, long', wgR: '+2.4 R', wgSetup: 'Breakout, 15:42', wgWeek: 'Week 47', wgSaved: 'Learning saved', wgLearn: 'No NQ before 9:30', wgCat: 'Discipline',
-    stripOn: 'Backtesting on',
-    threeH: 'Every trade ends in one of three ways.', threeSub: 'Blotter doesn’t measure how much you made, but whether you followed your system.',
-    monthH: 'The month at a glance.', monthSub: 'Every day shows how your trades ended. Above it your win rate, below it the summary of each week. An account filter shows only what belongs to one account.',
-    monthAlt: 'The journal: calendar with summary, win rate and the trades of the month',
-    chartH: 'The chart belongs to the trade.',
-    btH: 'Test your setup before it costs money.', btSub: 'With backtesting you replay the market candle by candle. You set entry, stop and target, and Blotter counts every trade in R.',
-    btCta: (d) => <>Backtesting is included in the <b>Journal + Backtesting</b> plan, for €14.99 a month. The first {d} days are free.</>,
-    btTry: 'Try backtesting free', btStart: 'Start with backtesting',
-    proTag: 'New in Pro', proH: 'Backtest as if on your prop account.',
-    proSub: 'Pick a futures or CFD account with your account size. Blotter counts every trade in dollars, with your lots or contracts, and checks your prop firm’s rules minute by minute.',
-    mt: { sellP: ['1.08', '42'], buyP: ['1.08', '43'], lots: '0.50', risk: 'Risk', riskV: '−$102.50', ofAcct: 'of account', ofAcctV: '0.21%', margin: 'Margin', marginV: '$542.16' },
-    fuActive: 'Active', fuBal: '$51,240.00',
-    proCta: (d) => <>Prop accounts are included in the <b>Pro</b> plan, for €22.99 a month. The first {d} days are free.</>,
-    proTry: 'Try Pro free', proStart: 'Start with Pro',
-    priceH: 'Three plans, switch any time.', priceSub: (d) => `The first ${d} days are free, after that these final prices apply. Cancel monthly, and switch whenever you like.`,
-    free: (d) => `${d} days free`, perMonth: 'a month', journalStart: 'Start with the journal',
-    faqH: 'Good to know', endH: 'Stick to the system.',
+
+    endH: 'Stick to the system.',
     endFineTrial: 'Then from €7.99 a month. Cancel during the trial and you pay nothing.', endFineNew: (d) => `New to Blotter: ${d} days free, then from €7.99 a month.`,
   },
 };
 
-const RING = (
-  <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
-    <circle cx="37" cy="37" r="30" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="8" />
-    <circle cx="37" cy="37" r="30" fill="none" stroke="#34D399" strokeWidth="8" strokeDasharray="125.7 188.5" strokeLinecap="round" transform="rotate(-90 37 37)" />
-    <circle cx="37" cy="37" r="30" fill="none" stroke="#94A3B8" strokeWidth="8" strokeDasharray="20 188.5" strokeDashoffset="-131" transform="rotate(-90 37 37)" />
-    <circle cx="37" cy="37" r="30" fill="none" stroke="#FB7185" strokeWidth="8" strokeDasharray="26 188.5" strokeDashoffset="-156" transform="rotate(-90 37 37)" />
-  </svg>
-);
+// the closing line: a month of R, drawn across the page
+const END_LINE = 'M0 300 C80 296 120 270 180 276 S280 250 330 232 S420 246 470 214 S560 170 620 182 S700 140 760 118 S860 96 920 70 S1000 40 1040 34';
 
 export default async function Home() {
   const lang = getLang(), c = COPY[lang], L = (p) => lp(lang, p);
@@ -189,160 +198,188 @@ export default async function Home() {
   const start = active ? '/app' : loggedIn ? L('/abo') : L('/login') + '?next=' + L('/abo');
   const startLabel = active ? c.toJournal : trial ? c.tryDays(TRIAL_DAYS) : c.choosePlan;
   const choose = (plan) => (loggedIn ? L('/abo') + '?plan=' + plan : L('/login') + '?next=' + encodeURIComponent(L('/abo') + '?plan=' + plan));
+  const phones = ['phone-calendar', 'phone-day', 'phone-learnings', 'phone-outlooks'];
   return (
     <>
+      <canvas className="light" aria-hidden="true" />
       <Nav loggedIn={loggedIn} />
       <main className="lp">
-        <div className="blob" aria-hidden="true" style={{ width: 760, height: 540, left: '46%', top: -180, background: 'radial-gradient(closest-side, #2D5B75, transparent)', opacity: 0.6 }} />
-        <div className="blob" aria-hidden="true" style={{ width: 560, height: 460, left: '68%', top: 120, background: 'radial-gradient(closest-side, #447794, transparent)', opacity: 0.4 }} />
 
-        {/* 1 · the claim, a phone with its numbers floating around it */}
-        <section className="wrap hero" data-scene="hero">
-          <h1><span className="in" style={{ '--t': '.05s' }}>{c.h1a}</span><span className="in g" style={{ '--t': '.18s' }}>{c.h1b}</span></h1>
-          <p className="lead in" style={{ '--t': '.32s' }}>{c.lead}</p>
-          <div className="cta in" style={{ '--t': '.44s' }}>
-            <a className="btn primary" href={start}>{startLabel}</a>
-            <a className="btn" href="#funktionen">{c.look}</a>
-          </div>
-          <p className="fine in" style={{ '--t': '.52s' }}>{trial ? c.fineTrial : c.fineNew(TRIAL_DAYS)}</p>
-          <div className="comp" aria-hidden="true">
-            <div className="aur" />
-            <div className="hphone in" style={{ '--t': '.5s' }}><img src={IMG + 'phone-start.webp'} width="780" height="1328" alt="" fetchPriority="high" /></div>
-            <div className="wg wg1 glass in" style={{ '--t': '.75s' }}><div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>{RING}<span><small>{c.wgWin}</small><b className="big">{c.wgWinV}</b><small><span style={{ color: '#34D399' }}>18 TP</span>  4 BE  <span style={{ color: '#FB7185' }}>5 SL</span></small></span></div></div>
-            <div className="wg wg2 glass in" style={{ '--t': '.9s' }}><div style={{ '--fd': '-2s' }}><span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><small>{c.wgLong}</small><span className="pill" style={{ color: '#061222', background: '#34D399' }}>TP</span></span><b className="big" style={{ color: '#34D399', marginTop: 6 }}>{c.wgR}</b><small>{c.wgSetup}</small></div></div>
-            <div className="wg wg3 glass in" style={{ '--t': '1.05s' }}><div style={{ '--fd': '-4s' }}><small>{c.wgWeek}</small><span className="days"><i className="tp" /><i className="sl" /><i className="tp" /><i className="be" /><i className="no" /></span></div></div>
-            <div className="wg wg4 glass in" style={{ '--t': '1.2s' }}><div style={{ '--fd': '-1s' }}><small>{c.wgSaved}</small><b style={{ display: 'block', fontSize: 15, fontWeight: 600, marginTop: 6, lineHeight: 1.4 }}>{c.wgLearn}</b><span className="pill" style={{ marginTop: 8, color: '#D7E7F2', background: 'rgba(68,119,148,.24)' }}>{c.wgCat}</span></div></div>
-          </div>
-        </section>
-
-        <div className="wrap strip" data-reveal><em>{c.stripOn}</em><span className="glass">Nasdaq 100</span><span className="glass">S&amp;P 500</span><span className="glass">DAX 40</span><span className="glass">Gold</span><span className="glass">EUR/USD</span><span className="glass">GBP/USD</span></div>
-
-        {/* 2 · three ways a trade ends */}
-        <section className="wrap sec mid">
-          <h2 data-reveal>{c.threeH}</h2>
-          <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.threeSub}</p>
-          <div className="three">
-            {OUTCOME_ART.map((o, i) => (
-              <div key={o.k} className="oc glass" data-reveal style={{ '--d': i * 0.1 + 's', '--glow': o.glow }}>
-                <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path className="sp" d={o.path} fill="none" stroke={o.color} strokeWidth="2.5" strokeLinecap="round" /><circle cx={o.end[0]} cy={o.end[1]} r="3.5" fill={o.color} /></svg>
-                <b className="big" style={{ color: o.color }}>{o.k}</b>
-                <h3>{o.name}</h3>
-                <p>{c.outcomes[i]}</p>
+        {/* 1 · the claim, and the journal as an exploded drawing */}
+        <section className="hero" data-scene="hero">
+          <div className="wrap hero-in">
+            <div className="hero-copy">
+              <h1 className="d1"><span className="ln"><span>{c.h1a}</span></span><span className="ln"><span>{c.h1b}</span></span></h1>
+              <p className="lede h-rise">{c.lead}</p>
+              <div className="hero-act h-rise">
+                <a className="btn primary" data-magnet href={start}>{startLabel}</a>
+                <a className="tlink" href="#idee">{c.how}</a>
               </div>
-            ))}
+              <p className="fine h-rise">{trial ? c.fineTrial : c.fineNew(TRIAL_DAYS)}</p>
+            </div>
+            <div className="stage"><Instrument lang={lang} /></div>
           </div>
         </section>
 
-        {/* 3 · the month: the journal swings into place */}
-        <section className="wrap sec row" id="funktionen">
-          <div>
-            <h2 data-reveal>{c.monthH}</h2>
-            <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.monthSub}</p>
-          </div>
-          <div className="tilt" data-scene="tilt"><img src={IMG + 'journal-desktop.webp'} width="2400" height="1500" alt={c.monthAlt} loading="lazy" decoding="async" /></div>
-        </section>
-
-        {/* 4 · two phones drift apart while the list comes in */}
-        <section className="wrap sec row rev">
-          <div className="duo" data-scene="duo" aria-hidden="true">
-            <img className="a" src={IMG + 'phone-day.webp'} width="780" height="1328" alt="" loading="lazy" decoding="async" />
-            <img className="b" src={IMG + 'phone-learnings.webp'} width="780" height="1328" alt="" loading="lazy" decoding="async" />
-          </div>
-          <div>
-            <h2 data-reveal>{c.chartH}</h2>
-            <div className="list">
-              {c.features.map(([h, p], i) => (
-                <div key={h} data-reveal style={{ '--d': i * 0.08 + 's' }}><span className="ic glass">{FEATURE_ICONS[i]}</span><span><b>{h}</b>{p}</span></div>
+        {/* 2 · three ways a trade ends: the ledger */}
+        <section className="creed" id="idee">
+          <div className="wrap">
+            <h2 className="d2 creed-h">{c.threeH}</h2>
+            <ol className="ledger">
+              {c.outcomes.map(([k, name, p]) => (
+                <li key={k} className={'lg lg-' + k.toLowerCase()} data-scene="ledger">
+                  <b className="lg-k">{k}</b>
+                  <span className="lg-t"><span className="lg-n">{name}</span><span className="lg-p">{p}</span></span>
+                </li>
               ))}
+            </ol>
+            <p className="creed-l d2" data-scene="creed"><span className="ln"><span>{c.creedA}</span></span><span className="ln"><span>{c.creedB}</span></span></p>
+          </div>
+        </section>
+
+        {/* 3 · the journal: the window stays, the phone turns the pages */}
+        <section className="show" id="journal" data-scene="show">
+          <div className="wrap show-in">
+            <div className="show-copy">
+              <h2 className="d2">{c.jH}</h2>
+              <ol className="steps">
+                {c.steps.map(([h, p], i) => (
+                  <li key={h} className="step" data-step={i}>
+                    <h3 className="d3">{h}</h3>
+                    <p>{p}</p>
+                    <img className="step-shot" src={IMG + phones[i] + '.webp'} width="780" height="1328" alt={c.shotAlt[i]} loading="lazy" decoding="async" />
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="show-stage" aria-hidden="true">
+              <div className="show-sticky">
+                <figure className="desk"><img src={IMG + 'journal-desktop.webp'} width="2400" height="1500" alt="" loading="lazy" decoding="async" /></figure>
+                <figure className="phone">
+                  {phones.map((p, i) => <img key={p} className={'ph-' + i} src={IMG + p + '.webp'} width="780" height="1328" alt="" loading="lazy" decoding="async" />)}
+                </figure>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5 · backtesting: the replay runs with the scroll */}
-        <section className="sec" id="backtesting">
-          <div className="blob" aria-hidden="true" style={{ width: 900, height: 520, left: '20%', top: 160, background: 'radial-gradient(closest-side, #447794, transparent)', opacity: 0.22 }} />
-          <div className="wrap mid">
-            <h2 data-reveal>{c.btH}</h2>
-            <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.btSub}</p>
+        {/* 4 · backtesting: the replay runs with the scroll */}
+        <section className="bt" id="backtesting">
+          <div className="wrap sec-head">
+            <h2 className="d2">{c.btH}</h2>
+            <p className="lede">{c.btSub}</p>
           </div>
           <Replay lang={lang} />
           <div className="wrap">
-            <ul className="pts">
-              {c.btPoints.map(([h, p], i) => <li key={h} className="glass" data-reveal style={{ '--d': i * 0.08 + 's' }}><b>{h}</b><span>{p}</span></li>)}
-            </ul>
-            <div className="bts-cta glass" data-reveal>
-              <p>{c.btCta(TRIAL_DAYS)}</p>
-              <a className="btn primary" href={choose('backtest')}>{trial ? c.btTry : c.btStart}</a>
-            </div>
-          </div>
-        </section>
-
-        {/* 6 · Pro: prop accounts, a CFD ticket and a futures account as the picture */}
-        <section className="wrap sec row" id="prop">
-          <div>
-            <span className="pro-tag" data-reveal>{c.proTag}</span>
-            <h2 data-reveal>{c.proH}</h2>
-            <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.proSub}</p>
-            <div className="list">
-              {c.propPoints.map(([h, p], i) => (
-                <div key={h} data-reveal style={{ '--d': i * 0.08 + 's' }}><span className="ic glass">{PROP_ICONS[i]}</span><span><b>{h}</b>{p}</span></div>
+            <dl className="spec">
+              {c.spec.map(([n, u, p]) => (
+                <div key={u}><dt><b>{n}</b> {u}</dt><dd>{p}</dd></div>
               ))}
-            </div>
-          </div>
-          <div className="pa-vis" aria-hidden="true">
-            <div className="pa-mt glass" data-reveal>
-              <div className="pa-h"><span className="pa-tg cfd">CFD 50K</span><b>EURUSD</b><small>Euro vs US Dollar</small></div>
-              <div className="pa-oc"><span className="s"><small>SELL</small><span>{c.mt.sellP[0]}<big>{c.mt.sellP[1]}</big><sup>3</sup></span></span><em>{c.mt.lots}<small>Lots</small></em><span className="b"><small>BUY</small><span>{c.mt.buyP[0]}<big>{c.mt.buyP[1]}</big><sup>1</sup></span></span></div>
-              <div className="pa-kv"><span><small>{c.mt.risk}</small><b className="dn">{c.mt.riskV}</b></span><span><small>{c.mt.ofAcct}</small><b>{c.mt.ofAcctV}</b></span><span><small>{c.mt.margin}</small><b>{c.mt.marginV}</b></span></div>
-            </div>
-            <div className="pa-fu glass" data-reveal style={{ '--d': '.12s' }}>
-              <div className="pa-h"><span className="pa-tg fut">Futures 50K</span><span className="pa-ok">{c.fuActive}</span></div>
-              <b className="pa-bal">{c.fuBal}</b>
-              {c.meters.map(([l, v], i) => <div key={l} className="pa-m"><span>{l}<b>{v}</b></span><i style={{ '--w': METER_ART[i][0] + '%', '--c': METER_ART[i][1] }} /></div>)}
-              <div className="pa-ct"><span>MNQ</span>{[1, 2, 3, 5, 10].map((n) => <i key={n} className={n === 2 ? 'on' : ''}>{n}</i>)}</div>
+            </dl>
+            <div className="plan-line">
+              <p>{c.btPlan(TRIAL_DAYS)}</p>
+              <a className="btn" href={choose('backtest')}>{trial ? c.btTry : c.btStart}</a>
             </div>
           </div>
         </section>
-        <div className="wrap">
-          <div className="bts-cta glass" data-reveal>
-            <p>{c.proCta(TRIAL_DAYS)}</p>
-            <a className="btn primary" href={choose('pro')}>{trial ? c.proTry : c.proStart}</a>
-          </div>
-        </div>
 
-        {/* 7 · price */}
-        <section className="wrap sec mid" id="preis">
-          <div className="blob" aria-hidden="true" style={{ width: 700, height: 420, left: '30%', top: 260, background: 'radial-gradient(closest-side, #2D5B75, transparent)', opacity: 0.4 }} />
-          <h2 data-reveal>{c.priceH}</h2>
-          <p className="sub" data-reveal style={{ '--d': '.06s' }}>{c.priceSub(TRIAL_DAYS)}</p>
-          <div className="tiers">
-            {c.tiers.map((t, k) => (
-              <article key={t.id} className={'tier ' + (t.id === 'pro' ? 'plus' : 'glass')} data-reveal style={{ '--d': k * 0.1 + 's' }} aria-labelledby={'tier-' + t.id}>
-                <div className="th"><h3 id={'tier-' + t.id}>{t.name}</h3><span className="free">{c.free(TRIAL_DAYS)}</span></div>
-                <p className="amt"><b>{t.amt}</b><span>{c.perMonth}</span></p>
-                <p className="tl">{t.lead}</p>
-                <a className={'btn' + (t.id === 'pro' ? ' primary' : '')} href={choose(t.id)}>{trial ? c.tryDays(TRIAL_DAYS) : t.id === 'pro' ? c.proStart : t.id === 'backtest' ? c.btStart : c.journalStart}</a>
-                <ul>{t.list.map((x) => <li key={x}>{CHECK}{x}</li>)}</ul>
-              </article>
-            ))}
+        {/* 5 · demo prop accounts: a CFD ticket and a futures account */}
+        <section className="prop" id="prop">
+          <div className="wrap prop-in">
+            <div className="prop-copy">
+              <p className="kicker">{c.proKicker}</p>
+              <h2 className="d2">{c.proH}</h2>
+              <p className="lede">{c.proSub}</p>
+              <p className="demo">{c.demo}</p>
+              <dl className="pts">
+                {c.propPoints.map(([h, p]) => <div key={h}><dt>{h}</dt><dd>{p}</dd></div>)}
+              </dl>
+            </div>
+            <div className="prop-vis" aria-hidden="true" data-scene="prop">
+              <div className="obj o-mt">
+                <div className="o-h"><span className="o-tg">CFD 50K</span><b className="num">EURUSD</b><small>Demo</small></div>
+                <div className="o-oc">
+                  <span className="s"><small>SELL</small><span className="num">{c.mt.sellP[0]}<big>{c.mt.sellP[1]}</big><sup>3</sup></span></span>
+                  <em className="num">{c.mt.lots}<small>Lots</small></em>
+                  <span className="b"><small>BUY</small><span className="num">{c.mt.buyP[0]}<big>{c.mt.buyP[1]}</big><sup>1</sup></span></span>
+                </div>
+                <div className="o-kv"><span><small>{c.mt.risk}</small><b className="num dn">{c.mt.riskV}</b></span><span><small>{c.mt.ofAcct}</small><b className="num">{c.mt.ofAcctV}</b></span><span><small>{c.mt.margin}</small><b className="num">{c.mt.marginV}</b></span></div>
+              </div>
+              <div className="obj o-fu">
+                <div className="o-h"><span className="o-tg">Futures 50K</span><span className="o-ok">{c.fuActive}</span><small>Demo</small></div>
+                <b className="o-bal num">{c.fuBal}</b>
+                {c.meters.map(([l, v, w, k]) => <div key={l} className="o-m"><span>{l}<b className="num">{v}</b></span><i className={k} style={{ '--w': w + '%' }} /></div>)}
+                <div className="o-ct"><span className="num">MNQ</span>{[1, 2, 3, 5, 10].map((n) => <i key={n} className={'num' + (n === 2 ? ' on' : '')}>{n}</i>)}</div>
+              </div>
+            </div>
+          </div>
+          <div className="wrap">
+            <div className="plan-line">
+              <p>{c.proPlan(TRIAL_DAYS)}</p>
+              <a className="btn" href={choose('pro')}>{trial ? c.proTry : c.proStart}</a>
+            </div>
+          </div>
+        </section>
+
+        {/* 6 · the rest of the journal, as an index */}
+        <section className="more">
+          <div className="wrap more-in">
+            <h2 className="d2">{c.moreH}</h2>
+            <dl className="idx">
+              {c.more.map(([h, p]) => <div key={h}><dt className="d3">{h}</dt><dd>{p}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        {/* 7 · price: pick a plan on the left, see what it holds on the right */}
+        <section className="price" id="preis">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="d2">{c.priceH}</h2>
+              <p className="lede">{c.priceSub(TRIAL_DAYS)}</p>
+            </div>
+            <div className="picker">
+              <fieldset className="pk-list">
+                <legend className="sr">{c.plansLabel}</legend>
+                {c.tiers.map((t) => (
+                  <label key={t.id} className={'pk pk-' + t.id}>
+                    <input type="radio" name="pk" value={t.id} defaultChecked={t.id === 'pro'} />
+                    <span className="pk-n">{t.name}</span>
+                    <span className="pk-l">{t.lead}</span>
+                    <span className="pk-a"><b>{t.amt}</b><small>{c.perMonth}</small></span>
+                  </label>
+                ))}
+              </fieldset>
+              <div className="pk-panels">
+                {c.tiers.map((t) => (
+                  <div key={t.id} className={'pk-p pk-p-' + t.id}>
+                    <p className="pk-h">{c.incl}</p>
+                    <ul>{t.list.map((x) => <li key={x}>{x}</li>)}</ul>
+                    <a className="btn primary" data-magnet href={choose(t.id)}>{trial ? c.tryDays(TRIAL_DAYS) : t.id === 'pro' ? c.proStart : t.id === 'backtest' ? c.btStart : c.journalStart}</a>
+                    <p className="fine">{trial ? c.then(TRIAL_DAYS, t.amt) : t.amt + ' ' + c.perMonth}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* 8 · questions */}
-        <section className="wrap sec mid" id="fragen">
-          <h2 data-reveal>{c.faqH}</h2>
-          <div className="faq" data-reveal style={{ '--d': '.08s' }}>
-            {c.faq(TRIAL_DAYS).map(([q, a]) => <details key={q} className="glass"><summary>{q}</summary><p>{a}</p></details>)}
+        <section className="faq" id="fragen">
+          <div className="wrap faq-in">
+            <div className="faq-head"><h2 className="d2">{c.faqH}</h2><p className="lede">{c.faqSub}</p></div>
+            <div className="qa">
+              {c.faq(TRIAL_DAYS).map(([q, a]) => <details key={q}><summary><span>{q}</span><i aria-hidden="true" /></summary><p>{a}</p></details>)}
+            </div>
           </div>
         </section>
 
-        {/* 9 · the closing line, the glow comes up behind it */}
+        {/* 9 · the close: a month of R drawn across the page */}
         <section className="end" data-scene="end">
-          <div className="glow" aria-hidden="true" />
-          <div className="wrap">
-            <h2>{c.endH}</h2>
-            <div className="cta"><a className="btn primary" href={start}>{startLabel}</a></div>
-            <p className="fine">{trial ? c.endFineTrial : c.endFineNew(TRIAL_DAYS)}</p>
+          <svg className="end-line" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true"><path d={END_LINE} pathLength="1" /></svg>
+          <div className="wrap end-in">
+            <h2 className="d1">{c.endH}</h2>
+            <div className="end-act"><a className="btn primary" data-magnet href={start}>{startLabel}</a><p className="fine">{trial ? c.endFineTrial : c.endFineNew(TRIAL_DAYS)}</p></div>
           </div>
         </section>
       </main>
