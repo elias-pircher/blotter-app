@@ -3207,7 +3207,7 @@ function normSettings(d){
    names (acctNames.main / .neben); those become the first two accounts with the same ids. */
 const MAX_ACCTS = 10;
 const AC_KEYS = ['gold', 'silver', 'violet', 'coral', 'mint', 'rose', 'sky', 'lemon', 'blue', 'sand'];
-const ACCT_PH = ['z. B. FTMO 100k', 'z. B. Privatkonto', 'z. B. Apex 50k', 'z. B. Topstep', 'z. B. Demokonto'];
+const ACCT_PH = ['z. B. Funded 100K', 'z. B. Privatkonto', 'z. B. Eval 50K', 'z. B. Challenge 2', 'z. B. Demokonto'];
 const acctDefault = (id, i) => id === 'main' ? 'Main-Konto' : id === 'neben' ? 'Neben-Konto' : 'Konto ' + (i + 1);
 function normAccounts(d){
   let src = Array.isArray(d.accounts) ? d.accounts : null;
@@ -3314,7 +3314,7 @@ function btLockHtml(){
         <ul class="lock-pts">
           <li>Kerze für Kerze abspielen, von 1 Minute bis Monthly</li>
           <li>Entry, Stop und Ziel setzen, jeder Trade in R</li>
-          <li>Zeichnen wie bei TradingView: Trendlinien, Fibonacci, Rechtecke, Long und Short</li>
+          <li>Zeichenwerkzeuge: Trendlinien, Fibonacci, Rechtecke, Long und Short</li>
           <li>Win-Rate, Profit Factor und Equity-Kurve pro Session</li>
           <li>Sechs Märkte mit deinen eigenen Kursdaten, privat in deinem Konto</li>
         </ul>
@@ -3329,16 +3329,16 @@ function propLockHtml(){
   const back = !btLocked();
   const m = (l, v, w, c) => `<div class="pl-m"><span>${l}<b>${v}</b></span><i style="--w:${w}%;--c:${c}"></i></div>`;
   return `<div class="bt-lock">
-    <div class="page-head"><div class="grow"><h1>Prop-Konten</h1><p>Backteste wie auf einem echten Konto, mit Lots, Kontrakten, Dollar und den Regeln der Prop-Firmen.</p></div></div>
+    <div class="page-head"><div class="grow"><h1>Prop-Konten</h1><p>Demo-Konten fürs Backtesting, mit Lots, Kontrakten, Dollar und den Regeln einer Prop-Firma.</p></div></div>
     <section class="lock-card" aria-labelledby="plock-h">
       <div class="lock-txt">
         <h2 id="plock-h">Im Abo Pro</h2>
         <p>${back ? 'Du hast Journal + Backtesting. Mit Pro tradest du deine Backtests zusätzlich auf simulierten Konten:' : 'Dein Abo ist das Journal. Mit Pro bekommst du das Backtesting und dazu simulierte Konten:'}</p>
         <ul class="lock-pts">
-          <li>Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten wie bei Tradesea</li>
-          <li>CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01 wie in MetaTrader 5</li>
+          <li>Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten</li>
+          <li>CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01</li>
           <li>Bid und Ask, Spread, Kommission und Margin, jeder Trade in Dollar</li>
-          <li>Gewinnziel, Tagesverlust und Max. Verlust wie bei Lucid und FTMO, statisch oder trailing</li>
+          <li>Gewinnziel, Tagesverlust und Max. Verlust, statisch oder trailing</li>
           <li>Teilschließen, Größe nach Risiko und eine Anleitung direkt auf der Seite</li>
         </ul>
         <div class="lock-act"><a class="btn primary" href="/abo?plan=pro">Auf Pro wechseln</a><small>22,99 € im Monat. Heute zahlst du nur die Differenz für die restlichen Tage.</small></div>

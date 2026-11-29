@@ -1972,7 +1972,7 @@ function normSettings(d){
    names (acctNames.main / .neben); those become the first two accounts with the same ids. */
 const MAX_ACCTS = 10;
 const AC_KEYS = ['gold', 'silver', 'violet', 'coral', 'mint', 'rose', 'sky', 'lemon', 'blue', 'sand'];
-const ACCT_PH = ['e.g. FTMO 100k', 'e.g. Personal account', 'e.g. Apex 50k', 'e.g. Topstep', 'e.g. Demo account'];
+const ACCT_PH = ['e.g. Funded 100K', 'e.g. Personal account', 'e.g. Eval 50K', 'e.g. Challenge 2', 'e.g. Demo account'];
 const acctDefault = (id, i) => id === 'main' ? 'Main account' : id === 'neben' ? 'Second account' : 'Account ' + (i + 1);
 function normAccounts(d){
   let src = Array.isArray(d.accounts) ? d.accounts : null;
@@ -2079,7 +2079,7 @@ function btLockHtml(){
         <ul class="lock-pts">
           <li>Candle-by-candle replay, from 1 minute to monthly</li>
           <li>Set entry, stop and target, every trade in R</li>
-          <li>Drawing like on TradingView: trend lines, Fibonacci, rectangles, long and short</li>
+          <li>Drawing tools: trend lines, Fibonacci, rectangles, long and short</li>
           <li>Win rate, profit factor and equity curve per session</li>
           <li>Six markets with your own price data, private in your account</li>
         </ul>
@@ -2094,16 +2094,16 @@ function propLockHtml(){
   const back = !btLocked();
   const m = (l, v, w, c) => `<div class="pl-m"><span>${l}<b>${v}</b></span><i style="--w:${w}%;--c:${c}"></i></div>`;
   return `<div class="bt-lock">
-    <div class="page-head"><div class="grow"><h1>Prop accounts</h1><p>Backtest as if on a real account, with lots, contracts, dollars and the prop firms’ rules.</p></div></div>
+    <div class="page-head"><div class="grow"><h1>Prop accounts</h1><p>Demo accounts for backtesting, with lots, contracts, dollars and a prop firm’s rules.</p></div></div>
     <section class="lock-card" aria-labelledby="plock-h">
       <div class="lock-txt">
         <h2 id="plock-h">In the Pro plan</h2>
         <p>${back ? 'You have Journal + Backtesting. With Pro you also trade your backtests on simulated accounts:' : 'Your plan is the journal. With Pro you get backtesting plus simulated accounts:'}</p>
         <ul class="lock-pts">
-          <li>Futures accounts with 25K, 50K, 100K or 150K, in whole contracts like on Tradesea</li>
-          <li>CFD accounts with 10K, 25K, 50K or 100K, in lots from 0.01 like in MetaTrader 5</li>
+          <li>Futures accounts with 25K, 50K, 100K or 150K, in whole contracts</li>
+          <li>CFD accounts with 10K, 25K, 50K or 100K, in lots from 0.01</li>
           <li>Bid and ask, spread, commission and margin, every trade in dollars</li>
-          <li>Profit target, daily loss and max loss like at Lucid and FTMO, static or trailing</li>
+          <li>Profit target, daily loss and max loss, static or trailing</li>
           <li>Partial closes, size by risk and a guide right on the page</li>
         </ul>
         <div class="lock-act"><a class="btn primary" href="/abo?plan=pro">Switch to Pro</a><small>€22.99 a month. Today you only pay the difference for the remaining days.</small></div>
@@ -2158,8 +2158,8 @@ const HELP_FAQ = [
   ['bt', 'Where do I get price data?', 'You download 1-minute data once yourself, for example for free from HistData, and import it on the backtesting page. There’s a step-by-step guide there. Exports from MetaTrader and Dukascopy work too. Nasdaq 100, S&P 500, DAX 40, gold, EUR/USD and GBP/USD are available.'],
   ['bt', 'Can I draw on the backtesting chart?', 'Yes. The tools are to the left of the chart: trend lines, horizontal and vertical lines, channels, Fibonacci, rectangles, text, arrows, long and short position and more. Clicking a drawing shows its colour, width and style at the top. Drawings belong to the session and stay in place on every timeframe. ' + (HELP_MAC ? '⌘Z' : 'Ctrl+Z') + ' undoes a step.'],
   ['bt', 'How do I change candle colours and the background?', 'The gear at the top right of backtesting opens the chart settings: chart type (including Heikin Ashi, bars, line), colours for body, border and wick, background, grid, crosshair and price scale. The settings apply to all your sessions.'],
-  ['prop', 'What are prop accounts?', 'Simulated accounts for backtesting, in the Pro plan for €22.99 a month. You pick a futures account (25K to 150K) or a CFD account (10K to 100K) and trade your session on it: with lots or contracts, spread and commission, the balance in dollars and a prop firm’s rules. A guide is right on the prop accounts page.'],
-  ['prop', 'How do I choose the position size?', 'On CFD accounts in lots from 0.01, like in MetaTrader 5. On futures in whole contracts, as mini or micro (a micro is a tenth). With “Size by risk” you enter how much you want to risk, in percent or dollars, and Blotter works out the right size from your stop, commission included.'],
+  ['prop', 'What are prop accounts?', 'Demo accounts for backtesting, no real money, in the Pro plan for €22.99 a month. You pick a futures account (25K to 150K) or a CFD account (10K to 100K) and trade your session on it: with lots or contracts, spread and commission, the balance in dollars and a prop firm’s rules. A guide is right on the prop accounts page.'],
+  ['prop', 'How do I choose the position size?', 'On CFD accounts in lots from 0.01. On futures in whole contracts, as mini or micro (a micro is a tenth). With “Size by risk” you enter how much you want to risk, in percent or dollars, and Blotter works out the right size from your stop, commission included.'],
   ['prop', 'What happens when I hit a limit?', 'If your equity hits the daily loss limit or the max loss, Blotter closes the position right there, just as the firm would. On CFD accounts the account is then lost; on futures accounts it pauses until the next trading day. Under prop accounts you can reset an account at any time and start over.'],
   ['abo', 'How does the free trial work?', 'New customers try Blotter free for 3 days. You add your payment method with Stripe; nothing is charged until the trial ends. Cancel before then and you pay nothing. The trial is available once per account.'],
   ['abo', 'How do I switch my plan?', 'In the settings under “Account & plan”. There’s Journal (€7.99), Journal + Backtesting (€14.99) and Pro with prop accounts (€22.99). When you move to a bigger plan you only pay the difference for the rest of the month. If you move back, the unused part is credited on your next invoice. Your backtests and accounts stay saved.'],

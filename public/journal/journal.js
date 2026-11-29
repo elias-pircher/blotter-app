@@ -1972,7 +1972,7 @@ function normSettings(d){
    names (acctNames.main / .neben); those become the first two accounts with the same ids. */
 const MAX_ACCTS = 10;
 const AC_KEYS = ['gold', 'silver', 'violet', 'coral', 'mint', 'rose', 'sky', 'lemon', 'blue', 'sand'];
-const ACCT_PH = ['z. B. FTMO 100k', 'z. B. Privatkonto', 'z. B. Apex 50k', 'z. B. Topstep', 'z. B. Demokonto'];
+const ACCT_PH = ['z. B. Funded 100K', 'z. B. Privatkonto', 'z. B. Eval 50K', 'z. B. Challenge 2', 'z. B. Demokonto'];
 const acctDefault = (id, i) => id === 'main' ? 'Main-Konto' : id === 'neben' ? 'Neben-Konto' : 'Konto ' + (i + 1);
 function normAccounts(d){
   let src = Array.isArray(d.accounts) ? d.accounts : null;
@@ -2079,7 +2079,7 @@ function btLockHtml(){
         <ul class="lock-pts">
           <li>Kerze für Kerze abspielen, von 1 Minute bis Monthly</li>
           <li>Entry, Stop und Ziel setzen, jeder Trade in R</li>
-          <li>Zeichnen wie bei TradingView: Trendlinien, Fibonacci, Rechtecke, Long und Short</li>
+          <li>Zeichenwerkzeuge: Trendlinien, Fibonacci, Rechtecke, Long und Short</li>
           <li>Win-Rate, Profit Factor und Equity-Kurve pro Session</li>
           <li>Sechs Märkte mit deinen eigenen Kursdaten, privat in deinem Konto</li>
         </ul>
@@ -2094,16 +2094,16 @@ function propLockHtml(){
   const back = !btLocked();
   const m = (l, v, w, c) => `<div class="pl-m"><span>${l}<b>${v}</b></span><i style="--w:${w}%;--c:${c}"></i></div>`;
   return `<div class="bt-lock">
-    <div class="page-head"><div class="grow"><h1>Prop-Konten</h1><p>Backteste wie auf einem echten Konto, mit Lots, Kontrakten, Dollar und den Regeln der Prop-Firmen.</p></div></div>
+    <div class="page-head"><div class="grow"><h1>Prop-Konten</h1><p>Demo-Konten fürs Backtesting, mit Lots, Kontrakten, Dollar und den Regeln einer Prop-Firma.</p></div></div>
     <section class="lock-card" aria-labelledby="plock-h">
       <div class="lock-txt">
         <h2 id="plock-h">Im Abo Pro</h2>
         <p>${back ? 'Du hast Journal + Backtesting. Mit Pro tradest du deine Backtests zusätzlich auf simulierten Konten:' : 'Dein Abo ist das Journal. Mit Pro bekommst du das Backtesting und dazu simulierte Konten:'}</p>
         <ul class="lock-pts">
-          <li>Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten wie bei Tradesea</li>
-          <li>CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01 wie in MetaTrader 5</li>
+          <li>Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten</li>
+          <li>CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01</li>
           <li>Bid und Ask, Spread, Kommission und Margin, jeder Trade in Dollar</li>
-          <li>Gewinnziel, Tagesverlust und Max. Verlust wie bei Lucid und FTMO, statisch oder trailing</li>
+          <li>Gewinnziel, Tagesverlust und Max. Verlust, statisch oder trailing</li>
           <li>Teilschließen, Größe nach Risiko und eine Anleitung direkt auf der Seite</li>
         </ul>
         <div class="lock-act"><a class="btn primary" href="/abo?plan=pro">Auf Pro wechseln</a><small>22,99 € im Monat. Heute zahlst du nur die Differenz für die restlichen Tage.</small></div>
@@ -2158,8 +2158,8 @@ const HELP_FAQ = [
   ['bt', 'Woher bekomme ich Kursdaten?', 'Du lädst 1-Minuten-Daten einmal selbst herunter, zum Beispiel kostenlos bei HistData, und importierst sie auf der Backtesting-Seite. Dort steht eine Schritt-für-Schritt-Anleitung. Exporte aus MetaTrader und von Dukascopy gehen auch. Es gibt Nasdaq 100, S&P 500, DAX 40, Gold, EUR/USD und GBP/USD.'],
   ['bt', 'Kann ich im Backtesting-Chart zeichnen?', 'Ja. Links neben dem Chart findest du die Werkzeuge: Trendlinien, horizontale und vertikale Linien, Kanäle, Fibonacci, Rechtecke, Text, Pfeile, Long- und Short-Position und mehr. Ein Klick auf eine Zeichnung zeigt oben Farbe, Stärke und Stil. Die Zeichnungen gehören zur Session und bleiben auf jedem Zeitrahmen an ihrer Stelle. Mit ' + (HELP_MAC ? '⌘Z' : 'Strg+Z') + ' machst du einen Schritt rückgängig.'],
   ['bt', 'Wie ändere ich Kerzenfarben und Hintergrund?', 'Über das Zahnrad oben rechts im Backtesting öffnest du die Chart-Einstellungen: Chart-Typ (auch Heikin Ashi, Balken, Linie), Farben für Körper, Rahmen und Docht, Hintergrund, Gitter, Fadenkreuz und Preisskala. Die Einstellungen gelten für alle deine Sessions.'],
-  ['prop', 'Was sind Prop-Konten?', 'Simulierte Konten fürs Backtesting, im Abo Pro für 22,99 € im Monat. Du wählst ein Futures-Konto (25K bis 150K) oder ein CFD-Konto (10K bis 100K) und tradest deine Session darauf: mit Lots oder Kontrakten, Spread und Kommission, Kontostand in Dollar und den Regeln einer Prop-Firma. Eine Anleitung steht direkt auf der Seite Prop-Konten.'],
-  ['prop', 'Wie wähle ich die Positionsgröße?', 'Bei CFD-Konten in Lots ab 0,01, wie in MetaTrader 5. Bei Futures in ganzen Kontrakten, als Mini oder Micro (ein Micro ist ein Zehntel). Mit „Größe nach Risiko“ trägst du ein, wie viel du riskieren willst, in Prozent oder Dollar, und Blotter rechnet aus deinem Stop die passende Größe aus, Kommission eingerechnet.'],
+  ['prop', 'Was sind Prop-Konten?', 'Demo-Konten fürs Backtesting, ohne echtes Geld, im Abo Pro für 22,99 € im Monat. Du wählst ein Futures-Konto (25K bis 150K) oder ein CFD-Konto (10K bis 100K) und tradest deine Session darauf: mit Lots oder Kontrakten, Spread und Kommission, Kontostand in Dollar und den Regeln einer Prop-Firma. Eine Anleitung steht direkt auf der Seite Prop-Konten.'],
+  ['prop', 'Wie wähle ich die Positionsgröße?', 'Bei CFD-Konten in Lots ab 0,01. Bei Futures in ganzen Kontrakten, als Mini oder Micro (ein Micro ist ein Zehntel). Mit „Größe nach Risiko“ trägst du ein, wie viel du riskieren willst, in Prozent oder Dollar, und Blotter rechnet aus deinem Stop die passende Größe aus, Kommission eingerechnet.'],
   ['prop', 'Was passiert, wenn ich ein Limit erreiche?', 'Erreicht deine Equity das Tagesverlust-Limit oder den maximalen Verlust, schließt Blotter die Position genau dort, wie es die Firma tun würde. Bei CFD-Konten ist das Konto dann verloren, bei Futures-Konten pausiert es bis zum nächsten Handelstag. Unter Prop-Konten setzt du ein Konto jederzeit zurück und startest neu.'],
   ['abo', 'Wie funktioniert der kostenlose Test?', 'Neue Kunden testen 3 Tage kostenlos. Die Zahlungsmethode hinterlegst du bei Stripe, abgebucht wird erst, wenn der Test endet. Kündigst du vorher, zahlst du nichts. Den Test gibt es einmal pro Konto.'],
   ['abo', 'Wie wechsle ich mein Abo?', 'In den Einstellungen unter „Konto & Abo“. Es gibt Journal (7,99 €), Journal + Backtesting (14,99 €) und Pro mit Prop-Konten (22,99 €). Beim Wechsel zu einem größeren Abo zahlst du nur die Differenz für die restlichen Tage des Monats. Wechselst du zurück, wird der nicht genutzte Teil mit der nächsten Rechnung verrechnet. Deine Backtests und Konten bleiben gespeichert.'],

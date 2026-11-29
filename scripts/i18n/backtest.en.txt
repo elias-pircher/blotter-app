@@ -199,8 +199,8 @@
 > The import didn’t work. Check your connection and try again.
 = Importiere zuerst Kursdaten unter Backtesting. Die Anleitung steht dort.
 > Import price data under Backtesting first. The guide is there.
-= z. B. London Sweep, Q1
-> e.g. London sweep, Q1
+= z. B. Breakout, Q1
+> e.g. Breakout, Q1
 = Neue Session
 > New session
 = Start (deine Zeit)
@@ -691,8 +691,8 @@
 > Tick ${nf(ins.tick, decimalsOf(String(ins.tick)))} = ${usd(ins.tv)} per contract · commission ${usd(ins.rt)} per round turn
 = L und S öffnen eine Order, die Leertaste spielt ab.
 > L and S open an order, space plays.
-= BUY eröffnet zum Ask, SELL zum Bid, wie in MetaTrader 5.
-> BUY opens at the ask, SELL at the bid, like in MetaTrader 5.
+= BUY eröffnet zum Ask, SELL zum Bid.
+> BUY opens at the ask, SELL at the bid.
 = Futures handelst du in ganzen Kontrakten, Mini oder Micro.
 > You trade futures in whole contracts, mini or micro.
 = Ziel
@@ -739,16 +739,16 @@
 > · position open
 = Futures-Konto
 > Futures account
-= 25K, 50K, 100K oder 150K. Ganze Kontrakte wie bei Tradesea: NQ, ES, Gold, Euro und Pfund, als Mini oder Micro.
-> 25K, 50K, 100K or 150K. Whole contracts like on Tradesea: NQ, ES, gold, euro and pound, as mini or micro.
+= 25K, 50K, 100K oder 150K. Ganze Kontrakte: NQ, ES, Gold, Euro und Pfund, als Mini oder Micro.
+> 25K, 50K, 100K or 150K. Whole contracts: NQ, ES, gold, euro and pound, as mini or micro.
 = CFD-Konto
 > CFD account
-= 10K, 25K, 50K oder 100K. Lots ab 0,01 wie in MetaTrader 5, mit Spread, Kommission und Margin.
-> 10K, 25K, 50K or 100K. Lots from 0.01 like in MetaTrader 5, with spread, commission and margin.
+= 10K, 25K, 50K oder 100K. Lots ab 0,01, mit Spread, Kommission und Margin.
+> 10K, 25K, 50K or 100K. Lots from 0.01, with spread, commission and margin.
 = Prop-Konten
 > Prop accounts
-= Backteste wie auf einem echten Konto: Futures in ganzen Kontrakten, CFDs in Lots wie in MetaTrader 5, der Kontostand in Dollar und die Regeln der Prop-Firmen.
-> Backtest as if on a real account: futures in whole contracts, CFDs in lots like in MetaTrader 5, the balance in dollars and the prop firms’ rules.
+= Demo-Konten fürs Backtesting, ohne echtes Geld: Futures in ganzen Kontrakten, CFDs in Lots ab 0,01, der Kontostand in Dollar und die Regeln einer Prop-Firma.
+> Demo accounts for backtesting, no real money: futures in whole contracts, CFDs in lots from 0.01, the balance in dollars and a prop firm’s rules.
 = ${ICON_PLUS}Neues Konto
 > ${ICON_PLUS}New account
 = Konten werden geladen…
@@ -793,22 +793,22 @@
 > Account type
 = Ganze Kontrakte, Mini und Micro
 > Whole contracts, mini and micro
-= Lots ab 0,01 wie in MT5
-> Lots from 0.01 like in MT5
+= Lots ab 0,01
+> Lots from 0.01
 = Kontogröße
 > Account size
-= Voreingestellt wie die Evaluation bei Lucid Trading, einer der Futures-Firmen auf Tradesea.
-> Preset like the evaluation at Lucid Trading, one of the futures firms on Tradesea.
-= Voreingestellt wie die FTMO Challenge (2-Step).
-> Preset like the FTMO Challenge (2-step).
+= Voreingestellt mit typischen Regeln einer Futures-Evaluation.
+> Preset with the typical rules of a futures evaluation.
+= Voreingestellt mit typischen Regeln einer CFD-Challenge in zwei Stufen.
+> Preset with the typical rules of a two-step CFD challenge.
 = Positionen um 16:45 New York schließen
 > Close positions at 16:45 New York
 = Max. Kontrakte
 > Max contracts
 = Ein Handelstag läuft von 18:00 bis 17:00 New York.
 > A trading day runs from 18:00 to 17:00 New York.
-= Ein Handelstag beginnt um Mitternacht in Prag (MEZ/MESZ), wie bei FTMO.
-> A trading day starts at midnight in Prague (CET/CEST), as at FTMO.
+= Ein Handelstag beginnt um Mitternacht mitteleuropäischer Zeit (MEZ/MESZ).
+> A trading day starts at midnight Central European Time (CET/CEST).
 = und Kontraktgrößen
 > and contract sizes
 = Futures haben feste Kontraktwerte der CME, zum Beispiel NQ 20 $ pro Punkt und MNQ 2 $. Die Kurse kommen aus deinen Kursdaten.
@@ -877,8 +877,8 @@
 > A prop account is a simulated account with a starting balance in dollars. Instead of R, Blotter counts every trade the way it would be settled on the real account: with your position size, spread, commission and the prop firm’s rules.
 = Konto anlegen.
 > Create an account.
-= Wähle Futures (25K bis 150K) oder CFD (10K bis 100K). Die Regeln sind wie bei Lucid Trading bzw. FTMO voreingestellt, du kannst sie an deine Firma anpassen.
-> Choose futures (25K to 150K) or CFD (10K to 100K). The rules are preset like Lucid Trading or FTMO; you can adjust them to your firm.
+= Wähle Futures (25K bis 150K) oder CFD (10K bis 100K). Typische Prop-Regeln sind voreingestellt, du kannst sie an deine Firma anpassen.
+> Choose futures (25K to 150K) or CFD (10K to 100K). Typical prop rules come preset, and you can adjust them to your firm.
 = Session starten.
 > Start a session.
 = Unter „Neue Session“ wählst du Markt, Startzeit und Zeiteinheit. Die Kursdaten sind dieselben wie im Backtesting.
@@ -895,8 +895,8 @@
 > Keep an eye on the rules.
 = Über dem Chart stehen Kontostand und Equity, daneben die Balken für Gewinnziel, Tagesverlust und maximalen Verlust.
 > Above the chart are balance and equity, next to them the bars for profit target, daily loss and max loss.
-= CFD-Konten: Lots wie in MetaTrader 5
-> CFD accounts: lots like in MetaTrader 5
+= CFD-Konten: Lots ab 0,01
+> CFD accounts: lots from 0.01
 = Das Volumen wählst du in Lots, ab 0,01 in Schritten von 0,01. Ein Lot ist eine feste Menge, die Kontraktgröße: bei EUR/USD 100.000 Euro, bei Gold 100 Unzen, beim Index ein Kontrakt pro Punkt. Gekauft wird zum Ask, verkauft zum Bid. Der Unterschied ist der Spread, deshalb startet jeder Trade leicht im Minus. Dazu kommt bei Forex und Gold eine Kommission pro Lot. Für die Position wird Margin hinterlegt: Volumen × Kontraktgröße × Kurs ÷ Hebel.
 > You choose the volume in lots, from 0.01 in steps of 0.01. A lot is a fixed amount, the contract size: 100,000 euros for EUR/USD, 100 ounces for gold, one contract per point for an index. You buy at the ask and sell at the bid. The difference is the spread, which is why every trade starts slightly negative. On forex and gold there’s also a commission per lot. Margin is set aside for the position: volume × contract size × price ÷ leverage.
 = Beispiel:
@@ -909,8 +909,8 @@
 > Value at 1 lot
 = Hebel
 > Leverage
-= Futures-Konten: ganze Kontrakte wie bei Tradesea
-> Futures accounts: whole contracts like on Tradesea
+= Futures-Konten: ganze Kontrakte
+> Futures accounts: whole contracts
 = Futures handelst du in ganzen Kontrakten: 1, 2, 3 und so weiter. Dein Risiko passt du deshalb nicht auf den Dollar genau an, sondern über die Zahl der Kontrakte und die Wahl zwischen Mini und Micro. Ein Micro ist ein Zehntel eines Minis. Der Preis bewegt sich in Ticks, und jeder Tick hat einen festen Wert in Dollar. Die Kommission zahlst du pro Kontrakt.
 > You trade futures in whole contracts: 1, 2, 3 and so on. So you don’t set your risk to the exact dollar, but through the number of contracts and the choice between mini and micro. A micro is a tenth of a mini. The price moves in ticks, and every tick has a fixed dollar value. You pay commission per contract.
 = 2 MNQ, Stop 40 Ticks (10 Punkte). Ein Tick ist bei MNQ 0,50 $ wert, das Risiko ist 40 × 0,50 $ × 2 = 40 $. Mit 2 NQ wären es 400 $.

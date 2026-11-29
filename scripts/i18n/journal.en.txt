@@ -411,14 +411,14 @@
 > Sage
 = Hell und naturgrün
 > Light and leaf green
-= z. B. FTMO 100k
-> e.g. FTMO 100k
+= z. B. Funded 100K
+> e.g. Funded 100K
 = z. B. Privatkonto
 > e.g. Personal account
-= z. B. Apex 50k
-> e.g. Apex 50k
-= z. B. Topstep
-> e.g. Topstep
+= z. B. Eval 50K
+> e.g. Eval 50K
+= z. B. Challenge 2
+> e.g. Challenge 2
 = z. B. Demokonto
 > e.g. Demo account
 
@@ -435,8 +435,8 @@
 > Candle-by-candle replay, from 1 minute to monthly
 = Entry, Stop und Ziel setzen, jeder Trade in R
 > Set entry, stop and target, every trade in R
-= Zeichnen wie bei TradingView: Trendlinien, Fibonacci, Rechtecke, Long und Short
-> Drawing like on TradingView: trend lines, Fibonacci, rectangles, long and short
+= Zeichenwerkzeuge: Trendlinien, Fibonacci, Rechtecke, Long und Short
+> Drawing tools: trend lines, Fibonacci, rectangles, long and short
 = Win-Rate, Profit Factor und Equity-Kurve pro Session
 > Win rate, profit factor and equity curve per session
 = Sechs Märkte mit deinen eigenen Kursdaten, privat in deinem Konto
@@ -451,18 +451,18 @@
 > Example: a futures account with $50,000, profit target and limits
 = Prop-Konten
 > Prop accounts
-= Backteste wie auf einem echten Konto, mit Lots, Kontrakten, Dollar und den Regeln der Prop-Firmen.
-> Backtest as if on a real account, with lots, contracts, dollars and the prop firms’ rules.
+= Demo-Konten fürs Backtesting, mit Lots, Kontrakten, Dollar und den Regeln einer Prop-Firma.
+> Demo accounts for backtesting, with lots, contracts, dollars and a prop firm’s rules.
 = Im Abo Pro
 > In the Pro plan
-= Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten wie bei Tradesea
-> Futures accounts with 25K, 50K, 100K or 150K, in whole contracts like on Tradesea
-= CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01 wie in MetaTrader 5
-> CFD accounts with 10K, 25K, 50K or 100K, in lots from 0.01 like in MetaTrader 5
+= Futures-Konten mit 25K, 50K, 100K oder 150K, in ganzen Kontrakten
+> Futures accounts with 25K, 50K, 100K or 150K, in whole contracts
+= CFD-Konten mit 10K, 25K, 50K oder 100K, in Lots ab 0,01
+> CFD accounts with 10K, 25K, 50K or 100K, in lots from 0.01
 = Bid und Ask, Spread, Kommission und Margin, jeder Trade in Dollar
 > Bid and ask, spread, commission and margin, every trade in dollars
-= Gewinnziel, Tagesverlust und Max. Verlust wie bei Lucid und FTMO, statisch oder trailing
-> Profit target, daily loss and max loss like at Lucid and FTMO, static or trailing
+= Gewinnziel, Tagesverlust und Max. Verlust, statisch oder trailing
+> Profit target, daily loss and max loss, static or trailing
 = Teilschließen, Größe nach Risiko und eine Anleitung direkt auf der Seite
 > Partial closes, size by risk and a guide right on the page
 = Auf Pro wechseln
@@ -555,12 +555,12 @@
 > The gear at the top right of backtesting opens the chart settings: chart type (including Heikin Ashi, bars, line), colours for body, border and wick, background, grid, crosshair and price scale. The settings apply to all your sessions.
 = Was sind Prop-Konten?
 > What are prop accounts?
-= Simulierte Konten fürs Backtesting, im Abo Pro für 22,99 € im Monat. Du wählst ein Futures-Konto (25K bis 150K) oder ein CFD-Konto (10K bis 100K) und tradest deine Session darauf: mit Lots oder Kontrakten, Spread und Kommission, Kontostand in Dollar und den Regeln einer Prop-Firma. Eine Anleitung steht direkt auf der Seite Prop-Konten.
-> Simulated accounts for backtesting, in the Pro plan for €22.99 a month. You pick a futures account (25K to 150K) or a CFD account (10K to 100K) and trade your session on it: with lots or contracts, spread and commission, the balance in dollars and a prop firm’s rules. A guide is right on the prop accounts page.
+= Demo-Konten fürs Backtesting, ohne echtes Geld, im Abo Pro für 22,99 € im Monat. Du wählst ein Futures-Konto (25K bis 150K) oder ein CFD-Konto (10K bis 100K) und tradest deine Session darauf: mit Lots oder Kontrakten, Spread und Kommission, Kontostand in Dollar und den Regeln einer Prop-Firma. Eine Anleitung steht direkt auf der Seite Prop-Konten.
+> Demo accounts for backtesting, no real money, in the Pro plan for €22.99 a month. You pick a futures account (25K to 150K) or a CFD account (10K to 100K) and trade your session on it: with lots or contracts, spread and commission, the balance in dollars and a prop firm’s rules. A guide is right on the prop accounts page.
 = Wie wähle ich die Positionsgröße?
 > How do I choose the position size?
-= Bei CFD-Konten in Lots ab 0,01, wie in MetaTrader 5. Bei Futures in ganzen Kontrakten, als Mini oder Micro (ein Micro ist ein Zehntel). Mit „Größe nach Risiko“ trägst du ein, wie viel du riskieren willst, in Prozent oder Dollar, und Blotter rechnet aus deinem Stop die passende Größe aus, Kommission eingerechnet.
-> On CFD accounts in lots from 0.01, like in MetaTrader 5. On futures in whole contracts, as mini or micro (a micro is a tenth). With “Size by risk” you enter how much you want to risk, in percent or dollars, and Blotter works out the right size from your stop, commission included.
+= Bei CFD-Konten in Lots ab 0,01. Bei Futures in ganzen Kontrakten, als Mini oder Micro (ein Micro ist ein Zehntel). Mit „Größe nach Risiko“ trägst du ein, wie viel du riskieren willst, in Prozent oder Dollar, und Blotter rechnet aus deinem Stop die passende Größe aus, Kommission eingerechnet.
+> On CFD accounts in lots from 0.01. On futures in whole contracts, as mini or micro (a micro is a tenth). With “Size by risk” you enter how much you want to risk, in percent or dollars, and Blotter works out the right size from your stop, commission included.
 = Was passiert, wenn ich ein Limit erreiche?
 > What happens when I hit a limit?
 = Erreicht deine Equity das Tagesverlust-Limit oder den maximalen Verlust, schließt Blotter die Position genau dort, wie es die Firma tun würde. Bei CFD-Konten ist das Konto dann verloren, bei Futures-Konten pausiert es bis zum nächsten Handelstag. Unter Prop-Konten setzt du ein Konto jederzeit zurück und startest neu.

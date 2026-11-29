@@ -534,10 +534,10 @@ function sparkSvg(curve, w, h) {
 
 /* ================================================================ PROP ACCOUNTS: specs, money and rules
    A prop account is a simulated futures or CFD account (Blotter Pro). Futures trade whole contracts, mini or micro,
-   with the CME contract specs, like on Tradesea. CFDs trade lots from 0.01 like MetaTrader 5: contract size, spread,
+   with the CME contract specs. CFDs trade lots from 0.01: contract size, spread,
    commission and leverage per symbol. The account keeps a ledger in dollars and checks the prop-firm rules
    (profit target, daily loss limit, max loss static or trailing) on every replayed minute.
-   Defaults follow Lucid Trading (futures, EOD trailing) and the FTMO 2-step challenge (CFD); everything is editable. */
+   Defaults follow a typical futures evaluation (EOD trailing) and a typical 2-step CFD challenge; everything is editable. */
 const FUT_SIZES = [25000, 50000, 100000, 150000], CFD_SIZES = [10000, 25000, 50000, 100000];
 // size: [profit target, max loss (trailing), daily loss limit, max contracts in minis]
 const FUT_PRESET = {25000: [1250, 1000, 600, 2], 50000: [3000, 2000, 1200, 4], 100000: [6000, 3000, 1800, 6], 150000: [9000, 4500, 2700, 10]};
@@ -550,7 +550,7 @@ const FUTS = {
   GBPUSD: [{sym: '6B', name: 'British Pound (£62,500)', pv: 62500, tick: 0.0001}, {sym: 'M6B', name: 'Micro GBP/USD (£6,250)', pv: 6250, tick: 0.0001, micro: true}],
 };
 const FUT_COMM = {mini: 4, micro: 1};        // commission per contract, round turn (USD)
-// CFDs like MetaTrader 5: contract size per lot, spread (pips or points of the market), commission per lot and side
+// CFDs: contract size per lot, spread (pips or points of the market), commission per lot and side
 // ('pct': per cent of the volume per side), leverage 1:lev, max volume per position
 const CFD_DEF = {
   EURUSD: {cs: 100000, spread: 0.2, comm: 2.5, cm: 'lot', lev: 100, max: 50},
@@ -618,7 +618,7 @@ function qtyForRisk(ins, risk, entry, sl) {
   return roundQty(ins, Math.min(ins.max, q));
 }
 
-// trading days: futures roll at 17:00 New York (CME), CFDs at midnight Prague (FTMO, CE(S)T)
+// trading days: futures roll at 17:00 New York (CME), CFDs at midnight CE(S)T
 const cetOffset = ms => (euDst(ms) ? 2 : 1) * HOUR;
 function dayKey(type, ms) {
   const d = new Date(type === 'fut' ? ms + nyOffset(ms) + 7 * HOUR : ms + cetOffset(ms));
@@ -976,7 +976,7 @@ function openNew(opt) {
       <label class="bt-fl">Start (your time)<input class="inp" type="datetime-local" id="bt-n-start" value="${toLocalInput(defStart(m0.id) + 8 * HOUR)}"></label>
       <label class="bt-fl">Timeframe<select class="inp" id="bt-n-tf">${TFS.map(t => `<option value="${t.id}"${t.id === '5m' ? ' selected' : ''}>${t.min >= 1440 ? t.name : t.label}</option>`).join('')}</select></label>
     </div>
-    <label class="bt-fl">Name (optional)<input class="inp" id="bt-n-name" maxlength="60" placeholder="e.g. London sweep, Q1"></label>
+    <label class="bt-fl">Name (optional)<input class="inp" id="bt-n-name" maxlength="60" placeholder="e.g. Breakout, Q1"></label>
     <p class="bt-note" id="bt-n-span"></p>
     <p class="bt-im-msg" id="bt-n-msg" role="status"></p>
     <div class="row-btns end"><button type="button" class="btn ghost" data-bt="close">Cancel</button><button type="button" class="btn primary" id="bt-n-go">Start session</button></div>`);
@@ -1504,7 +1504,7 @@ class Workspace {
       const opt = {price: v, color: style[k][0], lineWidth: 1, lineStyle: k === 'entry' ? 2 : 0, axisLabelVisible: true, title};
       if (this.lines[k]) this.lines[k].applyOptions(opt); else this.lines[k] = this.series.createPriceLine(opt);
     }
-    // CFD accounts: the ask as a second line, like MetaTrader's "show ask line"
+    // CFD accounts: the ask as a second line
     if (this.acc && this.acc.type === 'cfd' && Number.isFinite(this.last) && this.cs.lastPrice) {
       const opt = {price: this.mkt('long'), color: '#2962ff', lineWidth: 1, lineStyle: 0, axisLabelVisible: true, title: 'Ask'};
       if (this.lines.ask) this.lines.ask.applyOptions(opt); else this.lines.ask = this.series.createPriceLine(opt);
@@ -1969,7 +1969,7 @@ class LineDrag {
   }
 }
 
-/* ================================================================ chart style (TradingView-like settings)
+/* ================================================================ chart style settings
    One style per user (journal settings, falls back to this browser). null colours follow the colour scheme. */
 const CS_DEF = {
   type: 'candles', body: true, border: true, wick: true,
@@ -3059,7 +3059,7 @@ const WHY = {sl: 'Stop Loss', tp: 'Take Profit', manual: 'Closed', partial: 'Par
 const resOf = t => (t.why === 'tp' ? 'tp' : t.why === 'sl' || /^liq/.test(t.why || '') ? 'sl' : t.net > 0 ? 'tp' : t.net < 0 ? 'sl' : 'be');
 const fUsd0 = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
 const usd0 = v => (v >= 0.5 ? '+' : v <= -0.5 ? '−' : '') + '$' + fUsd0.format(Math.abs(Math.round(v)));
-// a price as MetaTrader shows it: the last digits large, the pipette raised
+// a price as trading platforms show it: the last digits large, the pipette raised
 function pxParts(s, digits) {
   if (digits >= 3) return `${esc(s.slice(0, -3))}<big>${esc(s.slice(-3, -1))}</big><sup>${esc(s.slice(-1))}</sup>`;
   return `${esc(s.slice(0, -2))}<big>${esc(s.slice(-2))}</big>`;
@@ -3319,7 +3319,7 @@ const AccWS = {
     const rm = $('#pa-rules');
     if (rm) rm.innerHTML = `<h3 class="bt-h sm">Rules</h3>${ruleMeters(acc, n.eq, n.day)}`;
   },
-  /* ---- the order ticket: MetaTrader for CFDs, a futures ticket like Tradesea */
+  /* ---- the order ticket: lots for CFDs, whole contracts for futures */
   renderTicketAcc() {
     const el = $('#bt-ticket'); if (!el) return;
     const acc = this.acc, o = this.s.order, d = this.draft, fx = v => (Number.isFinite(v) ? v.toFixed(this.ins().digits) : '');
@@ -3387,7 +3387,7 @@ const AccWS = {
       </div>
       ${ins.kind === 'fut' ? `<div class="seg pa-sym" role="radiogroup" aria-label="Contract">${(FUTS[this.s.market] || []).map(f => `<button type="button" role="radio" aria-checked="${f.sym === ins.sym}" data-sym="${f.sym}" title="${esc(f.name)}">${esc(f.sym)}<small>${f.micro ? 'Micro' : 'Mini'}</small></button>`).join('')}</div>` : ''}
       <p class="pa-sub">${sub}</p>
-      <p class="bt-hint">${ins.kind === 'cfd' ? 'BUY opens at the ask, SELL at the bid, like in MetaTrader 5.' : 'You trade futures in whole contracts, mini or micro.'} L and S open an order, space plays.</p>`;
+      <p class="bt-hint">${ins.kind === 'cfd' ? 'BUY opens at the ask, SELL at the bid.' : 'You trade futures in whole contracts, mini or micro.'} L and S open an order, space plays.</p>`;
   },
   renderRRAcc() {
     const el = $('#bt-rr'), d = this.draft; if (!el || !d) return;
@@ -3497,12 +3497,12 @@ function renderProp() {
   const list = accounts().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   const loaded = CTX.S.loaded ? CTX.S.loaded.accounts !== false : true;
   const choose = `<div class="pa-choose">
-      <button type="button" class="pa-pick" data-pa="new" data-type="fut"><span class="pa-pick-ic">${ICON_FUT}</span><b>Futures account</b><span>25K, 50K, 100K or 150K. Whole contracts like on Tradesea: NQ, ES, gold, euro and pound, as mini or micro.</span></button>
-      <button type="button" class="pa-pick" data-pa="new" data-type="cfd"><span class="pa-pick-ic">${ICON_CFD}</span><b>CFD account</b><span>10K, 25K, 50K or 100K. Lots from 0.01 like in MetaTrader 5, with spread, commission and margin.</span></button>
+      <button type="button" class="pa-pick" data-pa="new" data-type="fut"><span class="pa-pick-ic">${ICON_FUT}</span><b>Futures account</b><span>25K, 50K, 100K or 150K. Whole contracts: NQ, ES, gold, euro and pound, as mini or micro.</span></button>
+      <button type="button" class="pa-pick" data-pa="new" data-type="cfd"><span class="pa-pick-ic">${ICON_CFD}</span><b>CFD account</b><span>10K, 25K, 50K or 100K. Lots from 0.01, with spread, commission and margin.</span></button>
     </div>`;
   el.innerHTML = `<section class="pa-page" aria-label="Prop accounts">
     <div class="page-head">
-      <div class="grow"><h1>Prop accounts</h1><p>Backtest as if on a real account: futures in whole contracts, CFDs in lots like in MetaTrader 5, the balance in dollars and the prop firms’ rules.</p></div>
+      <div class="grow"><h1>Prop accounts</h1><p>Demo accounts for backtesting, no real money: futures in whole contracts, CFDs in lots from 0.01, the balance in dollars and a prop firm’s rules.</p></div>
       <button type="button" class="btn primary" data-pa="new">${ICON_PLUS}New account</button>
     </div>
     ${!loaded ? '<div class="empty sm"><p>Loading accounts…</p></div>'
@@ -3538,19 +3538,19 @@ function openAccDlg(id, type0) {
       ${cur ? `<p class="bt-note">${PA_TYPES[F.type]} account with ${usd(F.size)}. Type and size stay fixed; you can change rules and costs at any time. They apply from now on.</p>`
         : `<div class="pa-types" role="radiogroup" aria-label="Account type">
           <button type="button" role="radio" aria-checked="${fut}" data-pt="fut"><span class="pa-pick-ic">${ICON_FUT}</span><b>Futures</b><small>Whole contracts, mini and micro</small></button>
-          <button type="button" role="radio" aria-checked="${!fut}" data-pt="cfd"><span class="pa-pick-ic">${ICON_CFD}</span><b>CFD</b><small>Lots from 0.01 like in MT5</small></button></div>
+          <button type="button" role="radio" aria-checked="${!fut}" data-pt="cfd"><span class="pa-pick-ic">${ICON_CFD}</span><b>CFD</b><small>Lots from 0.01</small></button></div>
         <div class="bt-fl" id="pa-sz-l">Account size<div class="pa-sizes" role="radiogroup" aria-labelledby="pa-sz-l">${sizes.map(s => `<button type="button" class="chip" role="radio" aria-checked="${s === F.size}" data-ps="${s}">${kLabel(s)}</button>`).join('')}</div></div>`}
       <label class="bt-fl">Name<input class="inp" id="pa-name" maxlength="40" value="${esc(F.name || PA_TYPES[F.type] + ' ' + kLabel(F.size))}"></label>
       <fieldset class="pa-fs">
         <legend><label class="pa-sw"><input type="checkbox" id="pa-on"${r.on ? ' checked' : ''}><span>Prop firm rules</span></label></legend>
-        <p class="pa-hint">${fut ? 'Preset like the evaluation at Lucid Trading, one of the futures firms on Tradesea.' : 'Preset like the FTMO Challenge (2-step).'} You can adjust every value to your firm.</p>
+        <p class="pa-hint">${fut ? 'Preset with the typical rules of a futures evaluation.' : 'Preset with the typical rules of a two-step CFD challenge.'} You can adjust every value to your firm.</p>
         <div class="pa-rules"${r.on ? '' : ' hidden'}>
           <div class="bt-2">${num('target', r.target, '$', 'Profit target', pct(r.target))}${num('maxLoss', r.maxLoss, '$', 'Max loss', pct(r.maxLoss))}</div>
           <div class="bt-2"><label class="bt-fl">Type of max loss<select class="inp" data-pf="dd"><option value="static"${r.dd === 'static' ? ' selected' : ''}>Static from starting balance</option><option value="eod"${r.dd === 'eod' ? ' selected' : ''}>Trailing at end of day (EOD)</option><option value="intraday"${r.dd === 'intraday' ? ' selected' : ''}>Trailing intraday</option></select></label>
             <label class="pa-chk"${r.dd === 'static' ? ' hidden' : ''}><input type="checkbox" data-pf="lock"${r.lock ? ' checked' : ''}><span>Trailing stops at starting balance + $100</span></label></div>
           <div class="bt-2">${num('daily', r.daily, '$', 'Daily loss limit', pct(r.daily))}<label class="bt-fl">When hit<select class="inp" data-pf="dailyMode"><option value="pause"${r.dailyMode === 'pause' ? ' selected' : ''}>Pause until the next day</option><option value="fail"${r.dailyMode === 'fail' ? ' selected' : ''}>Account lost</option></select></label></div>
           ${fut ? `<div class="bt-2">${num('maxQty', r.maxQty, 'Mini', 'Max contracts', 'Equals ' + nf((r.maxQty || 0) * 10, 0) + ' micro')}<label class="pa-chk"><input type="checkbox" data-pf="flat"${r.flat ? ' checked' : ''}><span>Close positions at 16:45 New York</span></label></div>` : ''}
-          <p class="pa-hint">${fut ? 'A trading day runs from 18:00 to 17:00 New York.' : 'A trading day starts at midnight in Prague (CET/CEST), as at FTMO.'} The daily limit counts from the balance at the start of the day, including open positions.</p>
+          <p class="pa-hint">${fut ? 'A trading day runs from 18:00 to 17:00 New York.' : 'A trading day starts at midnight Central European Time (CET/CEST).'} The daily limit counts from the balance at the start of the day, including open positions.</p>
         </div>
       </fieldset>
       <details class="pa-costs"${cur ? ' open' : ''}><summary>Costs${fut ? '' : ' and contract sizes'}</summary>
@@ -3670,17 +3670,17 @@ function propGuide(open) {
     <div class="bt-g-body pa-g">
       <p class="bt-g-intro">A prop account is a simulated account with a starting balance in dollars. Instead of R, Blotter counts every trade the way it would be settled on the real account: with your position size, spread, commission and the prop firm’s rules.</p>
       <ol class="bt-g-steps">
-        <li><b>Create an account.</b> Choose futures (25K to 150K) or CFD (10K to 100K). The rules are preset like Lucid Trading or FTMO; you can adjust them to your firm.</li>
+        <li><b>Create an account.</b> Choose futures (25K to 150K) or CFD (10K to 100K). Typical prop rules come preset, and you can adjust them to your firm.</li>
         <li><b>Start a session.</b> Under “New session” you choose market, start time and timeframe. The price data is the same as in backtesting.</li>
         <li><b>Choose the position size.</b> Enter lots or contracts directly or let “Size by risk” work them out from your stop.</li>
         <li><b>Trade.</b> Set stop and target as usual, on the chart or in the ticket. You can close parts of a position at any time.</li>
         <li><b>Keep an eye on the rules.</b> Above the chart are balance and equity, next to them the bars for profit target, daily loss and max loss.</li>
       </ol>
-      <h3 class="bt-g-sub">CFD accounts: lots like in MetaTrader 5</h3>
+      <h3 class="bt-g-sub">CFD accounts: lots from 0.01</h3>
       <p class="bt-g-lead">You choose the volume in lots, from 0.01 in steps of 0.01. A lot is a fixed amount, the contract size: 100,000 euros for EUR/USD, 100 ounces for gold, one contract per point for an index. You buy at the ask and sell at the bid. The difference is the spread, which is why every trade starts slightly negative. On forex and gold there’s also a commission per lot. Margin is set aside for the position: volume × contract size × price ÷ leverage.</p>
       <p class="bt-g-tip"><b>Example:</b> 0.50 lots EUR/USD, stop 20 pips. One pip is worth $10 at 1 lot, $5 at 0.50 lots. The risk is 20 × $5 = $100, plus $2.50 commission for opening and closing.</p>
       <div class="pa-tbl-w"><table class="pa-tbl ro"><caption>Presets of the CFD accounts, adjustable per account</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Contract per lot</th><th scope="col">Value at 1 lot</th><th scope="col">Spread</th><th scope="col">Commission</th><th scope="col">Leverage</th></tr></thead><tbody>${cfdRows}</tbody></table></div>
-      <h3 class="bt-g-sub">Futures accounts: whole contracts like on Tradesea</h3>
+      <h3 class="bt-g-sub">Futures accounts: whole contracts</h3>
       <p class="bt-g-lead">You trade futures in whole contracts: 1, 2, 3 and so on. So you don’t set your risk to the exact dollar, but through the number of contracts and the choice between mini and micro. A micro is a tenth of a mini. The price moves in ticks, and every tick has a fixed dollar value. You pay commission per contract.</p>
       <p class="bt-g-tip"><b>Example:</b> 2 MNQ, stop 40 ticks (10 points). One tick is worth $0.50 on MNQ, the risk is 40 × $0.50 × 2 = $40. With 2 NQ it would be $400.</p>
       <div class="pa-tbl-w"><table class="pa-tbl ro"><caption>CME contract values</caption><thead><tr><th scope="col">Contract</th><th scope="col">Name</th><th scope="col">Prices from</th><th scope="col">Tick</th><th scope="col">Value per tick</th><th scope="col">Size</th></tr></thead><tbody>${futRows}</tbody></table></div>

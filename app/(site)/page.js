@@ -47,9 +47,9 @@ const COPY = {
       ['Deine eigenen Kursdaten', 'Einmal kostenlos herunterladen und importieren. Die Anleitung ist dabei.'],
     ],
     propPoints: [
-      ['Futures wie bei Tradesea', '25K, 50K, 100K oder 150K. NQ, ES, Gold, Euro und Pfund in ganzen Kontrakten, als Mini oder Micro.'],
-      ['CFDs wie in MetaTrader 5', '10K, 25K, 50K oder 100K. Lots ab 0,01, Bid und Ask, Spread, Kommission und Margin.'],
-      ['Die Regeln deiner Prop-Firma', 'Gewinnziel, Tagesverlust und maximaler Verlust, statisch oder trailing. Vorlagen wie bei Lucid und FTMO, frei anpassbar.'],
+      ['Futures-Konten', '25K, 50K, 100K oder 150K. NQ, ES, Gold, Euro und Pfund in ganzen Kontrakten, als Mini oder Micro.'],
+      ['CFD-Konten', '10K, 25K, 50K oder 100K. Lots ab 0,01, Bid und Ask, Spread, Kommission und Margin.'],
+      ['Die Regeln deiner Prop-Firma', 'Gewinnziel, Tagesverlust und maximaler Verlust, statisch oder trailing. Typische Regeln sind voreingestellt und frei anpassbar.'],
       ['Größe nach Risiko', 'Sag, wie viel du riskieren willst. Blotter rechnet Lots oder Kontrakte aus deinem Stop, Kommission eingerechnet.'],
     ],
     meters: [['Gewinnziel', '+1.240 $ von 3.000 $'], ['Tagesverlust', '−150 $ von 1.200 $'], ['Max. Verlust', 'Grenze 49.240 $']],
@@ -57,16 +57,16 @@ const COPY = {
       { id: 'journal', name: 'Journal', amt: '7,99 €', lead: 'Alles, um deine Live-Trades festzuhalten und auszuwerten.',
         list: ['Unbegrenzt Trades, Learnings und Outlooks', 'Kalender mit Win-Rate und Wochenbilanz', 'Screenshots zu jedem Eintrag', 'Bis zu 10 Konten, alle Geräte synchron', '12 Farbschemen, dunkel oder hell'] },
       { id: 'backtest', name: 'Journal + Backtesting', amt: '14,99 €', lead: 'Alles aus dem Journal, dazu der Markt zum Nachspielen.',
-        list: ['Das komplette Journal', 'Backtesting Kerze für Kerze, von 1 Minute bis Monthly', 'Sechs Märkte mit deinen eigenen Kursdaten', 'Zeichnen wie bei TradingView, jeder Trade in R', 'Statistik und Equity-Kurve pro Session'] },
+        list: ['Das komplette Journal', 'Backtesting Kerze für Kerze, von 1 Minute bis Monthly', 'Sechs Märkte mit deinen eigenen Kursdaten', 'Zeichenwerkzeuge, jeder Trade in R', 'Statistik und Equity-Kurve pro Session'] },
       { id: 'pro', name: 'Pro', amt: '22,99 €', lead: 'Journal und Backtesting, dazu Prop-Konten für Futures und CFDs.',
-        list: ['Alles aus Journal + Backtesting', 'Futures-Konten von 25K bis 150K, in Kontrakten', 'CFD-Konten von 10K bis 100K, in Lots wie in MT5', 'Gewinnziel, Tagesverlust und Max. Verlust', 'Kontostand und Statistik in Dollar'] },
+        list: ['Alles aus Journal + Backtesting', 'Futures-Konten von 25K bis 150K, in Kontrakten', 'CFD-Konten von 10K bis 100K, in Lots ab 0,01', 'Gewinnziel, Tagesverlust und Max. Verlust', 'Kontostand und Statistik in Dollar'] },
     ],
     faq: (days) => [
       ['Wer sieht meine Trades?', 'Nur du. Jedes Konto hat einen eigenen, getrennten Datenbereich, und Screenshots liegen in einem privaten Speicher.'],
       ['Geht es um meinen Kontostand?', 'Im Journal nicht. Blotter hält fest, ob ein Trade im Take Profit, im Stop Loss oder auf Break Even endete. So misst du, wie gut du deinem System folgst, und nicht deine Tagesform. Nur auf den Prop-Konten im Backtesting rechnest du in Dollar, weil dort die Regeln der Prop-Firma zählen.'],
       ['Wie funktioniert der kostenlose Test?', `Du wählst ein Abo und hinterlegst bei Stripe eine Zahlungsmethode. Die ersten ${days} Tage hast du vollen Zugang, und es wird nichts abgebucht. Danach läuft dein Abo zum Monatspreis weiter. Kündigst du vorher, zahlst du nichts. Den Test gibt es einmal pro Konto.`],
       ['Welches Abo passt zu mir?', 'Wenn du deine Live-Trades festhalten und auswerten willst, reicht das Journal. Willst du dein Setup vorher auf vergangenen Kursen testen, nimm Journal + Backtesting. Tradest du bei einer Prop-Firma, nimm Pro: Dann backtestest du auf einem Konto mit deiner Kontogröße, deinen Lots oder Kontrakten und den Regeln der Firma. Das Journal ist in allen drei Abos gleich.'],
-      ['Was sind Prop-Konten?', 'Simulierte Konten fürs Backtesting, enthalten in Pro. Futures-Konten mit 25K, 50K, 100K oder 150K handeln ganze Kontrakte wie bei Tradesea, CFD-Konten mit 10K, 25K, 50K oder 100K handeln Lots ab 0,01 wie in MetaTrader 5. Blotter rechnet Spread, Kommission und Margin, prüft Gewinnziel, Tagesverlust und maximalen Verlust und schließt die Position am Limit, wie es die Firma tun würde. Es ist eine Simulation: Es werden keine echten Orders ausgeführt.'],
+      ['Was sind Prop-Konten?', 'Demo-Konten fürs Backtesting, enthalten in Pro. Futures-Konten mit 25K, 50K, 100K oder 150K handeln ganze Kontrakte, CFD-Konten mit 10K, 25K, 50K oder 100K handeln Lots ab 0,01. Blotter rechnet Spread, Kommission und Margin, prüft Gewinnziel, Tagesverlust und maximalen Verlust und schließt die Position am Limit, wie es die Firma tun würde. Es ist eine Simulation: Es werden keine echten Orders ausgeführt.'],
       ['Kann ich später wechseln?', 'Ja, jederzeit unter Einstellungen im Journal. Während des kostenlosen Tests kostet ein Wechsel nichts. Danach gilt: Beim Wechsel zu einem größeren Abo zahlst du nur die Differenz für die restlichen Tage des Monats. Wechselst du zurück, wird der nicht genutzte Teil mit deiner nächsten Rechnung verrechnet, und deine Backtests und Konten bleiben gespeichert.'],
       ['Woher kommen die Kursdaten fürs Backtesting?', 'Du lädst 1-Minuten-Daten einmal selbst herunter, zum Beispiel kostenlos bei HistData, und importierst sie in Blotter. Eine Schritt-für-Schritt-Anleitung steht direkt auf der Backtesting-Seite. Danach liegen die Daten privat in deinem Konto.'],
       ['Brauche ich eine App?', 'Nein. Blotter läuft im Browser auf Mac, Windows, iPhone und Android. Deine Einträge sind auf allen Geräten gleich.'],
@@ -111,9 +111,9 @@ const COPY = {
       ['Your own price data', 'Download it once for free and import it. The guide is included.'],
     ],
     propPoints: [
-      ['Futures like on Tradesea', '25K, 50K, 100K or 150K. NQ, ES, gold, euro and pound in whole contracts, as mini or micro.'],
-      ['CFDs like in MetaTrader 5', '10K, 25K, 50K or 100K. Lots from 0.01, bid and ask, spread, commission and margin.'],
-      ['Your prop firm’s rules', 'Profit target, daily loss and max loss, static or trailing. Presets like Lucid and FTMO, fully adjustable.'],
+      ['Futures accounts', '25K, 50K, 100K or 150K. NQ, ES, gold, euro and pound in whole contracts, as mini or micro.'],
+      ['CFD accounts', '10K, 25K, 50K or 100K. Lots from 0.01, bid and ask, spread, commission and margin.'],
+      ['Your prop firm’s rules', 'Profit target, daily loss and max loss, static or trailing. Typical rules come preset, fully adjustable.'],
       ['Size by risk', 'Say how much you want to risk. Blotter works out the lots or contracts from your stop, commission included.'],
     ],
     meters: [['Profit target', '+$1,240 of $3,000'], ['Daily loss', '−$150 of $1,200'], ['Max loss', 'Limit $49,240']],
@@ -121,16 +121,16 @@ const COPY = {
       { id: 'journal', name: 'Journal', amt: '€7.99', lead: 'Everything you need to record and review your live trades.',
         list: ['Unlimited trades, learnings and outlooks', 'Calendar with win rate and weekly summary', 'Screenshots on every entry', 'Up to 10 accounts, all devices in sync', '12 colour themes, dark or light'] },
       { id: 'backtest', name: 'Journal + Backtesting', amt: '€14.99', lead: 'Everything in the journal, plus the market to replay.',
-        list: ['The complete journal', 'Candle-by-candle backtesting, from 1 minute to monthly', 'Six markets with your own price data', 'Drawing like on TradingView, every trade in R', 'Stats and equity curve per session'] },
+        list: ['The complete journal', 'Candle-by-candle backtesting, from 1 minute to monthly', 'Six markets with your own price data', 'Drawing tools, every trade in R', 'Stats and equity curve per session'] },
       { id: 'pro', name: 'Pro', amt: '€22.99', lead: 'Journal and backtesting, plus prop accounts for futures and CFDs.',
-        list: ['Everything in Journal + Backtesting', 'Futures accounts from 25K to 150K, in contracts', 'CFD accounts from 10K to 100K, in lots like MT5', 'Profit target, daily loss and max loss', 'Balance and stats in dollars'] },
+        list: ['Everything in Journal + Backtesting', 'Futures accounts from 25K to 150K, in contracts', 'CFD accounts from 10K to 100K, in lots from 0.01', 'Profit target, daily loss and max loss', 'Balance and stats in dollars'] },
     ],
     faq: (days) => [
       ['Who can see my trades?', 'Only you. Every account has its own separate data area, and screenshots are kept in private storage.'],
       ['Is it about my account balance?', 'Not in the journal. Blotter records whether a trade ended at take profit, stop loss or break even. That way you measure how well you follow your system, not how your day went. Only on the prop accounts in backtesting do you count in dollars, because that is where the prop firm’s rules apply.'],
       ['How does the free trial work?', `You pick a plan and add a payment method with Stripe. For the first ${days} days you have full access and nothing is charged. After that your plan continues at the monthly price. Cancel before then and you pay nothing. The trial is available once per account.`],
       ['Which plan is right for me?', 'If you want to record and review your live trades, the journal is enough. If you want to test your setup on past prices first, take Journal + Backtesting. If you trade with a prop firm, take Pro: you backtest on an account with your account size, your lots or contracts and the firm’s rules. The journal is the same in all three plans.'],
-      ['What are prop accounts?', 'Simulated accounts for backtesting, included in Pro. Futures accounts with 25K, 50K, 100K or 150K trade whole contracts like on Tradesea, CFD accounts with 10K, 25K, 50K or 100K trade lots from 0.01 like in MetaTrader 5. Blotter calculates spread, commission and margin, checks the profit target, daily loss and max loss, and closes the position at the limit, just as the firm would. It is a simulation: no real orders are placed.'],
+      ['What are prop accounts?', 'Demo accounts for backtesting, included in Pro. Futures accounts with 25K, 50K, 100K or 150K trade whole contracts, CFD accounts with 10K, 25K, 50K or 100K trade lots from 0.01. Blotter calculates spread, commission and margin, checks the profit target, daily loss and max loss, and closes the position at the limit, just as the firm would. It is a simulation: no real orders are placed.'],
       ['Can I switch later?', 'Yes, at any time under Settings in the journal. During the free trial a switch costs nothing. After that, when you move to a bigger plan you only pay the difference for the rest of the month. If you move back, the unused part is credited on your next invoice, and your backtests and accounts stay saved.'],
       ['Where does the price data for backtesting come from?', 'You download 1-minute data once yourself, for example for free from HistData, and import it into Blotter. A step-by-step guide is right on the backtesting page. After that the data sits privately in your account.'],
       ['Do I need an app?', 'No. Blotter runs in the browser on Mac, Windows, iPhone and Android. Your entries are the same on every device.'],
@@ -277,7 +277,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 6 · Pro: prop accounts, a MetaTrader ticket and a futures account as the picture */}
+        {/* 6 · Pro: prop accounts, a CFD ticket and a futures account as the picture */}
         <section className="wrap sec row" id="prop">
           <div>
             <span className="pro-tag" data-reveal>{c.proTag}</span>
