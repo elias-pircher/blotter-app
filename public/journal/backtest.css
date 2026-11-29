@@ -85,7 +85,7 @@ html.bt-wide #bg-wrap{opacity:0!important;transition:opacity .4s}
 .bt-dlg.wide{width:min(640px,100%)}
 .bt-dlg-wrap.on .bt-dlg{transform:none}
 .bt-dlg-head{display:flex;align-items:center;gap:10px}
-.bt-dlg-head h2{flex:1;margin:0;font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:22px}
+.bt-dlg-head h2{flex:1;margin:0;font-family:var(--f-display);font-stretch:110%;font-weight:600;font-size:22px;letter-spacing:-.015em}
 .bt-fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .bt-fl .inp{font-weight:400}
 .bt-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -382,7 +382,7 @@ html.bt-wide #bg-wrap{opacity:0!important;transition:opacity .4s}
 .pa-c-top .spacer{flex:1}
 .pa-c-name{margin:0;font-family:var(--f-display);font-stretch:108%;font-weight:700;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
 .pa-c-bal{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pa-c-bal b{font-family:var(--f-display);font-stretch:108%;font-weight:800;font-size:28px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pa-c-bal b{font-family:var(--f-display);font-stretch:108%;font-weight:600;font-size:28px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .pa-c-bal span{font:500 13px/1.3 var(--f-mono);color:var(--muted)}
 .pa-c-bal .pos{color:var(--up)} .pa-c-bal .neg{color:var(--down)}
 .pa-fail{margin:0;padding:9px 12px;border-radius:10px;background:rgba(var(--down-rgb),.1);border:1px solid rgba(var(--down-rgb),.3);font-size:13px;color:var(--ink-2);line-height:1.5}

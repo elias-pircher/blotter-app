@@ -1166,6 +1166,72 @@ html.vt #view{pointer-events:none}
 /* four tabs on the narrowest phones (320 px) */
 @media (max-width:380px){ .tabs a{padding:8px 3px;font-size:12.5px} }
 
+/* ===== Night desk: the journal in the same hand as the website =====
+   Solid colour instead of gradients, words in sentence case instead of tracked capitals, calmer surfaces
+   (smaller radii, hairline borders, no glow), Archivo at medium weight for display. Works through each skin's tokens. */
+:root,[data-skin]{--gold-grad:linear-gradient(var(--gold),var(--gold))}
+.gold-t{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc-text)}
+.progress{box-shadow:none}
+/* header: the mark in sentence case, the pages as words with a line under the open one */
+.brand svg{filter:none}
+.mark{font-stretch:118%;font-weight:600;font-size:21px;letter-spacing:.01em;text-transform:none}
+.brand .sub{font-family:var(--f-body);font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);opacity:1;margin-left:4px;padding-left:12px;border-left:1px solid var(--line-strong)}
+.tabs{gap:26px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs a{padding:10px 0;border-radius:0;font-size:15px;font-weight:500}
+.tabs a[aria-current="page"]{color:var(--ink);font-weight:500}
+.tab-ind{top:auto;bottom:2px;height:1.5px;border-radius:1px;background:var(--ink);box-shadow:none}
+.topbar.scrolled{border-bottom-color:var(--line)}
+/* labels: plain words, not tracked capitals */
+.eyebrow,.stat .k,.day-sum .k,.wd,.tape-hint{font-family:var(--f-body);letter-spacing:0;text-transform:none}
+.eyebrow{font-size:13.5px;color:var(--muted)}
+.eyebrow.gold,.p-head .eyebrow{color:var(--acc-text)}
+.stat .k{font-size:13px;color:var(--muted)}
+.day-sum .k{font-size:12.5px;color:var(--muted)}
+.wd{font-size:12.5px;color:var(--muted)}
+/* display type */
+.mantra{text-transform:none;font-stretch:110%;font-weight:560;letter-spacing:-.035em;line-height:.98;font-size:clamp(36px,5.2vw,70px)}
+.mantra .w.g{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+.month{font-weight:600;font-stretch:110%;letter-spacing:-.03em}
+.p-head h2{font-weight:600;letter-spacing:-.015em}
+/* buttons: one solid accent for the main action, hairlines for the rest */
+.btn{border-radius:8px}
+.btn.primary{box-shadow:none}
+.btn.primary:hover{filter:brightness(1.08);transform:none;box-shadow:none}
+.seg{border-radius:8px}
+.seg button{border-radius:5px}
+.chip{border-radius:6px}
+/* surfaces: smaller radii, neutral hairlines, no glow */
+.equity{border-radius:14px;border-color:var(--line-strong)}
+.stats{border-radius:12px}
+.cal-wrap{border-radius:14px}
+.day{border-radius:8px}
+.day:hover{transform:none;box-shadow:none}
+.day.pos{background:var(--up-soft)}
+.day.neg{background:var(--down-soft)}
+.entry,.empty{border-radius:12px}
+.panel{border-radius:14px;border-color:var(--line-strong)}
+.su-card{border-color:var(--line-strong)}
+.skin-card,.mod-card{border-radius:10px}
+.tk.tp,.tk.sl{box-shadow:none}
+.tk{border-radius:3px}
+.streak i{box-shadow:none;border-radius:1px}
+.meter,.meter i{border-radius:1px}
+.status.ok i{box-shadow:none}
+.dial::before{opacity:.45}
+#bg-wrap{opacity:.38}
+.page-head h1{text-transform:none;font-stretch:110%;font-weight:560;letter-spacing:-.035em;line-height:.98}
+.su-h h2,.tour-card h3{font-weight:600;font-stretch:110%;letter-spacing:-.02em}
+.su-brand,.foot .fm{font-stretch:118%;font-weight:600;letter-spacing:.01em;text-transform:none}
+.loader.boot .pl-name{text-transform:none;font-stretch:118%;font-weight:600;letter-spacing:.01em}
+.set-sec h3,.sec,.tour-n,.tl-date span{font-family:var(--f-body);letter-spacing:0;text-transform:none;font-size:13px;color:var(--muted);font-weight:500}
+.eq-v,.eq-u,.tl-date b,.pl-bal b{font-weight:600}
+@media (max-width:760px){
+  .tabs{gap:0;justify-content:space-between}
+  .tabs a{padding:10px 4px}
+  .panel{border-radius:14px 14px 0 0}
+}
+@media (max-width:520px){ .tabs a{padding:10px 2px} }
+
 .acct-mail{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .acct-mail b{color:var(--ink);font-weight:600}
 .acct-friend{color:var(--ink-2)}
