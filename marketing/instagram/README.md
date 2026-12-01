@@ -1,9 +1,11 @@
 # Blotter · Instagram
 
-The first batch of 15 Instagram posts for Blotter, in the "Night desk" design.
+The launch campaign "Green day, bad trade." (`campaign-green-day-bad-trade/`, 3 to 20 December) and, after it,
+the first batch of 15 Instagram posts for Blotter, in the "Night desk" design.
 
 | Folder / file | What it is |
 |---|---|
+| `campaign-green-day-bad-trade/` | The launch campaign: strategy, 12 feed posts, 20 Story frames, 3 reels, captions. See its README |
 | `posts/post-XX/` | The exports, 1080 × 1440 PNG. Singles are one file, carousels are numbered `-01`, `-02` … |
 | `posts/post-XX/source/` | The editable source of every slide (HTML, styled by `source/styles.css`) |
 | `carousels/` | Each carousel's slides side by side, for review |

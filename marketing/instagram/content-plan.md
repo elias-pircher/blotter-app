@@ -8,26 +8,29 @@ Every product screen in these posts comes from the real journal in this reposito
 
 ## Calendar
 
-Three posts a week, Monday, Wednesday and Friday, at 18:30 CET as a starting point (check Insights after two weeks and move it).
-Dates assume the public launch on Monday 7 December 2026; shift the whole plan if the launch moves. No posts 24 to 27 December.
+The launch campaign "Green day, bad trade." runs first, from 3 to 20 December (see `campaign-green-day-bad-trade/`).
+These 15 posts follow as the calm base of the feed, from Monday 21 December.
+
+Two to three posts a week at 18:30 CET as a starting point (check Insights after two weeks and move it).
+Dates assume the public launch on Monday 7 December 2026; shift the whole plan if the launch moves. No posts 24 to 27 December or on 1 January.
 
 | # | Date | Category | Format | Headline |
 |---|---|---|---|---|
-| 01 | Mon 7 Dec 2026 | A · Brand | Single | Measure your discipline. Not your account balance. |
-| 02 | Wed 9 Dec | D · Product | Carousel, 5 | Your trading, day by day. |
-| 03 | Fri 11 Dec | C · Educational | Carousel, 4 | Every trade ends one of three ways. |
-| 04 | Mon 14 Dec | B · Psychology | Single | The trade after a stop is the expensive one. |
-| 05 | Wed 16 Dec | C · Educational | Carousel, 5 | 40% win rate. Still positive. |
-| 06 | Fri 18 Dec | D · Product | Carousel, 5 | Replay the market candle by candle. |
-| 07 | Mon 21 Dec | E · Analytics | Single | Profit factor, in one picture. |
-| 08 | Wed 23 Dec | G · Build in public | Carousel, 4 | Why Blotter is night blue. |
-| 09 | Mon 28 Dec | B · Psychology | Single | Break even is a result. |
-| 10 | Wed 30 Dec | D · Product | Carousel, 5 | Backtest as if on your prop account. |
-| 11 | Mon 4 Jan 2027 | F · Engagement | Single | Which trade was better? |
-| 12 | Wed 6 Jan | C · Educational | Carousel, 4 | Size by the stop. Not by the feeling. |
-| 13 | Fri 8 Jan | C · Educational / F · Engagement | Single | Five questions after every trade. |
-| 14 | Mon 11 Jan | E · Analytics | Single | 25 trades. One month. |
-| 15 | Wed 13 Jan | A · Brand | Single | Stick to the system. |
+| 01 | Mon 21 Dec 2026 | A · Brand | Single | Measure your discipline. Not your account balance. |
+| 02 | Wed 23 Dec | D · Product | Carousel, 5 | Your trading, day by day. |
+| 03 | Mon 28 Dec | C · Educational | Carousel, 4 | Every trade ends one of three ways. |
+| 04 | Wed 30 Dec | B · Psychology | Single | The trade after a stop is the expensive one. |
+| 05 | Mon 4 Jan 2027 | C · Educational | Carousel, 5 | 40% win rate. Still positive. |
+| 06 | Wed 6 Jan | D · Product | Carousel, 5 | Replay the market candle by candle. |
+| 07 | Fri 8 Jan | E · Analytics | Single | Profit factor, in one picture. |
+| 08 | Mon 11 Jan | G · Build in public | Carousel, 4 | Why Blotter is night blue. |
+| 09 | Wed 13 Jan | B · Psychology | Single | Break even is a result. |
+| 10 | Fri 15 Jan | D · Product | Carousel, 5 | Backtest as if on your prop account. |
+| 11 | Mon 18 Jan | F · Engagement | Single | Which trade was better? |
+| 12 | Wed 20 Jan | C · Educational | Carousel, 4 | Size by the stop. Not by the feeling. |
+| 13 | Fri 22 Jan | C · Educational / F · Engagement | Single | Five questions after every trade. |
+| 14 | Mon 25 Jan | E · Analytics | Single | 25 trades. One month. |
+| 15 | Wed 27 Jan | A · Brand | Single | Stick to the system. |
 
 8 singles, 7 carousels, 40 images. Every category is covered: Brand 2, Psychology 2, Educational 4, Product 3, Analytics 2, Engagement 1 (+1), Build in public 1.
 
