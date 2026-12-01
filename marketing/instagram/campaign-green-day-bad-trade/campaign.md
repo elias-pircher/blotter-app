@@ -96,6 +96,7 @@ Every verdict is a hypothetical trade, judged only by the decision. Outcome colo
 | 2 · Debate | Tue 8 – Wed 16 Dec | Comments, shares, saves | F03 to F09: five verdicts, one debate post | ST3 quiz (Tue, Thu), ST4 template (Sat) | R2 quiz (Wed 9), R5 hot takes (Thu 10), R4 founder (Sat 12), R6 questions (Mon 14), R7 two traders (Wed 16) |
 | 3 · Proof | Thu 17 – Sun 20 Dec | Turn attention into trials | F10 product, F11 the verdicts, F12 closing line | ST5 conversion | R3 product (Thu 17) |
 
+Alongside it, the four explainer posts (`../explainers/`) say what Blotter does and why it's the better journal; three of them get pinned.
 After the campaign the 15 base posts start on Monday 21 December (see `../content-plan.md`).
 
 ### Calendar
@@ -107,17 +108,19 @@ All times CET. 18:30 is a starting point; move it after the first week of Insigh
 | Thu 3 Dec | F01 · Green day, bad trade. (teaser) | ST1 · 1–2 | |
 | Fri 4 Dec | | ST1 · 3 | |
 | Sat 5 Dec | | ST1 · 4, countdown sticker | |
-| Mon 7 Dec | F02 · Manifesto (carousel, 7) | ST2 · 1–5, link sticker | R1 · Manifesto |
+| Mon 7 Dec | F02 · Manifesto (carousel, 7), evening: E1 · Everything you can do (pin) | ST2 · 1–5, link sticker | R1 · Manifesto |
 | Tue 8 Dec | F03 · Verdict 01 · +2R, bad trade | ST3 · quiz round 1 | |
 | Wed 9 Dec | F04 · Verdict 02 · −1R, good trade | | R2 · Good trade or bad trade? |
 | Thu 10 Dec | F05 · Unpopular opinion | ST3 · quiz round 2 | R5 · This will make some traders angry. |
 | Fri 11 Dec | F06 · Verdict 03 · +3R, bad trade | | |
-| Sat 12 Dec | | ST4 · Your green day, bad trade (template) | R4 · Founder (filmed by you) |
+| Sat 12 Dec | E2 · Blotter vs. the usual setup | ST4 · Your green day, bad trade (template) | R4 · Founder (filmed by you) |
+| Sun 13 Dec | E3 · 5 reasons Blotter is the better journal (pin) | | |
 | Mon 14 Dec | F07 · Verdict 04 · 0R, good trade | | R6 · Answer honestly. |
 | Tue 15 Dec | F08 · Verdict 05 · +1R, bad trade | ST3 · quiz round 3 | |
 | Wed 16 Dec | F09 · Verdict 06 · −1R, good trade | | R7 · Two traders. |
 | Thu 17 Dec | F10 · How Blotter judges a trade (carousel, 5) | ST5 · 1–3, link sticker | R3 · Inside the journal |
 | Fri 18 Dec | F11 · Six trades. Six verdicts. | reshare the best #GreenDayBadTrade stories | |
+| Sat 19 Dec | E4 · Which plan is right for you? (pin) | | |
 | Sun 20 Dec | F12 · Red day, good trade. | ST5 again | |
 
 Reels go to Instagram and TikTok on the same day. On TikTok, put the line of the first second into the caption too.
