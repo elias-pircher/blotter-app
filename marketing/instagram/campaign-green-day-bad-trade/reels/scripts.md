@@ -1,10 +1,15 @@
 # Reels and TikToks · Green day, bad trade.
 
-Three animated reels are rendered here (1080 × 1920, 30 fps, H.264, no sound). The fourth is a founder video you film yourself.
-Post each to Instagram Reels and TikTok on the same day. Sources: `../source/reels/r1.html` … `r3.html`, rendered with `../source/reels.py`.
+Six animated reels are rendered here (1080 × 1920, 30 fps, H.264). R4 is a founder video you film yourself.
+Post each to Instagram Reels and TikTok on the same day. Sources: `../source/reels/r1.html` … `r7.html`, rendered with `../source/reels.py`.
 
-**Sound:** the files are silent on purpose, so no music licence travels with them. Add a quiet, current sound in each app, or post without and let the type carry it.
-**Cover:** pick the frame with the stamp as the cover (R1 at 4 s, R2 at 9 s, R3 at 25 s), so the grid shows a verdict, not a blank.
+- **R1 to R3** are calm and silent: manifesto, quiz, product.
+- **R5 to R7** are the hard-hitting ones: a hook in the first second, statements and direct questions, fast cuts and a comment prompt.
+  Each comes twice: `<name>.mp4` with a synthesised soundtrack (pulse, pops, stamps, whooshes; no licence attached) and
+  `<name>-no-sound.mp4` to put a trending sound under in the app. A trending sound usually reaches further; the version with sound is ready if you don't want to pick one.
+
+**Sound for R1 to R3:** silent on purpose, so no music licence travels with them. Add a quiet, current sound in each app, or post without and let the type carry it.
+**Cover:** pick a frame with the stamp or the hook as the cover (R1 at 4 s, R2 at 9 s, R3 at 25 s, R5 at 2 s, R6 at 18.5 s, R7 at 18 s), so the grid shows a statement, not a blank.
 
 ---
 
@@ -81,6 +86,57 @@ Replace the example with one of your own trades if you have one. Keep it true: i
 
 ---
 
+## R5 · This will make some traders angry. · 27 s · Thu 10 Dec
+
+Five hot takes, one every 3.6 seconds. Built to be argued with.
+
+| Time | On screen |
+|---|---|
+| 0 – 2.4 | **This will make some traders angry.** (word by word) · "5 takes. Agree or argue." |
+| 2.4 – 6.0 | 1/5 · **Your green screenshot proves nothing.** · "Show me the trades that lost." |
+| 6.0 – 9.6 | 2/5 · **A winning trade can be a bad trade.** · "No setup. Target hit. Still bad." |
+| 9.6 – 13.2 | 3/5 · **Moving your stop isn't "giving it room".** · "It's hoping." |
+| 13.2 – 16.8 | 4/5 · **You don't need a new strategy.** · "You need to follow the one you have." |
+| 16.8 – 20.4 | 5/5 · **No journal? Then you're guessing.** · "Every single week." |
+| 20.4 – 23.4 | **Which one made you angry?** · stamp **Comment 1 to 5.** |
+| 23.4 – 27.0 | Logo · Blotter · tagline · The trading journal. 3 days free. |
+
+Files: `r5-this-will-make-traders-angry.mp4`, `r5-this-will-make-traders-angry-no-sound.mp4`
+
+## R6 · Answer honestly. · 28.5 s · Mon 14 Dec
+
+Four direct questions with a thinking timer, then the turn: the problem isn't the strategy.
+
+| Time | On screen |
+|---|---|
+| 0 – 2.2 | **Answer honestly.** · "4 questions. No one's watching." |
+| 2.2 – 5.6 | Question 1 · **Would you take your last winning trade again?** · "Same entry. Same reason." · timer |
+| 5.6 – 9.0 | Question 2 · **How many of your last 20 trades had a setup?** · "A setup. Not a feeling." |
+| 9.0 – 12.4 | Question 3 · **When did you last review your stop losses?** · "Not your wins. Your stops." |
+| 12.4 – 15.8 | Question 4 · **Could you post every trade from last week?** · "All of them." |
+| 15.8 – 19.8 | **If you hesitated once, you don't have a strategy problem.** · stamp **You have a journal problem.** |
+| 19.8 – 24.6 | Three real screens, 1.6 s each: "Every trade: setup, chart, outcome." · "Your plan, before the session." · "Your month, in TP, BE and SL." (sample data) |
+| 24.6 – 28.5 | **Which question hurt?** · Logo · tagline · 3 days free |
+
+Files: `r6-answer-honestly.mp4`, `r6-answer-honestly-no-sound.mp4`
+
+## R7 · Two traders. · 27 s · Wed 16 Dec
+
+A side-by-side that makes people pick a side. Both traders are hypothetical, and the reel says so.
+
+| Time | On screen |
+|---|---|
+| 0 – 2.6 | **Two traders. Same month. Who's better?** |
+| 2.6 – 5.4 | Trader A **+9R** · Trader B **+3R** (count up) · "this month, in R" · "Easy, right?" |
+| 5.4 – 15.0 | Row by row, A against B: Trades 31 / 12 · With a setup 9 / 12 · Stop moved 7 times / 0 · Revenge trades 5 / 0 · Daily loss limit broken 3 days / 0 |
+| 15.0 – 19.0 | **Who would you give your money to next year?** · stamp **A or B?** |
+| 19.0 – 22.8 | **The feed celebrates A.** · "Your journal should tell you when you're trading like A." |
+| 22.8 – 27.0 | Logo · tagline · stamp **A or B? Comment.** · 3 days free |
+
+Files: `r7-two-traders.mp4`, `r7-two-traders-no-sound.mp4`
+
+---
+
 ## Captions
 
-See `../captions.md`, sections R1 to R4. On TikTok, start the caption with the first line spoken or shown, because TikTok shows it next to the video.
+See `../captions.md`, sections R1 to R7. On TikTok, start the caption with the first line spoken or shown, because TikTok shows it next to the video.

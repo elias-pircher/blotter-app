@@ -5,15 +5,18 @@ and encodes one MP4 per scene, then joins them without re-encoding.
     python3 reels.py r2                  # one reel
     python3 reels.py --stills r1 4.5 10  # full-size stills at these seconds, to check before a full render
 
-Needs Playwright and ffmpeg on PATH. 1080 x 1920, H.264, no sound (add a sound in the app).
+Needs Playwright and ffmpeg on PATH. 1080 x 1920, H.264. Pages that declare SFX and BED (R5 to R7) also get
+a synthesised soundtrack (sound.py): <name>.mp4 with sound, <name>-no-sound.mp4 without. R1 to R3 are silent.
 """
 import asyncio, os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'reels'
 FPS = 30
-NAMES = {'r1': 'r1-green-day-bad-trade', 'r2': 'r2-good-trade-or-bad-trade', 'r3': 'r3-inside-the-journal'}
+NAMES = {'r1': 'r1-green-day-bad-trade', 'r2': 'r2-good-trade-or-bad-trade', 'r3': 'r3-inside-the-journal',
+         'r5': 'r5-this-will-make-traders-angry', 'r6': 'r6-answer-honestly', 'r7': 'r7-two-traders'}
 
 
 async def open_page(pw, reel):
@@ -38,6 +41,8 @@ async def film(reel):
     async with async_playwright() as pw:
         b, pg = await open_page(pw, reel)
         scenes = await pg.evaluate('window.SCENES')
+        sfx = await pg.evaluate('window.SFX || null')
+        bed = await pg.evaluate('window.BED || null')
         tmp = Path(tempfile.mkdtemp(prefix=f'{reel}-'))
         parts = []
         for k, (a, z) in enumerate(scenes):
@@ -56,10 +61,21 @@ async def film(reel):
         await b.close()
     lst = tmp / 'list.txt'
     lst.write_text(''.join(f"file '{p}'\n" for p in parts))
-    final, partial = OUT / f'{NAMES[reel]}.mp4', OUT / f'{NAMES[reel]}.part.mp4'
+    silent = OUT / (f'{NAMES[reel]}-no-sound.mp4' if sfx else f'{NAMES[reel]}.mp4')
+    partial = OUT / f'{NAMES[reel]}.part.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', '-movflags', '+faststart', str(partial)], check=True)
-    partial.rename(final)
-    print('wrote', final)
+    partial.rename(silent)
+    print('wrote', silent)
+    if sfx:
+        import sound
+        from scipy.io import wavfile
+        wav = tmp / 'sound.wav'
+        wavfile.write(wav, sound.SR, sound.render(scenes[-1][1], bed, sfx))
+        final, partial = OUT / f'{NAMES[reel]}.mp4', OUT / f'{NAMES[reel]}.part.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(silent), '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', str(partial)], check=True)
+        partial.rename(final)
+        print('wrote', final)
 
 
 async def stills(reel, times):

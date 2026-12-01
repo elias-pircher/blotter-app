@@ -204,3 +204,45 @@ What was your last green day, bad trade?
 
 **TikTok:**
 I built a trading journal that doesn't care how much money you make. #GreenDayBadTrade #buildinpublic
+
+---
+
+## R5 · This will make some traders angry. · Thu 10 Dec
+
+**Instagram:**
+Five takes. At least one will make you angry. Which number, and why?
+
+#GreenDayBadTrade #tradingpsychology #tradingdiscipline
+
+**TikTok:**
+This will make some traders angry. Which one got you? #GreenDayBadTrade #tradingpsychology #daytrading
+
+**Pinned comment, after the first replies:**
+Our take on number 3: a stop you move without a plan is a stop you never had.
+
+---
+
+## R6 · Answer honestly. · Mon 14 Dec
+
+**Instagram:**
+Four questions. Answer them honestly, nobody's checking. Which one hurt?
+
+#GreenDayBadTrade #tradingjournal #tradereview
+
+**TikTok:**
+Answer honestly. Which question hurt? #GreenDayBadTrade #tradingjournal #daytrader
+
+---
+
+## R7 · Two traders. · Wed 16 Dec
+
+**Instagram:**
+Trader A made three times as much. Trader B followed every rule. Who would you back for the next 12 months?
+
+A or B. Explain yourself in the comments.
+
+Hypothetical traders.
+#GreenDayBadTrade #tradingpsychology #riskmanagement
+
+**TikTok:**
+Two traders. Same month. Who's better? A or B? #GreenDayBadTrade #tradingpsychology #daytrading

@@ -93,7 +93,7 @@ Every verdict is a hypothetical trade, judged only by the decision. Outcome colo
 |---|---|---|---|---|---|
 | 0 · Tease | Thu 3 – Sun 6 Dec | Curiosity, first followers | F01 teaser | ST1 teaser, countdown to Monday | – |
 | 1 · Launch | Mon 7 Dec | Say it out loud | F02 manifesto | ST2 launch, link | R1 manifesto |
-| 2 · Debate | Tue 8 – Wed 16 Dec | Comments, shares, saves | F03 to F09: five verdicts, one debate post | ST3 quiz (Tue, Thu), ST4 template (Sat) | R2 quiz (Wed 9), R4 founder (Sat 12) |
+| 2 · Debate | Tue 8 – Wed 16 Dec | Comments, shares, saves | F03 to F09: five verdicts, one debate post | ST3 quiz (Tue, Thu), ST4 template (Sat) | R2 quiz (Wed 9), R5 hot takes (Thu 10), R4 founder (Sat 12), R6 questions (Mon 14), R7 two traders (Wed 16) |
 | 3 · Proof | Thu 17 – Sun 20 Dec | Turn attention into trials | F10 product, F11 the verdicts, F12 closing line | ST5 conversion | R3 product (Thu 17) |
 
 After the campaign the 15 base posts start on Monday 21 December (see `../content-plan.md`).
@@ -110,12 +110,12 @@ All times CET. 18:30 is a starting point; move it after the first week of Insigh
 | Mon 7 Dec | F02 · Manifesto (carousel, 7) | ST2 · 1–5, link sticker | R1 · Manifesto |
 | Tue 8 Dec | F03 · Verdict 01 · +2R, bad trade | ST3 · quiz round 1 | |
 | Wed 9 Dec | F04 · Verdict 02 · −1R, good trade | | R2 · Good trade or bad trade? |
-| Thu 10 Dec | F05 · Unpopular opinion | ST3 · quiz round 2 | |
+| Thu 10 Dec | F05 · Unpopular opinion | ST3 · quiz round 2 | R5 · This will make some traders angry. |
 | Fri 11 Dec | F06 · Verdict 03 · +3R, bad trade | | |
 | Sat 12 Dec | | ST4 · Your green day, bad trade (template) | R4 · Founder (filmed by you) |
-| Mon 14 Dec | F07 · Verdict 04 · 0R, good trade | | |
+| Mon 14 Dec | F07 · Verdict 04 · 0R, good trade | | R6 · Answer honestly. |
 | Tue 15 Dec | F08 · Verdict 05 · +1R, bad trade | ST3 · quiz round 3 | |
-| Wed 16 Dec | F09 · Verdict 06 · −1R, good trade | | |
+| Wed 16 Dec | F09 · Verdict 06 · −1R, good trade | | R7 · Two traders. |
 | Thu 17 Dec | F10 · How Blotter judges a trade (carousel, 5) | ST5 · 1–3, link sticker | R3 · Inside the journal |
 | Fri 18 Dec | F11 · Six trades. Six verdicts. | reshare the best #GreenDayBadTrade stories | |
 | Sun 20 Dec | F12 · Red day, good trade. | ST5 again | |
@@ -160,7 +160,7 @@ Set the baseline in the first week, then compare week to week. No targets are in
 
 - Feed 1080 × 1440, Stories and Reels 1080 × 1920. Keep text out of the top and bottom 250 px of Stories and Reels: the app overlays them.
 - Stickers (countdown, poll, link) are added in the Instagram app. The frames leave room for them, see `stories/README.md`.
-- Reels ship without music. Add a quiet, current sound in the app, or post without, so the type carries it.
+- R1 to R3 ship without music. R5 to R7 come with a synthesised soundtrack and as a silent copy for a trending sound in the app.
 - Every verdict and quiz is labelled as a hypothetical trade on the asset itself.
 
 ## Guardrails

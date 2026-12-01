@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reel 5 · This will make some traders angry</title>
+<link rel="stylesheet" href="../../../source/styles.css"><link rel="stylesheet" href="../campaign.css">
+<style>
+html,body{height:1920px} .s{height:1920px}
+.x{position:absolute;opacity:0;will-change:transform;transform-origin:left center}
+.full{position:absolute;inset:0;opacity:0}
+.track{position:absolute;left:88px;right:88px;top:236px;height:6px;border-radius:3px;background:var(--surface)}
+#progress{height:6px;border-radius:3px;background:var(--steel-hi);width:0}
+.say{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.025em;line-height:1.02;width:904px}
+.sub{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;font-size:60px;line-height:1.12;color:var(--c3);width:840px}
+.num{font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:76px;color:var(--steel-hi)}
+</style></head>
+<body><div class="s story">
+<div id="fl" class="full" style="background:var(--surface)"></div>
+<div class="track"><div id="progress"></div></div>
+
+<!-- hook -->
+<div id="h1" class="x say" data-words style="left:88px;top:520px;font-size:150px">This will make some traders angry.</div>
+<div id="h2" class="x d c2" style="left:88px;top:1260px;font-size:64px">5 takes. Agree or argue.</div>
+
+<!-- takes -->
+<div id="n1" class="x num" style="left:88px;top:420px">1/5</div>
+<div id="t1" class="x say" data-words style="left:88px;top:530px;font-size:112px">Your green screenshot proves nothing.</div>
+<div id="s1" class="x sub" style="left:88px;top:960px">Show me the trades that lost.</div>
+
+<div id="n2" class="x num" style="left:88px;top:420px">2/5</div>
+<div id="t2" class="x say" data-words style="left:88px;top:530px;font-size:112px">A winning trade can be a bad trade.</div>
+<div id="s2" class="x sub" style="left:88px;top:960px">No setup. Target hit. Still bad.</div>
+
+<div id="n3" class="x num" style="left:88px;top:420px">3/5</div>
+<div id="t3" class="x say" data-words style="left:88px;top:530px;font-size:112px">Moving your stop isn’t “giving it room”.</div>
+<div id="s3" class="x sub" style="left:88px;top:960px">It’s hoping.</div>
+
+<div id="n4" class="x num" style="left:88px;top:420px">4/5</div>
+<div id="t4" class="x say" data-words style="left:88px;top:530px;font-size:112px">You don’t need a new strategy.</div>
+<div id="s4" class="x sub" style="left:88px;top:960px">You need to follow the one you have.</div>
+
+<div id="n5" class="x num" style="left:88px;top:420px">5/5</div>
+<div id="t5" class="x say" data-words style="left:88px;top:530px;font-size:112px">No journal? Then you’re guessing.</div>
+<div id="s5" class="x sub" style="left:88px;top:960px">Every single week.</div>
+
+<!-- outro -->
+<div id="o1" class="x say" data-words style="left:88px;top:520px;font-size:132px">Which one made you angry?</div>
+<div id="o2" class="x" style="left:96px;top:1120px"><span class="stamp" style="font-size:96px;transform:none">Comment 1 to 5.</span></div>
+
+<!-- end card -->
+<div id="e1" class="x" style="left:88px;top:600px"><svg viewBox="0 0 26 26" width="170" height="170" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.2" fill="#447794"/><rect x="5" y="10" width="1" height="14" rx=".5" fill="#447794"/><rect x="10.5" y="9" width="5" height="9" rx="1.2" fill="#7FA9C4"/><rect x="12.5" y="6" width="1" height="15" rx=".5" fill="#7FA9C4"/><rect x="18" y="5" width="5" height="9" rx="1.2" fill="#CFE1EE"/><rect x="20" y="2" width="1" height="15" rx=".5" fill="#CFE1EE"/></svg></div>
+<div id="e2" class="x d" style="left:88px;top:800px;font-size:132px;font-weight:600">Blotter</div>
+<div id="e3" class="x d" style="left:88px;top:990px;font-size:66px;line-height:1.12">Measure your discipline.<br><span class="c2">Not your account balance.</span></div>
+<div id="e4" class="x small" style="left:88px;top:1220px;font-size:36px;color:var(--c3)">The trading journal. 3 days free.</div>
+<div id="e5" class="x lbl" style="left:88px;top:1290px;font-size:34px">blotterjournal.com · #GreenDayBadTrade</div>
+</div>
+<script src="reel.js"></script><script src="punch.js"></script>
+<script>
+const TOTAL = 27.0;
+const TAKE0 = 2.4, TAKE = 3.6;
+window.SCENES = [[0, 2.4], [2.4, 6.0], [6.0, 9.6], [9.6, 13.2], [13.2, 16.8], [16.8, 20.4], [20.4, 23.4], [23.4, 27.0]];
+window.BED = {bpm: 120, drop: 2.4, stop: 23.4};
+window.SFX = [[0.0, 'riser2']];
+const nw = id => E(id).querySelectorAll('.w').length;
+for (let i = 0; i < nw('h1'); i++) window.SFX.push([0.05 + i * 0.12, 'pop']);
+window.SFX.push([1.6, 'tick']);
+for (let k = 0; k < 5; k++) {
+  const a = TAKE0 + TAKE * k;
+  window.SFX.push([a, 'whoosh']);
+  for (let i = 0; i < nw('t' + (k + 1)); i++) window.SFX.push([a + 0.12 + i * 0.09, 'pop']);
+  window.SFX.push([a + 1.5, 'tick']);
+}
+window.SFX.push([20.4, 'whoosh']);
+for (let i = 0; i < nw('o1'); i++) window.SFX.push([20.45 + i * 0.11, 'pop']);
+window.SFX.push([21.6, 'thud'], [23.4, 'thud']);
+
+function render(t) {
+  progress(t, TOTAL);
+  words('h1', t, 0.05, 0.12, 2.4);
+  enter('h2', t, 1.6, 2.4, 20, 0.2);
+  for (let k = 1; k <= 5; k++) {
+    const a = TAKE0 + TAKE * (k - 1), z = a + TAKE;
+    flash('fl', t, a, 0.07);
+    cut('n' + k, t, a, z);
+    words('t' + k, t, a + 0.12, 0.09, z);
+    enter('s' + k, t, a + 1.5, z, 24, 0.2);
+  }
+  flash('fl', t, 20.4, 0.07);
+  words('o1', t, 20.45, 0.11, 23.4);
+  slam('o2', t, 21.6, 23.4);
+  cut('e1', t, 23.4); enter('e2', t, 23.6, 1e9, 30, .25); enter('e3', t, 24.1, 1e9, 30, .25); enter('e4', t, 24.7, 1e9, 30, .25); enter('e5', t, 25.0, 1e9, 30, .25);
+}
+</script></body></html>

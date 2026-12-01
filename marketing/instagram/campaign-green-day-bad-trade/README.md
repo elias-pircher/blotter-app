@@ -10,17 +10,17 @@ without naming anyone, and points to the journal that measures discipline instea
 | `captions.md` | Captions and hashtags for every feed post and reel, Instagram and TikTok |
 | `feed/` | 12 feed posts, 1080 × 1440 PNG (F02 and F10 are carousels), each with its HTML source |
 | `stories/` | 5 Story sets, 20 frames, 1080 × 1920 PNG, and `README.md` with sticker placement |
-| `reels/` | 3 reels, 1080 × 1920 MP4, and `scripts.md` with storyboards and the founder video script |
+| `reels/` | 6 reels, 1080 × 1920 MP4 (R5 to R7 with sound and silent), and `scripts.md` with storyboards and the founder video script |
 | `overviews/` | every carousel and Story set side by side, for review |
 | `feed-preview/campaign-grid.png` | the profile grid after the campaign, newest first |
-| `source/` | `assets.py` (feed and Story copy and layout), `campaign.css`, `build.py`, `reels/` (reel timelines), `reels.py` |
+| `source/` | `assets.py` (feed and Story copy and layout), `campaign.css`, `build.py`, `reels/` (reel timelines), `reels.py`, `sound.py` (soundtrack) |
 
 ## Rebuild
 
 ```bash
 cd marketing/instagram/campaign-green-day-bad-trade/source
 python3 build.py           # feed posts, Stories, overviews, grid
-python3 reels.py           # the three reels (needs ffmpeg), about two minutes
+python3 reels.py           # all reels (needs ffmpeg, numpy, scipy), about five minutes
 python3 reels.py --stills r1 4.5 10   # check single frames before a full render
 ```
 
