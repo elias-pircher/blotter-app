@@ -1,15 +1,16 @@
 # Reels and TikToks · Green day, bad trade.
 
-Six animated reels are rendered here (1080 × 1920, 30 fps, H.264). R4 is a founder video you film yourself.
-Post each to Instagram Reels and TikTok on the same day. Sources: `../source/reels/r1.html` … `r7.html`, rendered with `../source/reels.py`.
+Seven animated reels are rendered here (1080 × 1920, 30 fps, H.264). R4 is a founder video you film yourself.
+Post each to Instagram Reels and TikTok on the same day. Sources: `../source/reels/r1.html` … `r8.html`, rendered with `../source/reels.py`.
 
 - **R1 to R3** are calm and silent: manifesto, quiz, product.
 - **R5 to R7** are the hard-hitting ones: a hook in the first second, statements and direct questions, fast cuts and a comment prompt.
+- **R8** is a chart quiz: a replay stops, viewers get 3 seconds to call long or short, then the replay shows what happened. Like R5 to R7 it comes with and without sound.
   Each comes twice: `<name>.mp4` with a synthesised soundtrack (pulse, pops, stamps, whooshes; no licence attached) and
   `<name>-no-sound.mp4` to put a trending sound under in the app. A trending sound usually reaches further; the version with sound is ready if you don't want to pick one.
 
 **Sound for R1 to R3:** silent on purpose, so no music licence travels with them. Add a quiet, current sound in each app, or post without and let the type carry it.
-**Cover:** pick a frame with the stamp or the hook as the cover (R1 at 4 s, R2 at 9 s, R3 at 25 s, R5 at 2 s, R6 at 18.5 s, R7 at 18 s), so the grid shows a statement, not a blank.
+**Cover:** pick a frame with the stamp or the hook as the cover (R1 at 4 s, R2 at 9 s, R3 at 25 s, R5 at 2 s, R6 at 18.5 s, R7 at 18 s, R8 at 0 s), so the grid shows a statement, not a blank.
 
 ---
 
@@ -135,8 +136,30 @@ A side-by-side that makes people pick a side. Both traders are hypothetical, and
 
 Files: `r7-two-traders.mp4`, `r7-two-traders-no-sound.mp4`
 
+## R8 · Long or short? · 45 s · Fri 18 Dec
+
+A chart replay stops, the viewer has 3 seconds to decide, then the replay plays on and shows the answer with entry, stop and target in R.
+Three rounds, then the turn: what they just did is a backtest. The charts are drawn in the night-desk colours (light and steel-blue candles;
+green and red only for target and stop) and are illustrative, which the reel says on every chart frame. The last screen shows Blotter's real backtesting screen with sample data.
+
+| Time | On screen |
+|---|---|
+| 0 – 5.0 | Replay of chart 1 (index, 5 min) runs from the first frame · **Long or short?** · "3 charts. 3 seconds each. Count your score." · then "Watch the replay." |
+| 5.0 – 8.5 | Replay paused · **Long or short?** · Long and Short buttons · 3-2-1 countdown ring (drums drop out, a riser builds) |
+| 8.5 – 12.7 | The position is drawn (target +2R, stop −1R, dashed old high) · the replay runs to the target · Long lights up with **TP +2R** · stamp **Long.** · "Trend Pullback. The old high held as support." |
+| 12.7 – 23.8 | Round 2 (FX pair, 15 min): range, breakdown, retest from below · pause and 3-2-1 · the replay falls to the target · stamp **Short.** · "Retest. Old support turned resistance." |
+| 23.8 – 35.6 | Round 3 (commodity, 5 min): a choppy range · pause and 3-2-1 · a spike takes the short stop, a flush takes the long stop · both buttons get **SL −1R** · stamp **No trade.** · "No setup. Both sides got stopped out." |
+| 35.6 – 38.6 | **How many did you get right?** · "Comment your score. 0, 1, 2 or 3. Be honest." |
+| 38.6 – 41.8 | **You just did a backtest.** · the real backtesting screen (sample data) · "Replay the market candle by candle. Entry, stop, target. Every trade in R." |
+| 41.8 – 45.0 | Logo · tagline · "Journal + Backtesting · 3 days free · blotterjournal.com" |
+
+Round 3 is the twist: the honest answer is neither side. If you'd rather keep it a straight long-or-short quiz, swap round 3 for another setup in `../source/quiz_data.py`.
+The candles come from `quiz_data.py` (hand-set waypoints plus seeded noise); it checks that every round resolves the way the reel says before it writes `../source/reels/r8-data.js`.
+
+Files: `r8-long-or-short.mp4`, `r8-long-or-short-no-sound.mp4`
+
 ---
 
 ## Captions
 
-See `../captions.md`, sections R1 to R7. On TikTok, start the caption with the first line spoken or shown, because TikTok shows it next to the video.
+See `../captions.md`, sections R1 to R8. On TikTok, start the caption with the first line spoken or shown, because TikTok shows it next to the video.

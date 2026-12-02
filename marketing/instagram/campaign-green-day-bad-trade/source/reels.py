@@ -7,6 +7,7 @@ and encodes one MP4 per scene, then joins them without re-encoding.
 
 Needs Playwright and ffmpeg on PATH. 1080 x 1920, H.264. Pages that declare SFX and BED (R5 to R7) also get
 a synthesised soundtrack (sound.py): <name>.mp4 with sound, <name>-no-sound.mp4 without. R1 to R3 are silent.
+R8 reads its candles from reels/r8-data.js, written by quiz_data.py.
 """
 import asyncio, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +17,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'reels'
 FPS = 30
 NAMES = {'r1': 'r1-green-day-bad-trade', 'r2': 'r2-good-trade-or-bad-trade', 'r3': 'r3-inside-the-journal',
-         'r5': 'r5-this-will-make-traders-angry', 'r6': 'r6-answer-honestly', 'r7': 'r7-two-traders'}
+         'r5': 'r5-this-will-make-traders-angry', 'r6': 'r6-answer-honestly', 'r7': 'r7-two-traders',
+         'r8': 'r8-long-or-short'}
 
 
 async def open_page(pw, reel):

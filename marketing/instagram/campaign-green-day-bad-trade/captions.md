@@ -246,3 +246,18 @@ Hypothetical traders.
 
 **TikTok:**
 Two traders. Same month. Who's better? A or B? #GreenDayBadTrade #tradingpsychology #daytrading
+
+---
+
+## R8 · Long or short? · Fri 18 Dec
+
+**Instagram:**
+Long or short? Three charts, three seconds each. No indicators, no hindsight.
+
+Count your score and comment it: 0, 1, 2 or 3. Watch round 3 twice.
+
+Illustrative charts, not real market data. Not financial advice.
+#GreenDayBadTrade #backtesting #priceaction #tradingjournal
+
+**TikTok:**
+Long or short? 3 seconds to decide. Comment your score. #GreenDayBadTrade #backtesting #daytrader

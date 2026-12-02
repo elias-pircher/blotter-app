@@ -94,7 +94,7 @@ Every verdict is a hypothetical trade, judged only by the decision. Outcome colo
 | 0 · Tease | Thu 3 – Sun 6 Dec | Curiosity, first followers | F01 teaser | ST1 teaser, countdown to Monday | – |
 | 1 · Launch | Mon 7 Dec | Say it out loud | F02 manifesto | ST2 launch, link | R1 manifesto |
 | 2 · Debate | Tue 8 – Wed 16 Dec | Comments, shares, saves | F03 to F09: five verdicts, one debate post | ST3 quiz (Tue, Thu), ST4 template (Sat) | R2 quiz (Wed 9), R5 hot takes (Thu 10), R4 founder (Sat 12), R6 questions (Mon 14), R7 two traders (Wed 16) |
-| 3 · Proof | Thu 17 – Sun 20 Dec | Turn attention into trials | F10 product, F11 the verdicts, F12 closing line | ST5 conversion | R3 product (Thu 17) |
+| 3 · Proof | Thu 17 – Sun 20 Dec | Turn attention into trials | F10 product, F11 the verdicts, F12 closing line | ST5 conversion | R3 product (Thu 17), R8 long or short (Fri 18) |
 
 Alongside it, the four explainer posts (`../explainers/`) say what Blotter does and why it's the better journal; three of them get pinned.
 After the campaign the 15 base posts start on Monday 21 December (see `../content-plan.md`).
@@ -119,7 +119,7 @@ All times CET. 18:30 is a starting point; move it after the first week of Insigh
 | Tue 15 Dec | F08 · Verdict 05 · +1R, bad trade | ST3 · quiz round 3 | |
 | Wed 16 Dec | F09 · Verdict 06 · −1R, good trade | | R7 · Two traders. |
 | Thu 17 Dec | F10 · How Blotter judges a trade (carousel, 5) | ST5 · 1–3, link sticker | R3 · Inside the journal |
-| Fri 18 Dec | F11 · Six trades. Six verdicts. | reshare the best #GreenDayBadTrade stories | |
+| Fri 18 Dec | F11 · Six trades. Six verdicts. | reshare the best #GreenDayBadTrade stories | R8 · Long or short? |
 | Sat 19 Dec | E4 · Which plan is right for you? (pin) | | |
 | Sun 20 Dec | F12 · Red day, good trade. | ST5 again | |
 
@@ -163,7 +163,8 @@ Set the baseline in the first week, then compare week to week. No targets are in
 
 - Feed 1080 × 1440, Stories and Reels 1080 × 1920. Keep text out of the top and bottom 250 px of Stories and Reels: the app overlays them.
 - Stickers (countdown, poll, link) are added in the Instagram app. The frames leave room for them, see `stories/README.md`.
-- R1 to R3 ship without music. R5 to R7 come with a synthesised soundtrack and as a silent copy for a trending sound in the app.
+- R1 to R3 ship without music. R5 to R8 come with a synthesised soundtrack and as a silent copy for a trending sound in the app.
+- R8's charts are illustrative and say so on every chart frame; the round outcomes are fixed in `source/quiz_data.py`.
 - Every verdict and quiz is labelled as a hypothetical trade on the asset itself.
 
 ## Guardrails

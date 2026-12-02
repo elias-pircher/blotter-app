@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reel 8 · Long or short?</title>
+<link rel="stylesheet" href="../../../source/styles.css"><link rel="stylesheet" href="../campaign.css">
+<style>
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(../../../../../public/fonts/plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(../../../../../public/fonts/plex-mono-500.woff2) format("woff2")}
+html,body{height:1920px} .s{height:1920px}
+.x{position:absolute;opacity:0;will-change:transform;transform-origin:left center}
+.full{position:absolute;inset:0;opacity:0}
+.track{position:absolute;left:88px;right:88px;top:236px;height:6px;border-radius:3px;background:var(--surface)}
+#progress{height:6px;border-radius:3px;background:var(--steel-hi);width:0}
+#game{position:absolute;inset:0}
+#cv{position:absolute;left:0;top:340px}
+.top{top:262px}
+.illus{position:absolute;left:88px;top:308px;font-size:22px;color:var(--ink-3)}
+.say{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.025em;line-height:1.02;width:904px}
+.watch{display:flex;align-items:center;gap:18px;font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;font-size:48px;color:var(--c2)}
+.btn{position:absolute;top:1538px;width:330px;height:116px;border-radius:20px;border:3px solid var(--steel-hi);display:flex;align-items:center;justify-content:center;gap:20px;
+  font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:56px;color:var(--ink);opacity:0;transform-origin:center}
+.btn svg{width:30px;height:30px;fill:currentColor}
+.btn .chip{position:absolute;top:-24px;right:-14px;height:58px;font-size:30px;padding:0 16px;opacity:0}
+#ring{position:absolute;left:478px;top:1534px;width:124px;height:124px;opacity:0}
+#ring svg{position:absolute;inset:0}
+#dg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:66px;color:var(--ink)}
+.ans{position:absolute;left:96px;top:1378px}
+.ans .stamp{font-size:72px;padding:14px 30px 18px;border-width:5px;transform:none}
+.why{position:absolute;top:1390px;opacity:0}
+.why b{display:block;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:42px;color:var(--ink);line-height:1.1}
+.why span{display:block;margin-top:8px;font-size:30px;color:var(--ink-2)}
+#scrim{position:absolute;left:0;right:0;top:340px;height:1030px;background:rgba(6,18,34,.78);opacity:0}
+#rbig{position:absolute;left:0;right:0;top:760px;text-align:center;font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.03em;font-size:200px;line-height:1;opacity:0}
+</style></head>
+<body><div class="s story">
+<div id="game">
+  <canvas id="cv" width="1080" height="1030"></canvas>
+  <div class="top"><div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.2" fill="#447794"/><rect x="5" y="10" width="1" height="14" rx=".5" fill="#447794"/><rect x="10.5" y="9" width="5" height="9" rx="1.2" fill="#7FA9C4"/><rect x="12.5" y="6" width="1" height="15" rx=".5" fill="#7FA9C4"/><rect x="18" y="5" width="5" height="9" rx="1.2" fill="#CFE1EE"/><rect x="20" y="2" width="1" height="15" rx=".5" fill="#CFE1EE"/></svg>Blotter</div>
+    <div class="meta"><span>Round</span><span class="count" id="rno">1/3</span></div></div>
+  <div class="illus">Illustrative chart. Not real market data.</div>
+  <div id="scrim"></div>
+  <div id="rbig">Round 2</div>
+
+  <div id="hk1" class="x say" data-words style="left:88px;top:1384px;font-size:118px">Long or short?</div>
+  <div id="hk2" class="x d c2" style="left:88px;top:1528px;font-size:52px;line-height:1.2">3 charts. 3 seconds each.<br><span class="ink">Count your score.</span></div>
+  <div id="watch" class="x watch" style="left:88px;top:1420px"><svg viewBox="0 0 20 20" width="34" height="34" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg>Watch the replay.</div>
+
+  <div id="ask1" class="x say" data-words style="left:88px;top:1388px;font-size:96px">Long or short?</div>
+  <div id="ask2" class="x say" data-words style="left:88px;top:1388px;font-size:96px">Long or short?</div>
+  <div id="ask3" class="x say" data-words style="left:88px;top:1388px;font-size:96px">Long or short?</div>
+
+  <div id="bl" class="btn" style="left:88px">Long<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l8 14H2z"/></svg><span class="chip" id="blc">TP +2R</span></div>
+  <div id="bs" class="btn" style="left:662px">Short<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17L2 3h16z"/></svg><span class="chip" id="bsc">TP +2R</span></div>
+  <div id="ring"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="56" fill="none" stroke="#123249" stroke-width="6"/><circle id="arc" cx="62" cy="62" r="56" fill="none" stroke="#EEF3F7" stroke-width="6" stroke-linecap="round" transform="rotate(-90 62 62)" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg><div id="dg">3</div></div>
+
+  <div id="st1" class="x ans"><span class="stamp">Long.</span></div>
+  <div id="st2" class="x ans"><span class="stamp">Short.</span></div>
+  <div id="st3" class="x ans"><span class="stamp">No trade.</span></div>
+  <div id="why1" class="why x"><b>Trend Pullback</b><span>The old high held as support.</span></div>
+  <div id="why2" class="why x"><b>Retest</b><span>Old support turned resistance.</span></div>
+  <div id="why3" class="why x"><b>No setup</b><span>Both sides got stopped out.</span></div>
+</div>
+
+<div id="fl" class="full" style="background:var(--surface)"></div>
+<div class="track"><div id="progress"></div></div>
+
+<div id="o1" class="x say" data-words style="left:88px;top:540px;font-size:136px">How many did you get right?</div>
+<div id="o2" class="x d" style="left:88px;top:1130px;font-size:60px;line-height:1.15;width:904px">Comment your score.<br><span class="c2">0, 1, 2 or 3. Be honest.</span></div>
+
+<div id="c1" class="x say" data-words style="left:88px;top:380px;font-size:104px">You just did a backtest.</div>
+<figure id="c1i" class="shot x" style="left:88px;top:680px;width:904px"><img src="../../../source/assets/screens/bt-chart.jpg" alt=""></figure>
+<div id="c1n" class="x note" style="left:88px;top:1290px;font-size:26px">Backtesting in Blotter. Sample data.</div>
+<div id="c1s" class="x d" style="left:88px;top:1360px;font-size:50px;line-height:1.18;width:904px">Replay the market candle by candle.<br><span class="c2">Entry, stop, target. Every trade in R.</span></div>
+
+<div id="e1" class="x" style="left:88px;top:640px;display:flex;align-items:center;gap:24px"><svg viewBox="0 0 26 26" width="120" height="120" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.2" fill="#447794"/><rect x="5" y="10" width="1" height="14" rx=".5" fill="#447794"/><rect x="10.5" y="9" width="5" height="9" rx="1.2" fill="#7FA9C4"/><rect x="12.5" y="6" width="1" height="15" rx=".5" fill="#7FA9C4"/><rect x="18" y="5" width="5" height="9" rx="1.2" fill="#CFE1EE"/><rect x="20" y="2" width="1" height="15" rx=".5" fill="#CFE1EE"/></svg><span class="d" style="font-size:110px;font-weight:600">Blotter</span></div>
+<div id="e2" class="x d" style="left:88px;top:820px;font-size:64px;line-height:1.12">Measure your discipline.<br><span class="c2">Not your account balance.</span></div>
+<div id="e3" class="x" style="left:88px;top:1040px;display:flex;flex-direction:column;gap:14px"><span class="d" style="font-size:44px">Journal + Backtesting</span><span class="lbl" style="font-size:34px">3 days free · blotterjournal.com</span></div>
+</div>
+<script src="r8-data.js"></script>
+<script src="reel.js"></script><script src="punch.js"></script>
+<script>
+// ------------------------------------------------------------------ constants
+const RD = window.ROUNDS;
+const cv = E('cv'), g = cv.getContext('2d');
+const CW = 1080, CH = 1030, TB = 56, AXW = 176, PX0 = TB, PX1 = CW - AXW, PY1 = 978;
+const PAD_T = 132, PAD_B = 150;            // room for the header and the volume bars
+const W = 38, MARGIN = 5, SP = (PX1 - PX0) / (W + MARGIN), BODY = Math.round(SP * 0.64);
+const COL = {night: '#061222', grid: '#0D2539', surface: '#123249', steel: '#2D5B75', steelHi: '#447794', ink: '#EEF3F7', ink2: '#B4C7D5', ink3: '#8FAEC3',
+  c2: '#7FA9C4', c3: '#CFE1EE', tp: '#43D896', sl: '#FF7377', tpA: 'rgba(67,216,150,', slA: 'rgba(255,115,119,'};
+const UP = COL.c3, DN = COL.steelHi;
+const smooth = x => x * x * (3 - 2 * x);
+
+// ------------------------------------------------------------------ timeline
+const PLAN = [{S: 0, P: 5.0, v: 6, hold: 2.1}, {P: 3.4, v: 6, hold: 2.1}, {P: 3.4, v: 5, hold: 2.4}];
+// when does the drawn price first touch a level? scan the same intra-candle path the chart draws
+function partial(c, ph, i, tick) {
+  const [o, h, l, cl] = c, up = cl >= o, a = up ? l : h, b = up ? h : l;
+  let p;
+  if (ph < 0.3) p = o + (a - o) * smooth(ph / 0.3);
+  else if (ph < 0.72) p = a + (b - a) * smooth((ph - 0.3) / 0.42);
+  else p = b + (cl - b) * smooth((ph - 0.72) / 0.28);
+  p += (h - l) * 0.07 * Math.sin(ph * 19 + i * 1.7) * (1 - ph);
+  p = Math.min(h, Math.max(l, Math.round(p / tick) * tick));
+  let hi = Math.max(o, p), lo = Math.min(o, p);
+  if (ph >= 0.3) { hi = Math.max(hi, a); lo = Math.min(lo, a); }
+  if (ph >= 0.72) { hi = Math.max(hi, b); lo = Math.min(lo, b); }
+  return [o, hi, lo, p];
+}
+function touch(p, level, dir) {
+  const r = p.r;
+  for (let i = r.F; i < p.N; i++) for (let s = 0; s <= 60; s++) {
+    const q = partial(r.candles[i], s / 60, i, r.tick);
+    if (dir > 0 ? q[1] >= level : q[2] <= level) return p.Rs + (i - r.F + s / 60) / p.v;
+  }
+  return null;
+}
+const fr = x => Math.round(x * 30) / 30;   // every boundary on a frame
+PLAN.forEach((p, k) => {
+  const r = p.r = RD[k];
+  if (k) p.S = PLAN[k - 1].E;
+  p.Fz = fr(p.S + p.P);      // replay pauses
+  p.C = fr(p.Fz + 0.45);     // question is up, 3 s countdown starts
+  p.V = fr(p.C + 3.0);       // reveal: the position is drawn
+  p.Rs = fr(p.V + 0.7);      // replay resumes
+  p.N = r.candles.length;
+  p.Re = p.Rs + (p.N - r.F) / p.v;
+  if (r.side === 'long') p.hit = touch(p, r.tp, 1);
+  if (r.side === 'short') p.hit = touch(p, r.tp, -1);
+  if (r.side === 'none') { p.hitS = touch(p, r.slShort, 1); p.hitL = touch(p, r.slLong, -1); p.hit = p.hitL; }
+  p.stamp = p.hit + (r.side === 'none' ? 0.55 : 0.3);
+  p.E = fr(Math.max(p.Re, p.stamp) + p.hold);
+});
+const O = PLAN[2].E, TOTAL = fr(O + 9.4);
+
+window.SCENES = [];
+PLAN.forEach(p => window.SCENES.push([p.S, p.Fz], [p.Fz, p.V], [p.V, p.E]));
+window.SCENES.push([O, O + 3.0], [O + 3.0, O + 6.2], [O + 6.2, TOTAL]);
+window.SCENES = window.SCENES.map(([a, z]) => [fr(a), fr(z)]);
+window.BED = {bpm: 120, drop: 2.2, stop: O + 6.2, breaks: PLAN.map(p => [p.Fz, p.V])};
+
+const nw = id => E(id).querySelectorAll('.w').length;
+window.SFX = [[0, 'riser2']];
+window.SFX.push([0, 'pop'], [0.6, 'tick']);
+PLAN.forEach((p, k) => {
+  if (k) window.SFX.push([p.S, 'whoosh']);
+  window.SFX.push([p.Fz, 'whoosh']);
+  for (let i = 0; i < nw('ask' + (k + 1)); i++) window.SFX.push([p.Fz + 0.05 + i * 0.09, 'pop']);
+  window.SFX.push([p.C, 'riser', 3.0]);
+  for (let s = 0; s < 3; s++) window.SFX.push([p.C + s, 'count']);
+  window.SFX.push([p.V, 'whoosh']);
+  if (p.r.side === 'none') window.SFX.push([p.hitS, 'buzz'], [p.hitL, 'buzz']);
+  else window.SFX.push([p.hit, 'ding']);
+  window.SFX.push([p.stamp, 'thud']);
+});
+window.SFX.push([O, 'whoosh']);
+for (let i = 0; i < nw('o1'); i++) window.SFX.push([O + 0.05 + i * 0.12, 'pop']);
+window.SFX.push([O + 3.0, 'whoosh']);
+for (let i = 0; i < nw('c1'); i++) window.SFX.push([O + 3.05 + i * 0.1, 'pop']);
+window.SFX.push([O + 6.2, 'whoosh'], [O + 6.5, 'thud']);
+
+// ------------------------------------------------------------------ chart model
+function fAt(p, t) {
+  const r = p.r;
+  if (t < p.Fz) return r.start + (r.F - r.start) * clamp((t - p.S) / p.P);
+  if (t < p.Rs) return r.F;
+  return Math.min(p.N, r.F + (t - p.Rs) * p.v);
+}
+// at the reveal the chart slides left by 8 candles, so the position tool has room on the right
+const viewW = (p, t) => W - 8 * smooth(prog(t, p.V, p.V + 0.5));
+// visible candles at f: complete ones plus the one that is forming
+function bars(p, f, t) {
+  const r = p.r, n = Math.floor(f + 1e-9), ph = f - n, out = [], Wv = viewW(p, t);
+  const anchor = Math.max(Wv, Math.ceil(f - 1e-9)), first = anchor - Wv;
+  for (let i = Math.max(0, Math.floor(first)); i < n; i++) out.push({i, c: r.candles[i], v: r.candles[i][4]});
+  if (ph > 1e-6 && n < p.N) { const q = partial(r.candles[n], ph, n, r.tick); out.push({i: n, c: q, v: r.candles[n][4] * ph}); }
+  return {list: out, first};
+}
+function levels(p, t) {
+  const r = p.r, L = [];
+  if (t >= p.V) {
+    if (r.side === 'none') L.push(r.entry, r.slShort, r.slLong); else L.push(r.entry, r.tp, r.sl);
+  }
+  return L;
+}
+function rawRange(p, t) {
+  const {list} = bars(p, fAt(p, t), t);
+  let hi = -1e9, lo = 1e9;
+  list.forEach(b => { hi = Math.max(hi, b.c[1]); lo = Math.min(lo, b.c[2]); });
+  levels(p, t).forEach(v => { hi = Math.max(hi, v); lo = Math.min(lo, v); });
+  return [lo, hi];
+}
+function range(p, t) {   // eased: the average of the last half second, like a chart that auto-scales smoothly
+  let lo = 0, hi = 0;
+  for (let j = 0; j < 8; j++) { const [a, b] = rawRange(p, Math.max(p.S, t - j * 0.07)); lo += a; hi += b; }
+  return [lo / 8, hi / 8];
+}
+const fmt = (v, d) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+function niceStep(span, n) {
+  const raw = span / n, m = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const k of [1, 2, 2.5, 5, 10]) if (k * m >= raw) return k * m;
+  return 10 * m;
+}
+function clock(r, i) {
+  const [h, m] = r.t0.split(':').map(Number), tot = h * 60 + m + i * r.tf;
+  return [Math.floor(tot / 60) % 24, tot % 60];
+}
+
+// ------------------------------------------------------------------ drawing
+function rr(x, y, w, h, rad) { g.beginPath(); g.roundRect(x, y, w, h, rad); }
+function font(spec, stretch) { g.font = spec; g.fontStretch = stretch || 'normal'; }
+function tag(y, text, bg, fg) {
+  font('500 22px "IBM Plex Mono"');
+  rr(PX1 + 4, y - 17, AXW - 10, 34, 6); g.fillStyle = bg; g.fill();
+  g.fillStyle = fg; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(text, PX1 + 16, y + 1);
+}
+function plate(text, x, yy, color, align) {   // a label on a dark plate, readable over candles
+  font('600 26px Archivo', 'semi-expanded'); g.textAlign = 'left'; g.textBaseline = 'middle';
+  const w = g.measureText(text).width;
+  if (align === 'right') x -= w;
+  rr(x - 8, yy - 19, w + 16, 38, 7); g.fillStyle = 'rgba(6,18,34,.82)'; g.fill();
+  g.fillStyle = color; g.fillText(text, x, yy + 1);
+}
+function toolbar() {
+  g.fillStyle = '#08192A'; g.fillRect(0, 0, TB, CH);
+  g.fillStyle = COL.surface; g.fillRect(TB - 2, 0, 2, CH);
+  rr(8, 18, 40, 40, 8); g.fillStyle = COL.surface; g.fill();
+  g.strokeStyle = COL.c2; g.lineWidth = 2.2; g.lineCap = 'round';
+  const ic = (y, fn) => { g.save(); g.translate(28, y); g.beginPath(); fn(); g.stroke(); g.restore(); };
+  ic(38, () => { g.moveTo(-11, 0); g.lineTo(11, 0); g.moveTo(0, -11); g.lineTo(0, 11); });
+  g.strokeStyle = COL.steelHi;
+  ic(100, () => { g.moveTo(-10, 10); g.lineTo(10, -10); });
+  ic(160, () => { for (const y of [-9, -3, 3, 9]) { g.moveTo(-11, y); g.lineTo(11, y); } });
+  ic(222, () => { g.rect(-11, -8, 22, 16); });
+  ic(284, () => { g.moveTo(-9, -10); g.lineTo(9, -10); g.moveTo(0, -10); g.lineTo(0, 11); });
+  ic(346, () => { g.rect(-11, -11, 22, 10); g.rect(-11, 1, 22, 10); });
+  ic(408, () => { g.moveTo(-9, 10); g.lineTo(-6, 2); g.lineTo(6, -10); g.lineTo(10, -6); g.lineTo(-2, 6); g.closePath(); });
+  ic(470, () => { g.ellipse(0, 0, 12, 7, 0, 0, Math.PI * 2); g.moveTo(3, 0); g.arc(0, 0, 3, 0, Math.PI * 2); });
+  ic(532, () => { g.moveTo(-10, -7); g.lineTo(10, -7); g.moveTo(-7, -7); g.lineTo(-6, 11); g.lineTo(6, 11); g.lineTo(7, -7); g.moveTo(-3, -11); g.lineTo(3, -11); });
+}
+
+// geometry of one frame: which candles, where, and the price scale
+function layout(p, t) {
+  const r = p.r, f = fAt(p, t), {list, first} = bars(p, f, t);
+  const [lo0, hi0] = range(p, t);
+  const span = Math.max(hi0 - lo0, r.tick * 20), scale = (PY1 - PAD_T - PAD_B) / span;
+  return {f, list, first, lo0, hi0, span, scale, y: v => PAD_T + (hi0 - v) * scale, xc: i => PX0 + (i - first + 0.5) * SP};
+}
+function draw(p, t) {
+  const r = p.r, L = layout(p, t), {list, first, lo0, hi0, span, scale, y, xc} = L;
+
+  g.fillStyle = COL.night; g.fillRect(0, 0, CW, CH);
+  // grid and price labels
+  const step = niceStep(span, 7), labels = [];
+  g.fillStyle = COL.grid;
+  for (let v = Math.ceil((lo0 - PAD_B / scale) / step) * step; v <= hi0 + PAD_T / scale; v += step) {
+    const yy = Math.round(y(v));
+    if (yy < 8 || yy > PY1 - 4) continue;
+    g.fillRect(PX0, yy, PX1 - PX0, 1.5); labels.push([yy, v]);
+  }
+  // time grid and labels
+  const tl = [];
+  for (let i = Math.max(0, Math.floor(first)); i < first + W + MARGIN; i++) {
+    const [hh, mm] = clock(r, i), every = r.tf === 15 ? 120 : 60;
+    if ((hh * 60 + mm) % every === 0) { const x = Math.round(xc(i)); if (x < PX0) continue; g.fillRect(x, 0, 1.5, PY1); tl.push([x, `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`]); }
+  }
+  // watermark
+  font('500 104px Archivo', 'semi-expanded'); g.fillStyle = '#0B1F31'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(r.name, (PX0 + PX1) / 2, PAD_T + (PY1 - PAD_T - PAD_B) / 2 + 10);
+  // volume
+  let vmax = 0; list.forEach(b => vmax = Math.max(vmax, r.candles[b.i][4]));
+  list.forEach(b => {
+    const h = (b.v / vmax) * 96, up = b.c[3] >= b.c[0];
+    g.fillStyle = up ? 'rgba(207,225,238,.13)' : 'rgba(68,119,148,.28)';
+    g.fillRect(Math.round(xc(b.i) - BODY / 2), PY1 - h, BODY, h);
+  });
+
+  // ---- reveal overlays, under the candles
+  const rv = t >= p.V, k0 = smooth(prog(t, p.V + 0.15, p.V + 0.6));
+  const xE = xc(r.F - 1), boxW = SP * 13 * k0;
+  const dashed = (x0, x1, yy, color) => { g.strokeStyle = color; g.lineWidth = 2; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke(); g.setLineDash([]); };
+  if (rv && r.level) {   // the level that tells the story: a dashed line from the old high or low to the entry
+    g.globalAlpha = smooth(prog(t, p.V + 0.1, p.V + 0.45));
+    dashed(Math.max(PX0, xc(r.level.from)), xE, y(r.level.price), COL.c2);
+    g.globalAlpha = 1;
+  }
+  if (rv && r.side !== 'none') {   // long or short position: target and stop zones in R
+    const hitOn = t >= p.hit, yE = y(r.entry), yT = y(r.tp), yS = y(r.sl), dir = r.side === 'long' ? -1 : 1;
+    g.fillStyle = COL.tpA + (hitOn ? 0.26 : 0.15) + ')'; g.fillRect(xE, Math.min(yE, yT), boxW, Math.abs(yT - yE));
+    g.fillStyle = COL.slA + '0.15)'; g.fillRect(xE, Math.min(yE, yS), boxW, Math.abs(yS - yE));
+    g.fillStyle = COL.tp; g.fillRect(xE, yT - 1, boxW, hitOn ? 3 : 2);
+    g.fillStyle = COL.sl; g.fillRect(xE, yS - 1, boxW, 2);
+    dashed(xE, xE + boxW, yE, COL.ink);
+    if (k0 > 0.9) {   // labels sit outside the zones, where no candle goes before the outcome
+      plate(hitOn ? 'Target hit  +2R' : 'Target  +2R', xE + 14, yT + dir * 26, COL.tp);
+      plate('Stop  −1R', xE + 14, yS - dir * 26, COL.sl);
+    }
+  }
+  if (rv && r.side === 'none') {   // the trap: a range with no edge, a stop on each side
+    const a = smooth(prog(t, p.V + 0.1, p.V + 0.45)), x0 = Math.max(PX0 + 8, xc(r.F - 38)), yH = y(r.rangeHi), yL = y(r.rangeLo);
+    g.globalAlpha = a;
+    g.fillStyle = 'rgba(68,119,148,.13)'; g.fillRect(x0, yH, xE - x0, yL - yH);
+    g.strokeStyle = COL.steelHi; g.lineWidth = 2; g.setLineDash([10, 8]); g.strokeRect(x0, yH, xE - x0, yL - yH); g.setLineDash([]);
+    font('500 25px "IBM Plex Sans"'); g.textAlign = 'left'; g.textBaseline = 'middle';
+    const lt = 'A range. No direction.', lw = g.measureText(lt).width + 20;
+    rr(x0 + 6, yL + 10, lw, 38, 7); g.fillStyle = 'rgba(6,18,34,.88)'; g.fill();
+    g.fillStyle = COL.c2; g.fillText(lt, x0 + 16, yL + 30);
+    g.globalAlpha = 1;
+    const yE = y(r.entry);
+    dashed(xE, xE + boxW, yE, COL.ink);
+    [[r.slShort, p.hitS, 'Short stop', 'Short  −1R', -1], [r.slLong, p.hitL, 'Long stop', 'Long  −1R', 1]].forEach(([lv, ht, a1, a2, s]) => {
+      const yy = y(lv), on = t >= ht;
+      if (on) { g.fillStyle = COL.slA + '0.16)'; g.fillRect(xE, Math.min(yE, yy), boxW, Math.abs(yy - yE)); }
+      g.fillStyle = COL.sl; g.fillRect(xE, yy - 1, boxW, on ? 3 : 2);
+      if (k0 > 0.9) plate(on ? a2 : a1, xE - 12, yy + s * 26, COL.sl, 'right');
+    });
+  }
+
+  // ---- candles
+  list.forEach(b => {
+    const [o, h, l, c] = b.c, up = c >= o, x = Math.round(xc(b.i));
+    if (x < PX0 - BODY) return;
+    g.fillStyle = up ? UP : DN;
+    g.fillRect(x - 1, Math.round(y(h)), 2, Math.max(1, Math.round(y(l) - y(h))));
+    const top = Math.round(y(Math.max(o, c))), bh = Math.max(2, Math.round(Math.abs(y(o) - y(c))));
+    g.fillRect(x - BODY / 2, top, BODY, bh);
+  });
+  // last price line
+  const last = list[list.length - 1], lc = last.c[3], lup = lc >= last.c[0], ly = Math.round(y(lc));
+  g.strokeStyle = lup ? UP : DN; g.lineWidth = 1.5; g.setLineDash([3, 5]);
+  g.beginPath(); g.moveTo(PX0, ly + 0.5); g.lineTo(PX1, ly + 0.5); g.stroke(); g.setLineDash([]);
+
+  // ---- price axis
+  g.fillStyle = COL.night; g.fillRect(PX1, 0, AXW, CH);
+  g.fillStyle = COL.surface; g.fillRect(PX1, 0, 2, PY1);
+  font('400 22px "IBM Plex Mono"'); g.fillStyle = COL.ink3; g.textAlign = 'left'; g.textBaseline = 'middle';
+  const tags = [ly];
+  if (rv && r.side !== 'none') tags.push(y(r.tp), y(r.sl), y(r.level.price));
+  if (rv && r.side === 'none') tags.push(y(r.slShort), y(r.slLong));
+  labels.forEach(([yy, v]) => { if (tags.every(q => Math.abs(q - yy) > 30)) g.fillText(fmt(v, r.dec), PX1 + 16, yy); });
+  if (rv && r.level && Math.abs(y(r.level.price) - y(r.sl)) > 34) tag(y(r.level.price), fmt(r.level.price, r.dec), COL.c2, COL.night);
+  if (rv && r.side !== 'none') { tag(y(r.tp), fmt(r.tp, r.dec), COL.tp, COL.night); tag(y(r.sl), fmt(r.sl, r.dec), COL.sl, COL.night); }
+  if (rv && r.side === 'none') { tag(y(r.slShort), fmt(r.slShort, r.dec), COL.sl, COL.night); tag(y(r.slLong), fmt(r.slLong, r.dec), COL.sl, COL.night); }
+  tag(ly, fmt(lc, r.dec), lup ? UP : DN, lup ? COL.night : COL.ink);
+  // time axis
+  g.fillStyle = COL.surface; g.fillRect(0, PY1, CW, 2);
+  font('400 22px "IBM Plex Mono"'); g.fillStyle = COL.ink3; g.textAlign = 'center'; g.textBaseline = 'middle';
+  tl.forEach(([x, s]) => { if (x > PX0 + 30 && x < PX1 - 30) g.fillText(s, x, PY1 + 26); });
+
+  // ---- header: market and the forming candle's OHLC
+  font('500 21px "IBM Plex Mono"'); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  let hx = PX0 + 18; const hy = 46;
+  const put = (s, c) => { g.fillStyle = c; g.fillText(s, hx, hy); hx += g.measureText(s).width; };
+  put(r.name + '  ', COL.ink);
+  const vc = lup ? COL.c3 : COL.c2;
+  [['O', last.c[0]], ['H', last.c[1]], ['L', last.c[2]], ['C', last.c[3]]].forEach(([k, v]) => { put(k + ' ', COL.ink3); put(fmt(v, r.dec) + ' ', vc); hx += 8; });
+  // replay status
+  const paused = t >= p.Fz && t < p.Rs, playing = !paused && (t < p.Fz || t < p.Re + 0.2);
+  if (paused || playing) {
+    rr(PX0 + 16, 70, paused ? 236 : 178, 42, 8); g.fillStyle = paused ? COL.surface : 'rgba(18,50,73,.6)'; g.fill();
+    g.fillStyle = paused ? COL.ink : COL.c2;
+    if (paused) { g.fillRect(PX0 + 32, 81, 6, 20); g.fillRect(PX0 + 44, 81, 6, 20); }
+    else { g.beginPath(); g.moveTo(PX0 + 32, 80); g.lineTo(PX0 + 50, 91); g.lineTo(PX0 + 32, 102); g.closePath(); g.fill(); }
+    font('500 22px "IBM Plex Mono"'); g.textBaseline = 'middle'; g.fillText(paused ? 'Replay paused' : 'Replay', PX0 + 62, 92);
+  }
+  toolbar();
+}
+
+// ------------------------------------------------------------------ the page
+function show(id, on) { E(id).style.opacity = on ? 1 : 0; }
+function btn(id, state, t0) {   // state: hidden | idle | on | dim
+  const el = E(id), k = out(prog(t0[0], t0[1], t0[1] + 0.25));
+  el.style.opacity = state === 'hidden' ? 0 : state === 'dim' ? 1 : k;
+  el.style.transform = `translateY(${(1 - k) * 30}px) scale(${state === 'on' ? 1 + 0.06 * (1 - out(prog(t0[0], t0[2], t0[2] + 0.3))) : 1})`;
+  el.style.background = state === 'on' ? COL.ink : 'transparent';
+  el.style.color = state === 'on' ? COL.night : state === 'dim' ? 'rgba(238,243,247,.26)' : COL.ink;
+  el.style.borderColor = state === 'on' ? COL.ink : state === 'dim' ? 'rgba(68,119,148,.35)' : COL.steelHi;
+}
+function chip(id, t, a, cls, text) {
+  const el = E(id);
+  el.className = 'chip ' + cls; el.textContent = text;
+  const k = prog(t, a, a + 0.2);
+  el.style.opacity = t >= a ? 1 : 0;
+  el.style.transform = `scale(${1.5 - 0.5 * out(k)})`;
+}
+
+function render(t) {
+  progress(t, TOTAL);
+  const k = t < PLAN[1].S ? 0 : t < PLAN[2].S ? 1 : 2, p = PLAN[k], r = p.r, inGame = t < O;
+  E('game').style.opacity = inGame ? 1 : 0;
+  if (inGame) draw(p, t);
+  E('rno').textContent = (k + 1) + '/3';
+
+  // hook (round 1 only) and the round cards
+  words('hk1', t, -1, 0.16, 2.2);
+  enter('hk2', t, 0.6, 2.2, 20, 0.25);
+  enter('watch', t, k === 0 ? 2.35 : p.S + 0.75, p.Fz, 16, 0.25);
+  if (k > 0) {
+    E('rbig').textContent = 'Round ' + (k + 1);
+    const a = t - p.S;
+    E('scrim').style.opacity = a < 0.55 ? 1 : 1 - prog(a, 0.55, 0.8);
+    E('rbig').style.opacity = a < 0.55 ? 1 : 1 - prog(a, 0.55, 0.75);
+    E('rbig').style.transform = `scale(${1.15 - 0.15 * out(prog(a, 0, 0.18))})`;
+  } else { E('scrim').style.opacity = 0; E('rbig').style.opacity = 0; }
+  flash('fl', t, PLAN[1].S, 0.07); flash('fl', t, PLAN[2].S, 0.07);
+  if (t >= PLAN[1].S && t < PLAN[1].S + 0.07 || t >= PLAN[2].S && t < PLAN[2].S + 0.07 || t >= O && t < O + 0.07) E('fl').style.opacity = 1;
+
+  // question, countdown, answer
+  for (let j = 0; j < 3; j++) {
+    const q = PLAN[j], on = j === k;
+    words('ask' + (j + 1), t, on ? q.Fz + 0.05 : 1e9, 0.09, on ? q.stamp : 0);
+    if (!on) { E('st' + (j + 1)).style.opacity = 0; E('why' + (j + 1)).style.opacity = 0; }
+  }
+  const asked = t >= p.Fz + 0.15;
+  const tt = [t, p.Fz + 0.15, p.hit];
+  if (!asked) { btn('bl', 'hidden', tt); btn('bs', 'hidden', tt); }
+  else if (r.side === 'none') {
+    const done = t >= p.stamp;
+    btn('bl', done ? 'dim' : 'idle', tt); btn('bs', done ? 'dim' : 'idle', tt);
+  } else {
+    const hit = t >= p.hit, good = r.side === 'long' ? 'bl' : 'bs', bad = good === 'bl' ? 'bs' : 'bl';
+    btn(good, hit ? 'on' : 'idle', tt); btn(bad, hit ? 'dim' : 'idle', tt);
+  }
+  // result chips on the buttons
+  E('blc').style.opacity = 0; E('bsc').style.opacity = 0;
+  if (r.side === 'long') chip('blc', t, p.hit, 'tp', 'TP +2R');
+  if (r.side === 'short') chip('bsc', t, p.hit, 'tp', 'TP +2R');
+  if (r.side === 'none') { chip('bsc', t, p.hitS, 'sl', 'SL −1R'); chip('blc', t, p.hitL, 'sl', 'SL −1R'); }
+  // countdown ring
+  const ringOn = t >= p.C - 0.05 && t < p.V + 0.15;
+  E('ring').style.opacity = ringOn ? (t > p.V ? 1 - prog(t, p.V, p.V + 0.15) : out(prog(t, p.C - 0.05, p.C + 0.15))) : 0;
+  const u = clamp(t - p.C, 0, 2.999);
+  E('dg').textContent = String(3 - Math.floor(u));
+  E('dg').style.transform = `scale(${1.35 - 0.35 * out(prog(u % 1, 0, 0.22))})`;
+  E('arc').setAttribute('stroke-dashoffset', (351.86 * clamp((t - p.C) / 3)).toFixed(2));
+  // the verdict: stamp replaces the question
+  const sid = 'st' + (k + 1), wid = 'why' + (k + 1);
+  slam(sid, t, p.stamp, p.E);
+  const sw = E(sid).querySelector('.stamp').offsetWidth;
+  E(wid).style.left = (96 + sw + 44) + 'px';
+  enter(wid, t, p.stamp + 0.25, p.E, 16, 0.25);
+  if (t >= p.E) { E(sid).style.opacity = 0; E(wid).style.opacity = 0; }
+
+  // outro
+  words('o1', t, O + 0.05, 0.12, O + 3.0);
+  enter('o2', t, O + 1.3, O + 3.0, 24, 0.25);
+  words('c1', t, O + 3.05, 0.1, O + 6.2);
+  slide('c1i', t, O + 3.1, O + 3.6, 0, 380, 0, 0, O + 6.2);
+  E('c1n').style.opacity = t >= O + 3.6 && t < O + 6.2 ? 1 : 0;
+  enter('c1s', t, O + 3.9, O + 6.2, 24, 0.25);
+  enter('e1', t, O + 6.5, 1e9, 30, .25); enter('e2', t, O + 7.0, 1e9, 30, .25); enter('e3', t, O + 7.5, 1e9, 30, .25);
+}
+
+// canvas fonts are not requested by the page, so load them before the first frame
+const pageReady = window.readyForFrames;
+window.readyForFrames = Promise.all([
+  document.fonts.load('400 22px "IBM Plex Mono"'), document.fonts.load('500 22px "IBM Plex Mono"'),
+  document.fonts.load('600 26px Archivo'), document.fonts.load('500 25px "IBM Plex Sans"')
+]).then(() => pageReady).then(() => { render(0); return true; });
+</script></body></html>

@@ -5,7 +5,7 @@ the first batch of 15 Instagram posts for Blotter, in the "Night desk" design.
 
 | Folder / file | What it is |
 |---|---|
-| `campaign-green-day-bad-trade/` | The launch campaign: strategy, 12 feed posts, 20 Story frames, 3 reels, captions. See its README |
+| `campaign-green-day-bad-trade/` | The launch campaign: strategy, 12 feed posts, 20 Story frames, 7 reels (plus a founder script), captions. See its README |
 | `explainers/` | Four explainer carousels: what Blotter does, Blotter vs. the usual setup, 5 reasons, which plan. Three get pinned. See its README |
 | `posts/post-XX/` | The exports, 1080 × 1440 PNG. Singles are one file, carousels are numbered `-01`, `-02` … |
 | `posts/post-XX/source/` | The editable source of every slide (HTML, styled by `source/styles.css`) |

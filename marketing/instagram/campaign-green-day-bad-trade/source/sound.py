@@ -2,6 +2,8 @@
 
 A quiet pulse in A minor (Am, F, C, G) that drops in after the hook, a breakdown where the reel turns,
 and effects on the cuts: pop (word), tick (timer), whoosh (cut), thud (stamp), riser2 (hook build).
+R8 adds breaks (drums and bass out during each countdown), count (3-2-1), riser with a set length,
+ding (target reached) and buzz (stop taken).
 """
 import numpy as np
 from scipy.signal import butter, sosfilt
@@ -90,6 +92,28 @@ def thud():
     return (body + slap) * 0.85
 
 
+def count():
+    """one beat of the 3-2-1: a short, round blip with an octave on top"""
+    t = t_(0.16)
+    return (np.sin(2 * np.pi * 880 * t) + 0.35 * np.sin(2 * np.pi * 1760 * t)) * np.exp(-t * 32) * 0.2
+
+
+def ding():
+    """target reached: a bright fifth that rings out"""
+    t = t_(0.9)
+    a = np.sin(2 * np.pi * 1046.5 * t) * np.exp(-t * 5)
+    b = np.sin(2 * np.pi * 1568.0 * t) * np.exp(-t * 5) * np.clip((t - 0.07) * 40, 0, 1)
+    return (a + 0.8 * b) * 0.14
+
+
+def buzz():
+    """a stop taken: two low, dull pulses"""
+    t = t_(0.34)
+    sq = np.sign(np.sin(2 * np.pi * 110 * t))
+    env = np.exp(-((t % 0.17) * 22)) * (t < 0.32)
+    return lp(sq, 900) * env * 0.16
+
+
 def riser(d):
     s = sweep_noise(d, 300, 6000, 0.8)
     e = np.linspace(0, 1, len(s)) ** 2
@@ -97,8 +121,10 @@ def riser(d):
 
 
 # ------------------------------------------------------------------ the bed
-def bed(total, bpm, drop, stop, half_from=None, half_to=None):
+def bed(total, bpm, drop, stop, half_from=None, half_to=None, breaks=None):
     n = int(total * SR) + SR
+    gaps = list(breaks or [])                # R8: drums and bass out
+    breaks = gaps + ([(half_from, half_to)] if half_from is not None else [])   # R5 to R7: drums out only
     L, R = np.zeros(n), np.zeros(n)
     beat = 60 / bpm
     bar = 4 * beat
@@ -114,7 +140,7 @@ def bed(total, bpm, drop, stop, half_from=None, half_to=None):
     b = 0
     t = drop
     while t < stop - 1e-6:
-        in_half = half_from is not None and half_from <= t < half_to
+        in_half = any(a <= t < z for a, z in breaks)
         if not in_half:
             add(L, kick(), t); add(R, kick(), t); kicks.append(t)
             if b % 2 == 1:
@@ -141,6 +167,13 @@ def bed(total, bpm, drop, stop, half_from=None, half_to=None):
             bass[i0:i1] += (np.sin(2 * np.pi * fb * seg) + 0.35 * np.sin(4 * np.pi * fb * seg)) * fade
     pad_l, pad_r = lp(pad_l, 1600) * 0.035, lp(pad_r, 1600) * 0.035
     bass = lp(bass, 260) * 0.33
+    # the bass drops out with the drums in every break (short fades, no clicks)
+    gate = np.ones(n)
+    for a, z in gaps:
+        i, j = int(a * SR), min(n, int(z * SR))
+        gate[i:j] = 0
+    gate = np.convolve(gate, np.ones(1440) / 1440, mode='same')
+    bass = bass * gate
 
     # pump: duck pad and bass under each kick
     duck = np.ones(n)
@@ -157,13 +190,16 @@ def bed(total, bpm, drop, stop, half_from=None, half_to=None):
 
 
 def render(total, bed_cfg, sfx):
-    L, R = bed(total, bed_cfg['bpm'], bed_cfg['drop'], bed_cfg['stop'], bed_cfg.get('halfFrom'), bed_cfg.get('halfTo'))
+    L, R = bed(total, bed_cfg['bpm'], bed_cfg['drop'], bed_cfg['stop'], bed_cfg.get('halfFrom'), bed_cfg.get('halfTo'), bed_cfg.get('breaks'))
     n = len(L)
-    for at, name in sfx:
+    for ev in sfx:
+        at, name = ev[0], ev[1]
         if name == 'riser2':
             s = riser(max(0.3, bed_cfg['drop'] - at))
+        elif name == 'riser':
+            s = riser(ev[2])
         else:
-            s = {'pop': pop, 'tick': tick, 'whoosh': whoosh, 'thud': thud}[name]()
+            s = {'pop': pop, 'tick': tick, 'whoosh': whoosh, 'thud': thud, 'count': count, 'ding': ding, 'buzz': buzz}[name]()
         i = int(at * SR)
         j = min(n, i + len(s))
         L[i:j] += s[:j - i]
