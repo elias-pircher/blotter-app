@@ -2,7 +2,7 @@
 
 Not real market data. Every chart is drawn from a few hand-set waypoints plus seeded noise, so the
 picture is the same on every run, and the asserts below make sure each round resolves the way the
-reel says it does (TP before SL, both stops in the trap round).
+reel says it does (the reveal reaches its target before a sensible stop, so the answer is beyond doubt).
 
     python3 quiz_data.py           # writes reels/r8-data.js
     python3 quiz_data.py --plot    # also writes /tmp/r8-rounds.png to eyeball the charts
@@ -61,7 +61,17 @@ def first_hit(cs, start, level, side):
     return None
 
 
-# ---------------------------------------------------------------- round 1: trend pullback, long
+def resolve(cs, F, side, stop, target):
+    """the reveal must reach the target before it touches a sensible stop, so the answer is beyond doubt"""
+    if side == 'long':
+        hit, bad = first_hit(cs, F, target, 'above'), first_hit(cs, F, stop, 'below')
+    else:
+        hit, bad = first_hit(cs, F, target, 'below'), first_hit(cs, F, stop, 'above')
+    assert hit is not None and (bad is None or bad > hit), f'{side} round does not resolve cleanly'
+    return hit
+
+
+# ---------------------------------------------------------------- round 1: uptrend, pullback holds: long
 def round1():
     base = 18400
     wp = [(0, 2), (5, -4), (9, 5), (13, -3), (17, 1), (19, 0), (23, 16), (27, 30), (30, 38), (33, 52),
@@ -72,18 +82,11 @@ def round1():
     ov = {55: (None, base + 64.75, base + 52.25, base + 64.0)}   # buyers reject the low
     cs = rnd(build(wp, 68, seed=11, vol=7.0, wick=3.6, overrides=ov), 0.25)
     F = 56
-    entry, sl = cs[F - 1][3], 18450.0
-    tp = entry + 2 * (entry - sl)
-    hit = first_hit(cs, F, tp, 'above')
-    s = first_hit(cs, F, sl, 'below')
-    assert hit is not None and (s is None or s > hit), 'R1 must reach TP first'
-    return dict(name='Index · 5m', tf=5, t0='08:00', dec=2, tick=0.25, candles=cs[:hit + 1], F=F, start=26,
-                side='long', entry=entry, sl=sl, tp=tp, hit=hit,
-                level=dict(price=base + 52.0, from_=33, label='Old high, now support'),
-                answer='Long', setup='Trend Pullback', reason='The old high held as support.')
+    end = resolve(cs, F, 'long', 18450.0, cs[F - 1][3] + 28)
+    return dict(name='Index · 5m', tf=5, t0='08:00', dec=2, tick=0.25, candles=cs[:end + 1], F=F, start=26, side='long', end=end)
 
 
-# ---------------------------------------------------------------- round 2: breakdown and retest, short
+# ---------------------------------------------------------------- round 2: range breaks, retest fails: short
 def round2():
     pip = 0.0001
     base = 1.27
@@ -91,79 +94,55 @@ def round2():
           (29, 42), (30, 38), (31, 30), (32, 21), (33, 16), (35, 22), (37, 29), (39, 35), (41, 39), (42, 40.2),
           # reveal
           (44, 33), (46, 29), (47, 26), (49, 20), (51, 14), (53, 12)]
-    wp = [(i, p) for i, p in wp]
     ov = {43: (None, 43.6, 35.4, 35.6)}   # sellers reject the old support from below
     raw = build(wp, 54, seed=5, vol=2.2, wick=1.5, overrides=ov, big={31: 1.8, 32: 2.0, 33: 1.6})
     raw = [[base + x * pip for x in c[:4]] + [c[4]] for c in raw]
     cs = rnd(raw, 0.00001)
     F = 44
-    entry, sl = cs[F - 1][3], round(base + 45.0 * pip, 5)
-    tp = round(entry - 2 * (sl - entry), 5)
-    hit = first_hit(cs, F, tp, 'below')
-    s = first_hit(cs, F, sl, 'above')
-    assert hit is not None and (s is None or s > hit), 'R2 must reach TP first'
-    return dict(name='FX pair · 15m', tf=15, t0='02:00', dec=5, tick=0.00001, candles=cs[:hit + 1], F=F, start=22,
-                side='short', entry=entry, sl=sl, tp=tp, hit=hit,
-                level=dict(price=round(base + 40.0 * pip, 5), from_=5, label='Old support, now resistance'),
-                answer='Short', setup='Retest', reason='Old support turned resistance.')
+    end = resolve(cs, F, 'short', round(base + 45.0 * pip, 5), round(cs[F - 1][3] - 18 * pip, 5))
+    return dict(name='FX pair · 15m', tf=15, t0='02:00', dec=5, tick=0.00001, candles=cs[:end + 1], F=F, start=22, side='short', end=end)
 
 
-# ---------------------------------------------------------------- round 3: chop, no trade
+# ---------------------------------------------------------------- round 3: downtrend, double bottom, higher low: long
 def round3():
     base = 78.0
-    wp = [(0, 40), (3, 52), (5, 35), (8, 48), (10, 30), (12, 45), (15, 55), (17, 38), (19, 50), (22, 30),
-          (24, 44), (27, 56), (29, 42), (32, 50), (34, 36), (37, 47), (40, 39), (42, 45), (44, 41),
-          # reveal: a spike through the top, then a flush through the bottom
-          (45, 46), (46, 55), (47, 64), (48, 52), (49, 40), (50, 27), (51, 20), (52, 31), (53, 40)]
+    wp = [(0, 112), (3, 100), (5, 104), (8, 88), (10, 92), (13, 72), (15, 78), (18, 31), (20, 40), (23, 62),
+          (26, 55), (29, 41), (31, 32), (33, 36), (36, 50), (39, 62), (41, 58), (43, 50), (44, 54),
+          # reveal: through the neckline and away
+          (45, 58), (46, 64), (47, 72), (48, 69), (50, 80), (52, 88), (54, 97), (55, 99)]
     wp = [(i, base + p / 100) for i, p in wp]
-    ov = {22: (None, 78.38, 78.22, 78.31), 27: (None, 78.61, 78.49, 78.55),
-          44: (None, 78.46, 78.37, 78.41),       # a doji right in the middle
-          47: (None, 78.67, 78.54, 78.60),       # short stop taken
-          51: (None, 78.27, 78.16, 78.21)}       # long stop taken
-    cs = rnd(build(wp, 54, seed=21, vol=0.05, wick=0.035, overrides=ov), 0.01)
+    ov = {18: (None, 78.37, 78.27, 78.34), 31: (None, 78.38, 78.28, 78.35), 34: (None, 78.42, 78.31, 78.41),   # two lows at the same price
+          44: (None, 78.56, 78.46, 78.55)}                                    # buyers step in at a higher low
+    cs = rnd(build(wp, 56, seed=33, vol=0.06, wick=0.04, overrides=ov), 0.01)
     F = 45
-    entry = cs[F - 1][3]
-    sl_short, sl_long = 78.63, 78.19
-    a = first_hit(cs, F, sl_short, 'above')
-    b = first_hit(cs, F, sl_long, 'below')
-    assert a is not None and b is not None and a < b, 'R3 must stop the short, then the long'
-    # the range before the freeze must stay inside both stops, or the "trap" would be visible
-    assert max(c[1] for c in cs[:F]) < sl_short and min(c[2] for c in cs[:F]) > sl_long
-    hi = max(c[1] for c in cs[:F]); lo = min(c[2] for c in cs[:F])
-    return dict(name='Commodity · 5m', tf=5, t0='13:00', dec=2, tick=0.01, candles=cs[:b + 3], F=F, start=24,
-                side='none', entry=entry, slShort=sl_short, slLong=sl_long, hitShort=a, hitLong=b,
-                rangeHi=hi, rangeLo=lo, answer='No trade', setup='No setup', reason='No structure. No edge.')
+    end = resolve(cs, F, 'long', 78.40, cs[F - 1][3] + 0.36)
+    return dict(name='Commodity · 5m', tf=5, t0='13:00', dec=2, tick=0.01, candles=cs[:end + 1], F=F, start=24, side='long', end=end)
 
 
 def main():
     rounds = [round1(), round2(), round3()]
     for r in rounds:
         r['candles'] = [[float(x) for x in c] for c in r['candles']]
-        if 'level' in r:
-            r['level']['from'] = r['level'].pop('from_')
     js = '// Generated by ../quiz_data.py. Illustrative candles, not real market data.\nwindow.ROUNDS = ' + json.dumps(rounds, separators=(',', ':')) + ';\n'
     (HERE / 'reels' / 'r8-data.js').write_text(js)
     for r in rounds:
-        print(r['name'], 'candles', len(r['candles']), 'freeze', r['F'], {k: r[k] for k in r if k in ('entry', 'sl', 'tp', 'hit', 'slShort', 'slLong', 'hitShort', 'hitLong', 'rangeHi', 'rangeLo')})
+        a, z = r['candles'][r['F'] - 1][3], r['candles'][-1][3]
+        print(r['name'], r['side'], 'candles', len(r['candles']), 'freeze', r['F'], 'end', r['end'], f'move {z - a:+.5f} ({(z - a) / a * 100:+.2f}%)')
     if '--plot' in sys.argv:
         import matplotlib; matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        fig, axs = plt.subplots(3, 1, figsize=(12, 14), facecolor='#061222')
+        fig, axs = plt.subplots(3, 1, figsize=(12, 14), facecolor='#131722')
         for ax, r in zip(axs, rounds):
-            ax.set_facecolor('#061222')
+            ax.set_facecolor('#131722')
             for i, (o, h, l, c, v) in enumerate(r['candles']):
-                col = '#CFE1EE' if c >= o else '#447794'
-                if i >= r['F']:
-                    col = '#9ab' if c >= o else '#345'
-                ax.plot([i, i], [l, h], color=col, lw=1)
-                ax.add_patch(plt.Rectangle((i - .32, min(o, c)), .64, max(abs(c - o), r['tick']), color=col))
-            ax.axvline(r['F'] - .5, color='#FF7377', lw=.8)
-            for k in ('entry', 'sl', 'tp', 'slShort', 'slLong'):
-                if k in r:
-                    ax.axhline(r[k], color={'entry': 'w', 'tp': '#43D896'}.get(k, '#FF7377'), lw=.6, ls='--')
+                col = '#26A69A' if c >= o else '#EF5350'
+                ax.plot([i, i], [l, h], color=col, lw=1, alpha=1 if i < r['F'] else .45)
+                ax.add_patch(plt.Rectangle((i - .32, min(o, c)), .64, max(abs(c - o), r['tick']), color=col, alpha=1 if i < r['F'] else .45))
+            ax.axvline(r['F'] - .5, color='#2962FF', lw=.8)
             ax.set_xlim(r['F'] - 38 - 1, len(r['candles']) + 1)
-            ax.tick_params(colors='#8FAEC3')
-        plt.tight_layout(); plt.savefig('/tmp/r8-rounds.png', dpi=80, facecolor='#061222')
+            ax.autoscale_view()
+            ax.tick_params(colors='#B2B5BE')
+        plt.tight_layout(); plt.savefig('/tmp/r8-rounds.png', dpi=80, facecolor='#131722')
 
 
 if __name__ == '__main__':

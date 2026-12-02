@@ -254,7 +254,7 @@ Two traders. Same month. Who's better? A or B? #GreenDayBadTrade #tradingpsychol
 **Instagram:**
 Long or short? Three charts, three seconds each. No indicators, no hindsight.
 
-Count your score and comment it: 0, 1, 2 or 3. Watch round 3 twice.
+Count your score and comment it: 0, 1, 2 or 3.
 
 Illustrative charts, not real market data. Not financial advice.
 #GreenDayBadTrade #backtesting #priceaction #tradingjournal

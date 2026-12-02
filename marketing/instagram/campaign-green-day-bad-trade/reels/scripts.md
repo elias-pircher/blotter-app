@@ -5,7 +5,7 @@ Post each to Instagram Reels and TikTok on the same day. Sources: `../source/ree
 
 - **R1 to R3** are calm and silent: manifesto, quiz, product.
 - **R5 to R7** are the hard-hitting ones: a hook in the first second, statements and direct questions, fast cuts and a comment prompt.
-- **R8** is a chart quiz: a replay stops, viewers get 3 seconds to call long or short, then the replay shows what happened. Like R5 to R7 it comes with and without sound.
+- **R8** is a chart quiz in a familiar charting-platform look: a replay stops, viewers get 3 seconds to call long or short, then the replay shows what happened. Like R5 to R7 it comes with and without sound.
   Each comes twice: `<name>.mp4` with a synthesised soundtrack (pulse, pops, stamps, whooshes; no licence attached) and
   `<name>-no-sound.mp4` to put a trending sound under in the app. A trending sound usually reaches further; the version with sound is ready if you don't want to pick one.
 
@@ -136,25 +136,26 @@ A side-by-side that makes people pick a side. Both traders are hypothetical, and
 
 Files: `r7-two-traders.mp4`, `r7-two-traders-no-sound.mp4`
 
-## R8 · Long or short? · 45 s · Fri 18 Dec
+## R8 · Long or short? · 42.5 s · Fri 18 Dec
 
-A chart replay stops, the viewer has 3 seconds to decide, then the replay plays on and shows the answer with entry, stop and target in R.
-Three rounds, then the turn: what they just did is a backtest. The charts are drawn in the night-desk colours (light and steel-blue candles;
-green and red only for target and stop) and are illustrative, which the reel says on every chart frame. The last screen shows Blotter's real backtesting screen with sample data.
+A chart replay stops, the viewer has 3 seconds to call long or short, then the replay plays on and measures the move.
+Three plain rounds, no setup names, then the turn: what they just did is a backtest. The chart is drawn in the look traders know from
+charting platforms (green and red candles, toolbars, replay controls, a price range measurement), without any platform's name or logo.
+The charts are illustrative, which the reel says on every chart frame. The last screen shows Blotter's real backtesting screen with sample data.
 
 | Time | On screen |
 |---|---|
 | 0 – 5.0 | Replay of chart 1 (index, 5 min) runs from the first frame · **Long or short?** · "3 charts. 3 seconds each. Count your score." · then "Watch the replay." |
-| 5.0 – 8.5 | Replay paused · **Long or short?** · Long and Short buttons · 3-2-1 countdown ring (drums drop out, a riser builds) |
-| 8.5 – 12.7 | The position is drawn (target +2R, stop −1R, dashed old high) · the replay runs to the target · Long lights up with **TP +2R** · stamp **Long.** · "Trend Pullback. The old high held as support." |
-| 12.7 – 23.8 | Round 2 (FX pair, 15 min): range, breakdown, retest from below · pause and 3-2-1 · the replay falls to the target · stamp **Short.** · "Retest. Old support turned resistance." |
-| 23.8 – 35.6 | Round 3 (commodity, 5 min): a choppy range · pause and 3-2-1 · a spike takes the short stop, a flush takes the long stop · both buttons get **SL −1R** · stamp **No trade.** · "No setup. Both sides got stopped out." |
-| 35.6 – 38.6 | **How many did you get right?** · "Comment your score. 0, 1, 2 or 3. Be honest." |
-| 38.6 – 41.8 | **You just did a backtest.** · the real backtesting screen (sample data) · "Replay the market candle by candle. Entry, stop, target. Every trade in R." |
-| 41.8 – 45.0 | Logo · tagline · "Journal + Backtesting · 3 days free · blotterjournal.com" |
+| 5.0 – 8.5 | Replay paused (play button lights up) · **Long or short?** · Long and Short buttons · 3-2-1 countdown ring (drums drop out, a riser builds) |
+| 8.5 – 12.0 | The replay runs on and a measurement follows the price (+22.75, +0.12 %, 7 bars) · stamp **Long.** · the Long button turns green · "Called it? +1 point." |
+| 12.0 – 22.4 | Round 2 (FX pair, 15 min): range, breakdown, bounce · pause and 3-2-1 · it falls (−0.16 %) · **Short.** · the Short button turns red |
+| 22.4 – 33.0 | Round 3 (commodity, 5 min): downtrend, two lows, a higher low · pause and 3-2-1 · it breaks up (+0.48 %) · **Long.** |
+| 33.0 – 36.0 | **How many did you get right?** · "Comment your score. 0, 1, 2 or 3. Be honest." |
+| 36.0 – 39.2 | **You just did a backtest.** · the real backtesting screen (sample data) · "Replay the market candle by candle. Train your read before it costs money." |
+| 39.2 – 42.5 | Logo · tagline · "Journal + Backtesting · 3 days free · blotterjournal.com" |
 
-Round 3 is the twist: the honest answer is neither side. If you'd rather keep it a straight long-or-short quiz, swap round 3 for another setup in `../source/quiz_data.py`.
-The candles come from `quiz_data.py` (hand-set waypoints plus seeded noise); it checks that every round resolves the way the reel says before it writes `../source/reels/r8-data.js`.
+The candles come from `../source/quiz_data.py` (hand-set waypoints plus seeded noise); it checks that every round reaches its target before a sensible stop,
+so the answer is beyond doubt, before it writes `../source/reels/r8-data.js`. To make a new round, change the waypoints there and render again.
 
 Files: `r8-long-or-short.mp4`, `r8-long-or-short-no-sound.mp4`
 
