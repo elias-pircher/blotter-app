@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reel 7 · Two traders</title>
+<link rel="stylesheet" href="../../../source/styles.css"><link rel="stylesheet" href="../campaign.css">
+<style>
+html,body{height:1920px} .s{height:1920px}
+.x{position:absolute;opacity:0;will-change:transform;transform-origin:left center}
+.full{position:absolute;inset:0;opacity:0}
+.track{position:absolute;left:88px;right:88px;top:236px;height:6px;border-radius:3px;background:var(--surface)}
+#progress{height:6px;border-radius:3px;background:var(--steel-hi);width:0}
+.say{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.025em;line-height:1.02;width:904px}
+.who{font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;font-size:52px;color:var(--c2)}
+.res{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;font-size:200px;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.row{position:absolute;left:88px;right:88px;opacity:0;border-top:2px solid var(--surface);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;row-gap:6px}
+.row .k{grid-column:1/3;font-size:32px;font-weight:500;color:var(--c2)}
+.row .v{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;font-size:68px;font-variant-numeric:tabular-nums}
+.row .v.b{color:var(--c3)}
+.col{position:absolute;top:0;bottom:0;width:2px;left:540px;background:var(--surface);opacity:0}
+</style></head>
+<body><div class="s story">
+<div id="fl" class="full" style="background:var(--surface)"></div>
+<div class="track"><div id="progress"></div></div>
+
+<div id="h1" class="x say" data-words style="left:88px;top:480px;font-size:180px">Two traders.</div>
+<div id="h2" class="x say" data-words style="left:88px;top:860px;font-size:120px;color:var(--c3)">Same month.</div>
+<div id="h3" class="x say" data-words style="left:88px;top:1000px;font-size:120px">Who’s better?</div>
+
+<div id="col" class="col"></div>
+<div id="aw" class="x who" style="left:88px;top:400px">Trader A</div>
+<div id="bw" class="x who" style="left:560px;top:400px">Trader B</div>
+<div id="ar" class="x res" style="left:80px;top:470px">+0R</div>
+<div id="br" class="x res" style="left:552px;top:470px">+0R</div>
+<div id="cap" class="x small" style="left:88px;top:690px;font-size:32px;color:var(--ink-2)">this month, in R</div>
+<div id="easy" class="x d c2" style="left:88px;top:1320px;font-size:72px">Easy, right?</div>
+
+<div id="r1" class="row" style="top:780px"><span class="k">Trades</span><span class="v">31</span><span class="v b" style="padding-left:20px">12</span></div>
+<div id="r2" class="row" style="top:920px"><span class="k">With a setup</span><span class="v">9</span><span class="v b" style="padding-left:20px">12</span></div>
+<div id="r3" class="row" style="top:1060px"><span class="k">Stop moved</span><span class="v">7 times</span><span class="v b" style="padding-left:20px">0</span></div>
+<div id="r4" class="row" style="top:1200px"><span class="k">Revenge trades</span><span class="v">5</span><span class="v b" style="padding-left:20px">0</span></div>
+<div id="r5" class="row" style="top:1340px"><span class="k">Daily loss limit broken</span><span class="v">3 days</span><span class="v b" style="padding-left:20px">0</span></div>
+<div id="hyp" class="x note" style="left:88px;top:1530px;font-size:28px">Hypothetical traders.</div>
+
+<div id="q1" class="x say" data-words style="left:88px;top:440px;font-size:112px">Who would you give your money to next year?</div>
+<div id="q2" class="x" style="left:96px;top:1080px"><span class="stamp" style="font-size:200px;transform:none">A or B?</span></div>
+
+<div id="m1" class="x say" data-words style="left:88px;top:460px;font-size:120px">The feed celebrates A.</div>
+<div id="m2" class="x say" data-words style="left:88px;top:820px;font-size:96px;color:var(--c3)">Your journal should tell you when you’re trading like A.</div>
+
+<div id="e1" class="x" style="left:88px;top:560px;display:flex;align-items:center;gap:24px"><svg viewBox="0 0 26 26" width="120" height="120" aria-hidden="true"><rect x="3" y="13" width="5" height="8" rx="1.2" fill="#447794"/><rect x="5" y="10" width="1" height="14" rx=".5" fill="#447794"/><rect x="10.5" y="9" width="5" height="9" rx="1.2" fill="#7FA9C4"/><rect x="12.5" y="6" width="1" height="15" rx=".5" fill="#7FA9C4"/><rect x="18" y="5" width="5" height="9" rx="1.2" fill="#CFE1EE"/><rect x="20" y="2" width="1" height="15" rx=".5" fill="#CFE1EE"/></svg><span class="d" style="font-size:110px;font-weight:600">Blotter</span></div>
+<div id="e2" class="x d" style="left:88px;top:740px;font-size:60px;line-height:1.12">Measure your discipline.<br><span class="c2">Not your account balance.</span></div>
+<div id="e3" class="x" style="left:96px;top:1000px"><span class="stamp" style="font-size:96px;transform:none">A or B? Comment.</span></div>
+<div id="e4" class="x lbl" style="left:88px;top:1260px;font-size:34px">3 days free · blotterjournal.com</div>
+</div>
+<script src="reel.js"></script><script src="punch.js"></script>
+<script>
+const TOTAL = 27.0;
+window.SCENES = [[0, 2.6], [2.6, 5.4], [5.4, 15.0], [15.0, 19.0], [19.0, 22.8], [22.8, 27.0]];
+window.BED = {bpm: 116, drop: 2.6, stop: 22.8, halfFrom: 15.0, halfTo: 19.0};
+const nw = id => E(id).querySelectorAll('.w').length;
+window.SFX = [[0, 'riser2']];
+for (let i = 0; i < nw('h1'); i++) window.SFX.push([0.05 + i * 0.16, 'pop']);
+window.SFX.push([0.8, 'pop'], [0.95, 'pop'], [1.5, 'pop'], [1.65, 'pop']);
+window.SFX.push([2.6, 'whoosh']);
+for (let i = 0; i < 10; i++) window.SFX.push([2.8 + i * 0.1, 'tick']);
+window.SFX.push([3.9, 'thud'], [4.3, 'pop']);
+const ROW0 = 5.4, ROWL = 1.9;
+for (let k = 0; k < 5; k++) window.SFX.push([ROW0 + 0.1 + ROWL * k, 'pop'], [ROW0 + 0.7 + ROWL * k, 'pop']);
+window.SFX.push([15.0, 'whoosh']);
+for (let i = 0; i < nw('q1'); i++) window.SFX.push([15.1 + i * 0.09, 'pop']);
+window.SFX.push([17.2, 'thud'], [19.0, 'whoosh']);
+for (let i = 0; i < nw('m1'); i++) window.SFX.push([19.1 + i * 0.11, 'pop']);
+for (let i = 0; i < nw('m2'); i++) window.SFX.push([20.4 + i * 0.08, 'pop']);
+window.SFX.push([22.8, 'thud'], [24.0, 'thud']);
+
+function render(t) {
+  progress(t, TOTAL);
+  words('h1', t, 0.05, 0.16, 2.6);
+  words('h2', t, 0.8, 0.15, 2.6);
+  words('h3', t, 1.5, 0.15, 2.6);
+  flash('fl', t, 2.6, 0.07);
+  E('col').style.opacity = t >= 2.6 && t < 15.0 ? 1 : 0;
+  cut('aw', t, 2.6, 15.0); cut('bw', t, 2.6, 15.0);
+  cut('ar', t, 2.6, 15.0, 1.06); cut('br', t, 2.6, 15.0, 1.06);
+  count('ar', t, 2.8, 3.8, 0, 9, v => '+' + Math.round(v) + 'R');
+  count('br', t, 2.8, 3.8, 0, 3, v => '+' + Math.round(v) + 'R');
+  enter('cap', t, 3.0, 15.0, 20, .2);
+  enter('easy', t, 4.3, 5.4, 20, .2);
+  for (let k = 1; k <= 5; k++) {
+    const a = ROW0 + ROWL * (k - 1);
+    const el = E('r' + k);
+    const kin = out(prog(t, a, a + 0.25));
+    el.style.opacity = t >= a && t < 15.0 ? kin : 0;
+    el.style.transform = `translateY(${(1 - kin) * 30}px)`;
+    const vb = el.querySelector('.v.b');
+    vb.style.opacity = t >= a + 0.6 ? 1 : 0;
+  }
+  E('hyp').style.opacity = t >= 2.6 && t < 19.0 ? 1 : 0;
+  flash('fl', t, 15.0, 0.07);
+  words('q1', t, 15.1, 0.09, 19.0);
+  slam('q2', t, 17.2, 19.0);
+  flash('fl', t, 19.0, 0.07);
+  words('m1', t, 19.1, 0.11, 22.8);
+  words('m2', t, 20.4, 0.08, 22.8);
+  flash('fl', t, 22.8, 0.07);
+  cut('e1', t, 22.8); enter('e2', t, 23.2, 1e9, 30, .25); slam('e3', t, 24.0); enter('e4', t, 24.8, 1e9, 30, .25);
+}
+</script></body></html>

@@ -1,0 +1,13 @@
+/* Green day, bad trade. Campaign layer on top of ../../source/styles.css */
+.s.story{height:1920px}
+.big{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;letter-spacing:-0.035em;line-height:.9}
+.stamp{display:inline-block;padding:20px 36px 24px;border:6px solid var(--ink);border-radius:18px;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:110%;letter-spacing:-0.02em;line-height:1;color:var(--ink);transform:rotate(-3deg);transform-origin:left center}
+.stamp.flat{transform:none}
+.facts{display:flex;flex-direction:column;gap:10px}
+.facts span{font-family:"Archivo",sans-serif;font-weight:500;font-stretch:110%;font-size:52px;line-height:1.1;letter-spacing:-0.01em}
+.facts span.dim{color:var(--ink-2)}
+.hash{font-size:26px;font-weight:600;color:var(--c2)}
+.vrow{display:grid;grid-template-columns:180px 1fr 250px;align-items:center;gap:24px;padding:26px 0;border-top:2px solid var(--surface)}
+.vrow:first-child{border-top:2px solid var(--steel)}
+.fill{display:block;height:2px;background:var(--steel-hi)}
+.blank{border:3px dashed var(--steel-hi);border-radius:18px}
