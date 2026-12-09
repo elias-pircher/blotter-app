@@ -6,6 +6,8 @@ import { getLang } from '@/lib/i18n-server';
 import { lp } from '@/lib/i18n';
 import { Scenes, Replay } from './motion';
 import { Instrument } from './instrument';
+import WaitForm from './WaitForm';
+import { waitlistMode } from '@/lib/preview';
 import './landing.css';
 
 export const dynamic = 'force-dynamic';
@@ -93,6 +95,20 @@ const COPY = {
 
     endH: 'Halte dich an das System.',
     endFineTrial: 'Danach ab 7,99 € im Monat. Kündigst du im Test, zahlst du nichts.', endFineNew: (d) => `Neu bei Blotter: ${d} Tage kostenlos, danach ab 7,99 € im Monat.`,
+
+    // before launch: the waitlist instead of sign-up and checkout
+    wl: {
+      heroNote: 'Blotter startet bald. Zum Start bekommst du einen Code für einen Monat Pro gratis. Kein Newsletter.',
+      join: 'Auf die Warteliste',
+      proPlan: <>Im Abo <b>Pro</b>, 22,99 € im Monat. Über die Warteliste bekommst du zum Start einen Monat gratis.</>,
+      priceSub: 'Diese Endpreise gelten ab dem Start, monatlich kündbar. Wer auf der Warteliste steht, bekommt einen Monat Pro gratis.',
+      tierFine: (t) => (t.id === 'pro' ? 'Mit dem Code von der Warteliste ist der erste Monat gratis.' : `${t.amt} im Monat ab dem Start.`),
+      faq: [
+        ['Wann startet Blotter?', 'Bald. Das Journal ist in der letzten Testphase. Wer auf der Warteliste steht, erfährt es als Erstes, per E-Mail.'],
+        ['Was bekomme ich über die Warteliste?', 'Zum Start einen persönlichen Code für einen Monat Blotter Pro gratis: Journal, Backtesting und Demo-Prop-Konten. Wir schreiben dir nur zum Start, kein Newsletter. Austragen kannst du dich jederzeit über den Link in unseren E-Mails.'],
+      ],
+      endLede: 'Blotter startet bald. Trag dich ein, dann bekommst du zum Start einen Code für einen Monat Blotter Pro gratis.',
+    },
   },
   en: {
     h1a: 'Measure your discipline.', h1b: 'Not your account balance.',
@@ -175,6 +191,19 @@ const COPY = {
 
     endH: 'Stick to the system.',
     endFineTrial: 'Then from €7.99 a month. Cancel during the trial and you pay nothing.', endFineNew: (d) => `New to Blotter: ${d} days free, then from €7.99 a month.`,
+
+    wl: {
+      heroNote: 'Blotter launches soon. At launch you get a code for one month of Pro free. No newsletter.',
+      join: 'Join the waitlist',
+      proPlan: <>In the <b>Pro</b> plan, €22.99 a month. Join the waitlist and your first month is free at launch.</>,
+      priceSub: 'These final prices apply from launch, cancel monthly. Everyone on the waitlist gets one month of Pro free.',
+      tierFine: (t) => (t.id === 'pro' ? 'With the code from the waitlist, the first month is free.' : `${t.amt} a month from launch.`),
+      faq: [
+        ['When does Blotter launch?', 'Soon. The journal is in its final testing phase. Everyone on the waitlist hears about it first, by e-mail.'],
+        ['What do I get from the waitlist?', 'At launch, a personal code for one month of Blotter Pro for free: journal, backtesting and demo prop accounts. We only write to you at launch, no newsletter. You can leave at any time with the link in our e-mails.'],
+      ],
+      endLede: 'Blotter launches soon. Join the waitlist and at launch you get a code for one month of Blotter Pro for free.',
+    },
   },
 };
 
@@ -199,6 +228,9 @@ export default async function Home() {
   const startLabel = active ? c.toJournal : trial ? c.tryDays(TRIAL_DAYS) : c.choosePlan;
   const choose = (plan) => (loggedIn ? L('/abo') + '?plan=' + plan : L('/login') + '?next=' + encodeURIComponent(L('/abo') + '?plan=' + plan));
   const phones = ['phone-calendar', 'phone-day', 'phone-learnings', 'phone-outlooks'];
+  // before launch the page sells the waitlist: every button leads to the form at the end of the page
+  const wl = waitlistMode() ? c.wl : null;
+  const JOIN = L('/#warteliste');
   return (
     <>
       <canvas className="light" aria-hidden="true" />
@@ -211,11 +243,17 @@ export default async function Home() {
             <div className="hero-copy">
               <h1 className="d1"><span className="ln"><span>{c.h1a}</span></span><span className="ln"><span>{c.h1b}</span></span></h1>
               <p className="lede h-rise">{c.lead}</p>
-              <div className="hero-act h-rise">
-                <a className="btn primary" data-magnet href={start}>{startLabel}</a>
-                <a className="tlink" href="#idee">{c.how}</a>
-              </div>
-              <p className="fine h-rise">{trial ? c.fineTrial : c.fineNew(TRIAL_DAYS)}</p>
+              {wl ? (
+                <div className="hero-wl h-rise"><WaitForm lang={lang} source="hero" id="wl-hero" note={wl.heroNote} /></div>
+              ) : (
+                <>
+                  <div className="hero-act h-rise">
+                    <a className="btn primary" data-magnet href={start}>{startLabel}</a>
+                    <a className="tlink" href="#idee">{c.how}</a>
+                  </div>
+                  <p className="fine h-rise">{trial ? c.fineTrial : c.fineNew(TRIAL_DAYS)}</p>
+                </>
+              )}
             </div>
             <div className="stage"><Instrument lang={lang} /></div>
           </div>
@@ -278,7 +316,7 @@ export default async function Home() {
             </dl>
             <div className="plan-line">
               <p>{c.btPlan(TRIAL_DAYS)}</p>
-              <a className="btn" href={choose('backtest')}>{trial ? c.btTry : c.btStart}</a>
+              {wl ? <a className="btn" href={JOIN}>{wl.join}</a> : <a className="btn" href={choose('backtest')}>{trial ? c.btTry : c.btStart}</a>}
             </div>
           </div>
         </section>
@@ -315,8 +353,8 @@ export default async function Home() {
           </div>
           <div className="wrap">
             <div className="plan-line">
-              <p>{c.proPlan(TRIAL_DAYS)}</p>
-              <a className="btn" href={choose('pro')}>{trial ? c.proTry : c.proStart}</a>
+              <p>{wl ? wl.proPlan : c.proPlan(TRIAL_DAYS)}</p>
+              {wl ? <a className="btn" href={JOIN}>{wl.join}</a> : <a className="btn" href={choose('pro')}>{trial ? c.proTry : c.proStart}</a>}
             </div>
           </div>
         </section>
@@ -336,7 +374,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="sec-head">
               <h2 className="d2">{c.priceH}</h2>
-              <p className="lede">{c.priceSub(TRIAL_DAYS)}</p>
+              <p className="lede">{wl ? wl.priceSub : c.priceSub(TRIAL_DAYS)}</p>
             </div>
             <div className="picker">
               <fieldset className="pk-list">
@@ -355,8 +393,9 @@ export default async function Home() {
                   <div key={t.id} className={'pk-p pk-p-' + t.id}>
                     <p className="pk-h">{c.incl}</p>
                     <ul>{t.list.map((x) => <li key={x}>{x}</li>)}</ul>
-                    <a className="btn primary" data-magnet href={choose(t.id)}>{trial ? c.tryDays(TRIAL_DAYS) : t.id === 'pro' ? c.proStart : t.id === 'backtest' ? c.btStart : c.journalStart}</a>
-                    <p className="fine">{trial ? c.then(TRIAL_DAYS, t.amt) : t.amt + ' ' + c.perMonth}</p>
+                    {wl ? <a className="btn primary" data-magnet href={JOIN}>{wl.join}</a>
+                      : <a className="btn primary" data-magnet href={choose(t.id)}>{trial ? c.tryDays(TRIAL_DAYS) : t.id === 'pro' ? c.proStart : t.id === 'backtest' ? c.btStart : c.journalStart}</a>}
+                    <p className="fine">{wl ? wl.tierFine(t) : trial ? c.then(TRIAL_DAYS, t.amt) : t.amt + ' ' + c.perMonth}</p>
                   </div>
                 ))}
               </div>
@@ -369,17 +408,24 @@ export default async function Home() {
           <div className="wrap faq-in">
             <div className="faq-head"><h2 className="d2">{c.faqH}</h2><p className="lede">{c.faqSub}</p></div>
             <div className="qa">
-              {c.faq(TRIAL_DAYS).map(([q, a]) => <details key={q}><summary><span>{q}</span><i aria-hidden="true" /></summary><p>{a}</p></details>)}
+              {[...(wl ? wl.faq : []), ...c.faq(TRIAL_DAYS)].map(([q, a]) => <details key={q}><summary><span>{q}</span><i aria-hidden="true" /></summary><p>{a}</p></details>)}
             </div>
           </div>
         </section>
 
         {/* 9 · the close: a month of R drawn across the page */}
-        <section className="end" data-scene="end">
+        <section className={'end' + (wl ? ' end-wl' : '')} data-scene="end">
           <svg className="end-line" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true"><path d={END_LINE} pathLength="1" /></svg>
-          <div className="wrap end-in">
+          <div className="wrap end-in" id={wl ? 'warteliste' : undefined}>
             <h2 className="d1">{c.endH}</h2>
-            <div className="end-act"><a className="btn primary" data-magnet href={start}>{startLabel}</a><p className="fine">{trial ? c.endFineTrial : c.endFineNew(TRIAL_DAYS)}</p></div>
+            {wl ? (
+              <div className="end-act end-wl-act">
+                <p className="lede">{wl.endLede}</p>
+                <WaitForm lang={lang} source="end" id="wl-end" />
+              </div>
+            ) : (
+              <div className="end-act"><a className="btn primary" data-magnet href={start}>{startLabel}</a><p className="fine">{trial ? c.endFineTrial : c.endFineNew(TRIAL_DAYS)}</p></div>
+            )}
           </div>
         </section>
       </main>

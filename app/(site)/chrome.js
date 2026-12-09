@@ -1,5 +1,6 @@
 import { getLang, getPath } from '@/lib/i18n-server';
 import { lp, tr } from '@/lib/i18n';
+import { waitlistMode } from '@/lib/preview';
 
 // the mark: three candles stepping up, the same drawing as the journal and the app icon
 export function Logo({ size = 26 }) {
@@ -36,7 +37,10 @@ export function Nav({ loggedIn }) {
           aria-label={other === 'en' ? 'English version' : 'Deutsche Version'} title={other === 'en' ? 'English' : 'Deutsch'}>{other.toUpperCase()}</a>
         {loggedIn
           ? <a className="btn sm primary" href="/app">{t('Zum Journal', 'Open journal')}</a>
-          : <><a className="link hide-xs" href={L('/login')}>{t('Anmelden', 'Log in')}</a><a className="btn sm primary" href={L('/login') + '?next=' + L('/abo')}>{t(<><span className="cta-l">Kostenlos testen</span><span className="cta-s">Gratis testen</span></>, 'Try it free')}</a></>}
+          : waitlistMode()
+            // before launch: no sign-in for the public, the one action is the waitlist
+            ? <a className="btn sm primary" href={L('/#warteliste')}>{t(<><span className="cta-l">Auf die Warteliste</span><span className="cta-s">Warteliste</span></>, <><span className="cta-l">Join the waitlist</span><span className="cta-s">Waitlist</span></>)}</a>
+            : <><a className="link hide-xs" href={L('/login')}>{t('Anmelden', 'Log in')}</a><a className="btn sm primary" href={L('/login') + '?next=' + L('/abo')}>{t(<><span className="cta-l">Kostenlos testen</span><span className="cta-s">Gratis testen</span></>, 'Try it free')}</a></>}
       </div>
     </header>
   );
@@ -55,7 +59,9 @@ export function Footer() {
           <a href={L('/impressum')}>{t('Impressum', 'Legal notice')}</a>
           <a href={L('/datenschutz')}>{t('Datenschutz', 'Privacy')}</a>
           <a href={L('/agb')}>{t('AGB', 'Terms')}</a>
-          <a href={L('/login')}>{t('Anmelden', 'Log in')}</a>
+          {waitlistMode()
+            ? <a href={L('/warteliste')}>{t('Warteliste', 'Waitlist')}</a>
+            : <a href={L('/login')}>{t('Anmelden', 'Log in')}</a>}
         </nav>
         <div className="f-base">
           <span>© {new Date().getFullYear()} Blotter</span>

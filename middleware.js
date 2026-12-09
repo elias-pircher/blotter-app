@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
-import { PREVIEW_COOKIE, PREVIEW_OPEN, previewPassword, previewToken, sameToken } from '@/lib/preview';
+import { PREVIEW_COOKIE, PREVIEW_OPEN, isPublicPath, previewPassword, previewToken, sameToken, waitlistMode } from '@/lib/preview';
 import { LANG_COOKIE, fromAccept, isLang, isSitePath, lp } from '@/lib/i18n';
 
 // sign-in steps between the login e-mail and the invite route
@@ -33,12 +33,14 @@ export async function middleware(request) {
   const at = (path) => (lang === 'en' ? lp('en', path) : path);
 
   // Access lock until launch: without the right cookie every page leads to /zugang.
+  // In the waitlist phase the website (landing, legal pages, waitlist) is open to everyone; the journal is not.
   // Friends with an invite link pass, also when they finish signing in from the e-mail in another browser
   // (those steps carry next=/freund/…; the invite route itself checks the code).
   const lock = previewPassword();
   const invite = p0.startsWith('/freund/')
     || (INVITE_STEPS.includes(p0) && (request.nextUrl.searchParams.get('next') || '').startsWith('/freund/'));
-  if (lock && !PREVIEW_OPEN.includes(p0) && !invite) {
+  const open = PREVIEW_OPEN.includes(p0) || (waitlistMode() && isPublicPath(p0));
+  if (lock && !open && !invite) {
     const ok = sameToken(request.cookies.get(PREVIEW_COOKIE)?.value || '', await previewToken(lock));
     if (!ok) {
       const url = request.nextUrl.clone();

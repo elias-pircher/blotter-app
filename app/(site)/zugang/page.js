@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation';
-import { previewPassword, safeNext } from '@/lib/preview';
+import { previewPassword, safeNext, waitlistMode } from '@/lib/preview';
 import { Logo } from '../chrome';
 import { getLang } from '@/lib/i18n-server';
-import { tr } from '@/lib/i18n';
+import { lp, tr } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 export const generateMetadata = () => ({ title: getLang() === 'en' ? 'Blotter – coming soon' : 'Blotter – bald verfügbar', robots: { index: false, follow: false } });
@@ -10,12 +10,13 @@ export const generateMetadata = () => ({ title: getLang() === 'en' ? 'Blotter �
 
 // Shown to everyone until launch while the access lock (PREVIEW_PASSWORD) is active.
 export default function AccessPage({ searchParams }) {
-  const lang = getLang(), t = tr(lang);
+  const lang = getLang(), t = tr(lang), L = (p) => lp(lang, p);
+  const wl = waitlistMode();
   const next = safeNext(typeof searchParams?.next === 'string' ? searchParams.next : '/');
   if (!previewPassword()) redirect(next);
   return (
     <>
-      <header className="nav"><div className="wrap"><span className="logo"><Logo />Blotter</span></div></header>
+      <header className="nav"><div className="wrap">{wl ? <a className="logo" href={L('/')} aria-label="Blotter"><Logo />Blotter</a> : <span className="logo"><Logo />Blotter</span>}</div></header>
       <main className="wrap center">
         <form className="card" method="post" action="/api/zugang">
           <span className="eyebrow">{t('Bald verfügbar', 'Coming soon')}</span>
@@ -28,6 +29,7 @@ export default function AccessPage({ searchParams }) {
           </div>
           {searchParams?.fehler && <div className="msg err" role="alert">{t('Das Passwort stimmt nicht.', 'The password is wrong.')}</div>}
           <button className="btn primary block" type="submit">{t('Weiter', 'Continue')}</button>
+          {wl && <p className="muted small">{t('Kein Passwort? ', 'No password? ')}<a href={L('/warteliste')}>{t('Trag dich auf die Warteliste ein', 'Join the waitlist')}</a>{t(', dann bekommst du zum Start einen Monat Pro gratis.', ' and get one month of Pro free at launch.')}</p>}
         </form>
       </main>
       <footer className="foot"><div className="wrap"><span>© {new Date().getFullYear()} Blotter</span></div></footer>

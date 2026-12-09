@@ -170,3 +170,34 @@ create table if not exists public.support_tickets (
 create index if not exists support_tickets_user_idx on public.support_tickets (user_id, created_at desc);
 alter table public.support_tickets enable row level security;
 revoke all on table public.support_tickets from anon, authenticated;
+
+-- The waitlist until launch (double opt-in). Only the server (service key) reads and writes it.
+-- Unconfirmed entries are deleted after 7 days; at launch every confirmed entry gets a code for one month of Pro.
+create table if not exists public.waitlist (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  lang text not null default 'de' check (lang in ('de', 'en')),
+  status text not null default 'pending' check (status in ('pending', 'confirmed')),
+  token text not null,
+  source text,
+  created_at timestamptz not null default now(),
+  mailed_at timestamptz,
+  confirmed_at timestamptz,
+  promo_code text,
+  code_sent_at timestamptz
+);
+create unique index if not exists waitlist_email_key on public.waitlist (lower(email));
+create unique index if not exists waitlist_token_key on public.waitlist (token);
+create index if not exists waitlist_pending_idx on public.waitlist (created_at) where status = 'pending';
+alter table public.waitlist enable row level security;
+revoke all on table public.waitlist from anon, authenticated;
+
+-- Counter against abuse of the waitlist form (keyed hash of the IP, kept for one day).
+create table if not exists public.waitlist_hits (
+  id bigint generated always as identity primary key,
+  key text not null,
+  at timestamptz not null default now()
+);
+create index if not exists waitlist_hits_key_at on public.waitlist_hits (key, at);
+alter table public.waitlist_hits enable row level security;
+revoke all on table public.waitlist_hits from anon, authenticated;
