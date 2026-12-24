@@ -112,12 +112,34 @@ export function Scenes() {
     // smooth scrolling where there is a mouse or trackpad; touch keeps the phone's own scrolling
     let lenis = null;
     if (fine && !reduce) {
-      lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 3.2), anchors: { offset: -88 }, wheelMultiplier: 1 });
+      lenis = new Lenis({ duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 3.2), wheelMultiplier: 1 });
       lenis.on('scroll', ScrollTrigger.update);
       const raf = (time) => lenis.raf(time * 1000);
       gsap.ticker.add(raf); gsap.ticker.lagSmoothing(0);
       cleanups.push(() => { gsap.ticker.remove(raf); lenis.destroy(); });
     }
+
+    // links to a section of this page (the menu, "/#preis", "#warteliste"): one smooth scroll that lands under the header.
+    // Left to themselves, the browser's own jump and the smooth scrolling ran at the same time and overshot.
+    // The distance to the header comes from scroll-padding-top in the CSS (Lenis and scrollIntoView both use it).
+    const onAnchor = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target instanceof Element ? e.target.closest('a[href*="#"]') : null;
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash.length < 2) return;
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      // measured from the real scroll position, so the jump lands right even if the smooth scrolling lost track of it
+      const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const y = Math.round(el.getBoundingClientRect().top + scrollY - pad);
+      if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    };
+    document.addEventListener('click', onAnchor);
+    cleanups.push(() => document.removeEventListener('click', onAnchor));
 
     const onScroll = () => { if (nav) nav.classList.toggle('is-scrolled', scrollY > 8); };
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
@@ -126,6 +148,20 @@ export function Scenes() {
     const inst = document.querySelector('.inst');
     const heroCopy = document.querySelector('.hero-copy');
     const ctx = gsap.context(() => {
+      // 3 · the journal: the step at the middle of the screen chooses the picture.
+      // Also with reduced motion: this is where you are on the page, not an animation (the CSS drops the fades).
+      const show = document.querySelector('.show');
+      if (show) {
+        show.dataset.active = '0';
+        gsap.utils.toArray('.step').forEach((el, i, all) => {
+          ScrollTrigger.create({
+            trigger: el, start: 'top 58%', end: 'bottom 58%',
+            onToggle: (self) => { if (self.isActive) { show.dataset.active = String(i); all.forEach((s, k) => s.classList.toggle('on', k === i)); } },
+          });
+        });
+        gsap.utils.toArray('.step')[0]?.classList.add('on');
+      }
+
       if (reduce) {
         document.querySelectorAll('.creed-l').forEach((el) => el.classList.add('in'));
         return;
@@ -166,19 +202,6 @@ export function Scenes() {
       gsap.utils.toArray('.creed-l').forEach((el) => {
         ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => el.classList.add('in') });
       });
-
-      // 3 · the journal: the step at the middle of the screen chooses the picture
-      const show = document.querySelector('.show');
-      if (show) {
-        show.dataset.active = '0';
-        gsap.utils.toArray('.step').forEach((el, i, all) => {
-          ScrollTrigger.create({
-            trigger: el, start: 'top 58%', end: 'bottom 58%',
-            onToggle: (self) => { if (self.isActive) { show.dataset.active = String(i); all.forEach((s, k) => s.classList.toggle('on', k === i)); } },
-          });
-        });
-        gsap.utils.toArray('.step')[0]?.classList.add('on');
-      }
 
       // 5 · the two account objects drift against each other
       const pv = document.querySelector('.prop-vis');

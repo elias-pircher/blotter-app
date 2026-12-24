@@ -1061,6 +1061,9 @@ html.touring .rv-pop{animation:none!important}
 .eq-side .ratio-l{margin-top:8px}
 .equity .ratio{display:none}
 @media (max-width:600px){ .dial{width:118px} .dial .eq-v{font-size:30px} .eq-row{gap:8px 14px} }
+/* 100 % has three digits: a little smaller, so it stays inside the scale */
+.dial.w3 .eq-v{font-size:27px}
+@media (max-width:600px){ .dial.w3 .eq-v{font-size:24px} }
 
 /* stats: minute-track meters */
 .meter{height:6px;border-radius:1px;background:rgba(var(--fg-rgb),.09);-webkit-mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px)}
@@ -1110,6 +1113,8 @@ html.vt #view{pointer-events:none}
 
 /* toast: springs up, a hairline shows how long it stays */
 .toast{animation:toastspring .55s var(--e-click);overflow:hidden}
+/* the toast only reports; taps go through to whatever lies under it (e.g. the buttons of the next form) */
+.toast{pointer-events:none}
 @keyframes toastspring{from{opacity:0;transform:translate(-50%,24px) scale(.94)}}
 .toast::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:currentColor;opacity:.28;transform-origin:0 50%;animation:toastbar var(--toast-t,2.6s) linear forwards}
 @keyframes toastbar{to{transform:scaleX(0)}}

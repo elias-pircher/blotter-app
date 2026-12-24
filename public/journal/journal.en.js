@@ -566,15 +566,16 @@ const Roll = {
     el.innerHTML = html + '</span>';
     el._digits = digits;
     const strips = el.querySelectorAll('.rs');
-    void el.offsetWidth;
-    requestAnimationFrame(() => {
+    // two frames: the first paints the old digits, the second rolls them to the new ones.
+    // (Forcing a layout here instead cost a full page layout per number on every month switch.)
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       strips.forEach((st, i) => {
         const k = +st.dataset.k;
         st.classList.remove('now');
         st.style.setProperty('--dl', ((delay || 0) + i * 55) + 'ms');
         st.style.setProperty('--d', digits[k]);
       });
-    });
+    }));
   }
 };
 
@@ -1232,7 +1233,9 @@ const Views = {
       const fa = curAcct();
       $$('#acct-filter button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.acct === fa)));
       const afb = $('#acct-filter [aria-checked="true"]'), afw = afb && afb.parentElement;
-      if (afw && afw.scrollWidth > afw.clientWidth && (afb.offsetLeft < afw.scrollLeft || afb.offsetLeft + afb.offsetWidth > afw.scrollLeft + afw.clientWidth)) afw.scrollLeft = Math.max(0, afb.offsetLeft - 24);
+      // only when the filter changed: measuring it forces a layout, which a month switch does not need
+      const afNew = this._fa !== fa; this._fa = fa;
+      if (afNew && afw && afw.scrollWidth > afw.clientWidth && (afb.offsetLeft < afw.scrollLeft || afb.offsetLeft + afb.offsetWidth > afw.scrollLeft + afw.clientWidth)) afw.scrollLeft = Math.max(0, afb.offsetLeft - 24);
       const trades = byAcct(S.trades);
       const monthT = trades.filter(t => (t.date || '').startsWith(mk));
       const s = calc(monthT);
@@ -1245,6 +1248,7 @@ const Views = {
       if (ready) {
         const wrOk = s.wr != null && isFinite(s.wr);
         Roll.set($('#eq-v'), wrOk ? String(Math.round(s.wr * 100)) : '–');
+        $('#dial').classList.toggle('w3', wrOk && Math.round(s.wr * 100) >= 100);
         $('#eq-u').hidden = !wrOk;
         Dial.set(wrOk ? s.wr : null, s.tp, s.be, s.sl);
       }
@@ -1325,10 +1329,12 @@ const Views = {
       if (dir) {
         const cal = $('#cal'), wk = $('#weeks');
         cal.style.setProperty('--wdir', dir === 'next' ? 1 : -1);
-        cal.classList.remove('wave'); void cal.offsetWidth; cal.classList.add('wave');
+        const mt = $('#month-title'); mt.style.setProperty('--mdir', dir === 'next' ? 1 : -1);
+        // restart the three animations with one layout instead of three
+        cal.classList.remove('wave'); wk.classList.remove('slide-next', 'slide-prev'); mt.classList.remove('swap');
+        void cal.offsetWidth;
+        cal.classList.add('wave'); wk.classList.add('slide-' + dir); mt.classList.add('swap');
         clearTimeout(this.waveT); this.waveT = setTimeout(() => cal.classList.remove('wave'), 1400);
-        wk.classList.remove('slide-next', 'slide-prev'); void wk.offsetWidth; wk.classList.add('slide-' + dir);
-        const mt = $('#month-title'); mt.style.setProperty('--mdir', dir === 'next' ? 1 : -1); mt.classList.remove('swap'); void mt.offsetWidth; mt.classList.add('swap');
       }
       $('#weeks').innerHTML = wl;
       $('#cal-hint').hidden = !(S.loaded.trades && S.trades.length === 0);

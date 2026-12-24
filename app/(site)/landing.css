@@ -440,4 +440,5 @@ html[lang="en"] .hero .d1{font-size:clamp(44px,5.5vw,88px);max-width:16.5ch}
   .lg{--on:1}
   .end{--draw:1}
   .rp-track{height:auto} .rp-stick{position:static;height:auto} .rp-win{height:600px} .rp-hint{display:none}
+  .step,.desk,.phone,.phone img{transition:none}
 }

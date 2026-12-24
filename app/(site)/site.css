@@ -79,7 +79,9 @@ img{max-width:100%;height:auto}
 .eyebrow{font:500 14px/1.3 var(--f-body);color:var(--ice)}
 
 /* footer */
-.foot{position:relative;z-index:1;border-top:1px solid var(--rule);background:var(--night)}
+/* 99 % instead of fully opaque: with a fully opaque footer over the landing page's fixed light, Chrome skipped drawing
+   the light above it near the end of the page (a black band under the header). The 1 % is invisible. */
+.foot{position:relative;z-index:1;border-top:1px solid var(--rule);background:rgba(6,18,34,.99)}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 40px;padding-block:44px 48px}
 .foot .f-brand{display:flex;flex-direction:column;gap:12px}
 .foot .f-brand p{margin:0;color:var(--mute);font-size:15px;max-width:34ch}

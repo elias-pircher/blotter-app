@@ -34,7 +34,7 @@ export default function Journal({ userId, email, friend, plan, trial, lang = 'de
       pill.hidden = false;
     }
     const s = document.createElement('script');
-    s.src = en ? '/journal/journal.en.js?v=32' : '/journal/journal.js?v=32';
+    s.src = en ? '/journal/journal.en.js?v=33' : '/journal/journal.js?v=33';
     s.async = false;
     document.body.appendChild(s);
   }, [userId, email, friend, plan, trial, lang]);
